@@ -1,4 +1,4 @@
-import Publication from './Publication';
+import {directoryQuery} from '../cleanRoutes.mjs';
 import { personFor } from '../identities.mjs';
 import RelatedLink from './RelatedLink';
 import { projectUrl } from '../projectUrl';
@@ -6,7 +6,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Search from '@material-ui/icons/Search';
-import Header, { paths, categories } from './Header';
+import Header, { Footer, paths, categories } from './Header';
 import ArrowForward from '@material-ui/icons/ArrowForward';
 import Shuffle from '@material-ui/icons/Shuffle';
 import Pixel from './Pixel';
@@ -56,6 +56,7 @@ export default function Landing() {
   const [offset, setOffset] = useState(0);
   const field = useRef();
   const request = useRef(0);
+  useEffect(()=>{if (location.hash==='#search') field.current?.focus();},[location.hash]);
   const projectsOnly = !intent?.people && (filtered || intent?.recent || intent?.requested.length || intent?.nonCode);
   const dataset = projectsOnly ? 'project-search' : 'search';
   const load = () => {
@@ -68,6 +69,7 @@ export default function Landing() {
   };
   useEffect(() => { json('stats').then(setStats).catch(() => setError(true)); }, []);
   useEffect(() => {
+    window.trackDirectoryPage?.();
     setInput(query);
     setKind(-1);
     setLimit(20);
@@ -90,6 +92,8 @@ export default function Landing() {
     if (key === 'q' || !input.trim()) params.delete('mode');
     if (key !== 'q' && !(key === 'status' && intent?.recent)) input.trim() ? params.set('q',input.trim()) : params.delete('q');
     if (!params.size) params.set('browse',filtered ? 'projects' : 'all');
+    const directory = directoryQuery(params);
+    if (directory) return window.location.assign(directory);
     history.push('/?' + params);
     if (key !== 'q') window.trackDirectory?.('filter_results', { content_type: key, item_id: value });
   }
@@ -107,13 +111,13 @@ export default function Landing() {
   const visible = kind < 0 ? hits : hits.filter(hit => hit.kind === kind);
   const number = value => value?.toLocaleString('en-US') ?? '–';
   return <div className="home">
-    <Header home onHome={() => setInput('')}/>
+    <Header/>
     <main>
       <section className={'sky' + (active ? ' compact' : '')}>
         <h1>{tr('令人驚奇的g0v零時政府','Awesome g0v Projects')}</h1>
         <p>{tr('從查證謠言到追蹤政府預算，你關心的事，誰正在做？','From checking rumors to tracking budgets, find people working on what matters to you.')}</p>
         <form role="search" onSubmit={e => { e.preventDefault(); submit(input); }}>
-          <Search/><input type="search" ref={field} aria-label={tr('全站搜尋','Search all')} value={input}
+          <Search/><input id="search" type="search" ref={field} aria-label={tr('全站搜尋','Search all')} value={input}
             onChange={e => setInput(e.target.value)}
             placeholder={tr('搜尋專案、提案、共筆、GitHub 或參與者…','Search projects, proposals, notes, repositories or people…')}/>
           <button>{tr('搜尋','Search')}</button>
@@ -125,7 +129,7 @@ export default function Landing() {
       <div className="wrap">
         {!active && <section><div className="line"><h2>{tr('分類探索','Browse by category')}</h2></div>
           <div className="categories">{[0,4,1,2,3].map(i =>
-            <a key={paths[i]} href={'#/' + paths[i]} onClick={() =>
+            <a key={paths[i]} href={'/' + paths[i] + '/'} onClick={() =>
               window.trackDirectory?.('browse_category', { content_type: types[i] })}><Pixel id={i}/><div><b>{labels[i]}</b><small>{number(stats.counts?.[i])}</small></div></a>)}</div>
         </section>}
         {!active && stats.goals && <div className="explore">
@@ -149,7 +153,8 @@ export default function Landing() {
           <div className="line"><h2>{owner || github ? (person?.owners[0] || owner || '@'+github) + tr(' 參與的專案',' · Projects') : tag ? '#' + tag : browse === 'projects' ? tr('所有專案','All projects') : tr('搜尋結果','Results')}{query && '「' + query + '」'} · {index ? number(hits.length) : '…'}</h2>
             <button onClick={() => {
               setInput(''); setKind(-1); setLimit(20);
-              const next = '/?browse=' + (filtered ? 'projects' : 'all');
+              if (filtered) return window.location.assign('/projects/');
+              const next = '/?browse=all';
               if (location.pathname + location.search !== next) history.push(next);
             }}>{tr('清除全部','Clear all')}</button></div>
           {person && <section className="person-summary">
@@ -202,7 +207,7 @@ export default function Landing() {
                     <p>{matchedProjects ? tr('相關專案','Matching projects')+' · '+matchedProjects.slice(0,3).join('、') : detail.slice(0,260)}</p></div><ArrowForward/></a>
                 {facets && <div className="result-links">
                   {facets.owners.map(v => <RelatedLink key={'owner'+v} type="owner" value={v}>@{v}</RelatedLink>)}
-                  {facets.tags.map(v => <RelatedLink key={'tag'+v} type="tag" value={v}>#{v}</RelatedLink>)}
+                  {facets.tags.map(v => <RelatedLink key={'tag'+v} type={facets.topics.includes(v)?'topic':facets.formats.includes(v)?'format':'tag'} value={v}>#{v}</RelatedLink>)}
                 </div>}</div>)}
               {visible.length > limit && <button className="more" onClick={() => setLimit(limit+20)}>{tr('顯示更多','Show more')}</button>}
             </>}
@@ -216,7 +221,7 @@ export default function Landing() {
               </article>)}</div>
           </section>
         </>}
-        <footer><a href="/projects/index.html">{tr('專案目錄','Directory')}</a><a href="/data/projects.json">{tr('開放資料','Open data')}</a><a href="https://g0v.tw/">{tr('關於 g0v','About g0v')}</a><Publication en={en}/></footer>
+        <Footer/>
       </div>
     </main>
   </div>;

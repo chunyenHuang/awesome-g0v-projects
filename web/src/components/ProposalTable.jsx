@@ -24,7 +24,7 @@ function ProposalTable({ data, nested = false, hideFields = [], maxHeight }) {
     label: t('table.proposal.term'),
     options: {
       display: !hideFields.includes('term'),
-      filter: false,
+      filter: true,
       sort: true,
     },
   }, {

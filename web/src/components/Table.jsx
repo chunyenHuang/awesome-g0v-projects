@@ -46,10 +46,10 @@ export default function Table({ title, data, columns, options = {}, primary, det
   const { i18n } = useTranslation();
   const tr = (zh,en) => i18n.language === 'en-US' ? en : zh;
   const {mobile,layout,choose} = useListLayout();
-  const [query,setQuery] = useState('');
+  const [query,setQuery] = useState(()=>new URLSearchParams(location.search).get('q') || '');
   const [sort,setSort] = useState('');
   const [desc,setDesc] = useState(false);
-  const [filters,setFilters] = useState({});
+  const [filters,setFilters] = useState(options.initialFilters || {});
   const [shown,setShown] = useState({});
   const [size,setSize] = useState(10);
   const [page,setPage] = useState(0);
@@ -105,7 +105,7 @@ export default function Table({ title, data, columns, options = {}, primary, det
       if (['owners','tags','keywords','needs','three_brief','manpower','labels','languages'].includes(c.name)) {
         const type = c.name === 'owners' ? 'owner' : c.name === 'tags' && row.sourceTags ? 'tag' : 'q';
         const items = c.name === 'owners' ? [...new Set(values(v).flatMap(bylineNames))] : values(v);
-        const chips = items.map((word,i) => <RelatedLink key={i} type={type} value={word}/>);
+        const chips = items.map((word,i) => <RelatedLink key={i} type={row.topics?.includes(word)?'topic':row.formats?.includes(word)?'format':type} value={word}/>);
         const limit = layout === 'table' ? 2 : 8;
         return <div className="tokens">{chips.slice(0,limit)}
           {items.length > limit && <details><summary>+{items.length-limit}</summary>

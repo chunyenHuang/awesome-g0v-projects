@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from 'react';
-import { HashRouter, Route, Switch } from 'react-router-dom';
+import { BrowserRouter, Route, Switch } from 'react-router-dom';
 import CssBaseline from '@material-ui/core/CssBaseline';
 import './i18n';
 import Landing from './components/Landing';
@@ -8,7 +8,7 @@ const Directory = lazy(() => import('./Directory'));
 
 export default function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <CssBaseline />
       <Suspense fallback={<p role="status">載入中…</p>}>
         <Switch>
@@ -16,6 +16,6 @@ export default function App() {
           <Route component={Directory}/>
         </Switch>
       </Suspense>
-    </HashRouter>
+    </BrowserRouter>
   );
 }

@@ -1,3 +1,4 @@
+import {writeListPages} from './listPages.mjs';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -9,6 +10,15 @@ export default {
   define: { __PUBLICATION__:JSON.stringify(publication(fileURLToPath(new URL('./public/',import.meta.url)))) },
   server: { watch: { ignored: ['**/public/projects/**', '**/public/people/**', '**/public/data/**'] } },
   plugins: [{
+    name: 'list-pages',
+    configureServer(server) {
+      server.middlewares.use((req,res,next)=>{
+        if (/^\/(?:projects|people)\/(?:index\.html|(?:topics|formats|sdgs)\/[^/?]+\/?)?(?:\?|$)/.test(req.url)) req.url = '/index.html';
+        next();
+      });
+    },
+    writeBundle(options) { writeListPages(options.dir); },
+  }, {
     name: 'project-paths',
     resolveId(id) {
       if (id === 'virtual:project-paths') return '\0project-paths';
