@@ -1,4 +1,6 @@
 {
+  "header.search": "Search",
+  "header.directory": "Directory",
   "app.name": "Awesome g0v projects",
   "app.updatedAt": "Updated At",
 
@@ -51,7 +53,6 @@
   "table.repo.language": "Language",
   "table.repo.language2": "Language#2",
   "table.repo.allLanguages": "All languages",
-  "table.repo.issues": "Issues",
   "table.repo.contributors": "Contributors",
   "table.repo.createdAt": "Created At",
   "table.repo.pushedAt": "Last Activity",

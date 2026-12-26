@@ -10,3 +10,10 @@ tests/*.txt
 tests/*.md
 
 coverage/*
+/web/public/data/
+/.cache/
+/web/public/projects/
+/web/public/people/
+/web/public/sitemap.xml
+/web/public/llms.txt
+/web/public/robots.txt

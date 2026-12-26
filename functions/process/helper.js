@@ -1,183 +1,96 @@
 const { Octokit } = require('@octokit/rest');
-const fetch = require('node-fetch');
-const to = require('await-to-js').default;
+const { setTimeout: sleep } = require('node:timers/promises');
+const { fixJSONString } = require('../utils');
 
-const { groupArrayByCount, fixJSONString } = require('../utils');
-
-const RESERVED_RATE = 1000;
-const BATCH_PROCESS_REPOS_SIZE = 100;
-
-let octokit;
-let logs;
-
-module.exports.getReposAndIssues = async (projects, githubApiKey, reservedRate = RESERVED_RATE) => {
-  octokit = new Octokit({
-    auth: githubApiKey,
+function createClient(auth) {
+  const client = new Octokit({ auth, request: { timeout: 30000 } });
+  // A cold cache can need more than one hourly quota with GITHUB_TOKEN.
+  client.hook.wrap('request', async (request, options) => {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await request(options);
+      } catch (error) {
+        const headers = error.response?.headers || {};
+        const exhausted = headers['x-ratelimit-remaining'] === '0';
+        const limited = error.status === 429 || (error.status === 403 &&
+          (exhausted || headers['retry-after'] || /rate limit/i.test(error.message)));
+        if (attempt >= 3 || (!limited && !(error.status >= 500))) throw error;
+        const reset = exhausted && Number(headers['x-ratelimit-reset']) - Date.now() / 1000;
+        const delay = Math.max(reset || 0, Number(headers['retry-after']) || 0, limited ? 60 : 2 ** attempt);
+        console.log('Retrying GitHub request in', Math.ceil(delay), 'seconds');
+        await sleep((delay + 1) * 1000);
+      }
+    }
   });
-
-  logs = [];
-
-  const { data: { rate: { limit, remaining, reset } } } = await octokit.rateLimit.get();
-  console.log({ limit, remaining, reset });
-  logs.push(`Github API Rate`, { limit, remaining, reset });
-
-  // Prevent throttling, only execute this when there is sufficient rate for requests.
-  if (remaining < reservedRate) {
-    throw new Error(`Will reset in ${((reset * 1000 - Date.now())/60000).toFixed(0)} minutes`);
-  }
-
-  // get all the g0v repo first
-  const g0vRepos = await getAllReposForOrg('g0v');
-  logs.push(`g0vRepos: ${g0vRepos.length}`);
-
-  const otherRepoNames = [];
-  projects.forEach(({ github_repos }) => {
-    const candidates = github_repos.split(',').filter((x) => x);
-    candidates
-      .filter((x) => !x.startsWith('g0v/')) // fetch the rest repos
-      .forEach((item) => {
-        if (!otherRepoNames.includes(item)) {
-          otherRepoNames.push(item);
-        }
-      });
-  });
-
-  logs.push(`otherRepoNames: ${otherRepoNames.length}`);
-
-  let allIssues = [];
-
-  const g0vGroups = groupArrayByCount(g0vRepos.map(({ full_name }) => full_name), BATCH_PROCESS_REPOS_SIZE);
-  await g0vGroups.reduce(async (chain, groupRepoNames) => {
-    await chain;
-    const [issues] = await Promise.all([
-      getIssues(groupRepoNames),
-    ]);
-    allIssues = [...allIssues, ...issues];
-  }, Promise.resolve());
-
-  let otherRepos = [];
-  const otherGroups = groupArrayByCount(otherRepoNames, BATCH_PROCESS_REPOS_SIZE);
-  await otherGroups.reduce(async (chain, groupRepoNames) => {
-    await chain;
-    const [issues, repos] = await Promise.all([
-      getIssues(groupRepoNames),
-      getAllRepos(groupRepoNames),
-    ]);
-    allIssues = [...allIssues, ...issues];
-    otherRepos = [...otherRepos, ...repos];
-  }, Promise.resolve());
-
-  // batch process repos to avoid 500 errors
-  let updatedRepos = [];
-  const allGroups = groupArrayByCount([...g0vRepos, ...otherRepos], BATCH_PROCESS_REPOS_SIZE);
-  await allGroups.reduce(async (chain, groupRepos) => {
-    await chain;
-    const repos = await Promise.all(groupRepos.map(processRepo));
-    updatedRepos = [...updatedRepos, ...repos];
-  }, Promise.resolve());
-
-  const { data: { rate: { remaining: currentRemaining } } } = await octokit.rateLimit.get();
-
-  logs.push(`${remaining - currentRemaining} - GitHub api calls used in this process.`);
-
-  return {
-    repos: updatedRepos.filter((x) => x),
-    issues: allIssues,
-    logs,
-  };
-};
-
-async function getG0vJson({ size, full_name, default_branch }) {
-  if (size === 0) {
-    return { url: null, data: {} };
-  }
-
-  const url = `https://raw.githubusercontent.com/${full_name}/${default_branch}/g0v.json`;
-
-  const [err, res] = await to(fetch(url));
-  if (err || !res.ok) {
-    return { url: null, data: {} };
-  }
-
-  const output = await res.text();
-  const { data, error } = fixJSONString(output);
-
-  if (error) {
-    const customLog = `Invalid Json format. Make a PR for this file:` +
-      `${url.replace('https://raw.githubusercontent.com', 'https://github.com').replace(`/${full_name}/`, `/${full_name}/blob/`)}`;
-
-    logs.push(customLog);
-  }
-
-  return {
-    url: data ? url : null,
-    data,
-  };
+  return client;
 }
 
-async function getContributors({ size, full_name }) {
-  if (size === 0) return [];
-
-  const [owner, repo] = full_name.split('/');
-  const params = {
-    owner,
-    repo,
-    anon: true,
-    per_page: 100,
-  };
-  const [error, results] = await to(octokit.paginate(octokit.repos.listContributors, params));
-
-  if (error) {
-    logs.push(`Failed to get contributors for ${repo.full_name}`);
-    logs.push(JSON.stringify(error));
-    return [];
+async function getRepos(projects, client, cache = []) {
+  const logs = [];
+  const repos = [];
+  const previous = new Map(cache.map(repo => [repo.full_name, repo]));
+  const { repos: api } = client.rest;
+  const records = await client.paginate(api.listForOrg, { org: 'g0v', type: 'public', per_page: 100 });
+  if (!records.length) throw new Error('No g0v repositories');
+  const names = new Set(projects.flatMap(p => p.github_repos.split(',')).filter(Boolean));
+  for (const name of names) {
+    if (name.toLowerCase().startsWith('g0v/')) continue;
+    if (!/^[\w.-]+\/[\w.-]+$/.test(name)) throw new Error('Invalid repo name ' + name);
+    const [owner, repo] = name.split('/');
+    try {
+      const { data } = await api.get({ owner, repo });
+      if (!data.private && !data.fork) records.push(data);
+    } catch (error) {
+      if (![404, 410, 451].includes(error.status)) throw error;
+      logs.push('Unavailable: ' + name);
+    }
   }
 
-  return results.map(({ login, avatar_url, html_url, site_admin, contributions, type }) => {
-    return { login, avatar_url, html_url, site_admin, contributions, type };
-  });
-}
-
-async function getLanguages({ size, language, full_name }) {
-  if (size === 0 || !language) return [];
-
-  const [owner, repo] = full_name.split('/');
-  const params = {
-    owner,
-    repo,
-  };
-  const [error, res] = await to(octokit.repos.listLanguages(params));
-
-  if (error) {
-    logs.push(`Failed to get languages for ${repo.full_name}`);
-    logs.push(JSON.stringify(error));
-    return {
-      languages: {},
-      languagePrimary: 'N/A',
-      languageSecondary: 'N/A',
-    };
+  for (const repo of new Map(records.map(r => [r.full_name, r])).values()) {
+    const saved = previous.get(repo.full_name);
+    if (saved && saved.pushed_at === repo.pushed_at && saved.default_branch === repo.default_branch) {
+      const { contributors, languages, languagePrimary, languageSecondary, g0vJsonUrl, g0vJson } = saved;
+      repos.push(formatRepo(repo, contributors, languages, g0vJsonUrl, g0vJson, languagePrimary, languageSecondary));
+      continue;
+    }
+    const [owner, name] = repo.full_name.split('/');
+    const params = { owner, repo: name };
+    let contributors = [];
+    let languages = [];
+    let g0vJsonUrl = null;
+    let g0vJson = {};
+    if (repo.size) {
+      try {
+        const users = await client.paginate(api.listContributors, { ...params, anon: true, per_page: 100 });
+        contributors = users.map(({ login, avatar_url, html_url, site_admin, contributions, type }) =>
+          ({ login, avatar_url, html_url, site_admin, contributions, type }));
+        if (repo.language) languages = Object.keys((await api.listLanguages(params)).data);
+      } catch (error) {
+        if (![404, 409, 422, 451].includes(error.status)) throw error;
+        logs.push('Unavailable details: ' + repo.full_name);
+      }
+      const url = `https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch}/g0v.json`;
+      const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+      if (response.ok) {
+        const { data, error } = fixJSONString(await response.text());
+        if (error) logs.push('Invalid JSON: ' + url);
+        g0vJson = data || {};
+        g0vJsonUrl = url;
+      } else if (![404, 451].includes(response.status)) {
+        throw new Error('Cannot load ' + url + ' HTTP ' + response.status);
+      }
+    }
+    repos.push(formatRepo(repo, contributors, languages, g0vJsonUrl, g0vJson));
   }
 
-  const languages = res.data;
-
-  return {
-    languages,
-    languagePrimary: Object.keys(languages)[0],
-    languageSecondary: Object.keys(languages)[1],
-  };
+  logs.push(`${repos.length} repos`);
+  return { repos, logs };
 }
 
-async function processRepo(repo) {
-  const [
-    contributors,
-    { languages, languagePrimary, languageSecondary },
-    { url: g0vJsonUrl, data: g0vJson },
-  ] = await Promise.all([
-    getContributors(repo),
-    getLanguages(repo),
-    getG0vJson(repo),
-  ]);
+module.exports = { getRepos, createClient };
 
+function formatRepo(repo, contributors, languages, g0vJsonUrl, g0vJson,
+  languagePrimary = languages[0], languageSecondary = languages[1]) {
   // only keep necessary data
   return {
     name: repo.name,
@@ -203,47 +116,17 @@ async function processRepo(repo) {
     disabled: repo.disabled,
     license: repo.license,
     forks: repo.forks,
-    open_issues: repo.open_issues,
     stargazers_count: repo.stargazers_count,
     watchers_count: repo.watchers_count,
-    open_issues_count: repo.open_issues_count,
     watchers: repo.watchers,
     default_branch: repo.default_branch,
     // optional g0v.json
     g0vJsonUrl,
     g0vJson,
     // custom
-    languages: Object.keys(languages || {}).map((key) => key),
+    languages,
     languagePrimary,
     languageSecondary,
     contributors,
   };
-}
-
-async function getIssues(repoNames) {
-  const query = {
-    q: `type:issues+state:open+${repoNames.map((x)=>`repo:${x}`).join('+')}`,
-    sort: 'created',
-    order: 'desc',
-    per_page: 100,
-  };
-
-  const { data: { items } } = await octokit.search.issuesAndPullRequests(query);
-  return items;
-}
-
-async function getAllRepos(repoNames) {
-  const query = {
-    q: `fork:false+${repoNames.map((x)=>`repo:${x}`).join('+')}`,
-    sort: 'updated',
-    order: 'desc',
-    per_page: 100,
-  };
-
-  const data = await octokit.paginate(octokit.search.repos, query);
-  return data;
-}
-
-async function getAllReposForOrg(org) {
-  return octokit.paginate(octokit.repos.listForOrg, { org, per_page: 100 });
 }

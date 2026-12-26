@@ -1,4 +1,6 @@
 {
+  "header.search": "全站搜尋",
+  "header.directory": "專案目錄",
   "app.name": "令人驚奇的零時政府",
   "app.updatedAt": "更新於",
 
@@ -36,7 +38,6 @@
   "table.g0vJsonProject.language": "主要語言",
   "table.g0vJsonProject.language2": "次要語言",
   "table.g0vJsonProject.allLanguages": "所有語言",
-  "table.g0vJsonProject.issues": "議題",
   "table.g0vJsonProject.contributors": "貢獻者",
   "table.g0vJsonProject.createdAt": "創立時間",
   "table.g0vJsonProject.pushedAt": "最近更新於",
@@ -73,7 +74,6 @@
   "table.repo.language": "主要語言",
   "table.repo.language2": "次要語言",
   "table.repo.allLanguages": "所有語言",
-  "table.repo.issues": "議題",
   "table.repo.contributors": "貢獻者",
   "table.repo.createdAt": "創立時間",
   "table.repo.pushedAt": "最後更新於",
@@ -81,7 +81,7 @@
   "table.repo.githubRepo": "GitHub 源碼庫",
   "table.repo.hackmdUrl": "Hackmd 共筆標籤",
 
-  "table.developer.title": "開發者列表",
+  "table.developer.title": "參與者名錄",
   "table.developer.type": "類別",
   "table.developer.avatar": "頭像",
   "table.developer.githubId": "ID",
@@ -129,17 +129,6 @@
   "table.proposal.otherDocument": "其他文件",
   "table.proposal.proposalCount": "提案數",
 
-  "table.task.listTitle": "任務列表",
-  "table.task.source": "來源",
-  "table.task.githubRepo": "GitHub 源碼庫",
-  "table.task.title": "名稱",
-  "table.task.description": "敘述",
-  "table.task.labels": "標籤",
-  "table.task.createdAt": "發表於",
-  "table.task.comments": "討論",
-  "table.task.avatar": "作者頭像",
-  "table.task.author": "作者IDs",
-  "table.task.authorAssociation": "作者關係",
 
   "table.link.listTitle": "連結列表",
   "table.link.name": "名稱",
@@ -153,7 +142,6 @@
 
   "header.findProjects": "找專案",
   "header.findProposals": "找提案",
-  "header.findTasks": "找任務",
   "header.findOrganizations": "找團隊",
   "header.findRepositories": "找GitHub",
   "header.findDevelopers": "找幫手",
@@ -164,8 +152,6 @@
   "project.dashboard": "首頁",
   "project.proposals": "提案",
   "project.repos": "GitHub",
-  "project.tasks": "任務",
-  "project.recentTasks": "近期任務",
   "project.cowritings": "共筆",
   "project.links": "相關連結",
   "project.developers": "開發人員",
