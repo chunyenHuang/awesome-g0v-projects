@@ -17,10 +17,26 @@ function readCsv(name) {
   });
 }
 
-async function download(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(90000) });
-  if (!response.ok) throw new Error(url + ' returned ' + response.status);
-  return response.text();
+async function download(url, request = fetch, wait = require('node:timers/promises').setTimeout) {
+  for (let attempt = 0; ; attempt++) {
+    let response;
+    try {
+      response = await request(url, { signal: AbortSignal.timeout(90000) });
+      if (response.ok) return await response.text();
+      await response.body?.cancel();
+      throw new Error(url + ' returned ' + response.status);
+    } catch (error) {
+      const transient = response && !response.ok
+        ? [408,429,500,502,503,504].includes(response.status)
+        : error.name === 'TimeoutError' || error instanceof TypeError;
+      if (!transient || attempt >= 3) throw error;
+      const retryAfter = Number(response?.headers?.get('retry-after')) || 0;
+      const seconds = Math.max(5 * 2 ** attempt,retryAfter);
+      if (seconds > 120) throw error;
+      console.warn('Retrying download from',new URL(url).hostname,'in',seconds,'seconds');
+      await wait(seconds * 1000);
+    }
+  }
 }
 
 function writeData(dir, { projects, owners, tags, db, posts, repos, logs }) {
