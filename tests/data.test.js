@@ -34,3 +34,19 @@ test('blank proposal rows never shift spreadsheet row numbers', () => {
   assert.deepEqual(db[0].three_brief, ['X','Y']);
   assert.throws(() => parse('not a sheet'));
 });
+
+test('external downloads recover from 503, cap retries and stop immediately on 404',async()=>{
+  const {download,archive} = require('../functions/process');
+  const delays = [];
+  const wait = ms => delays.push(ms);
+  let attempts = 0;
+  const flaky = async()=>++attempts===1 ? new Response(null,{status:503}) : new Response('ok');
+  assert.equal(await download(archive,flaky,wait),'ok');
+  assert.deepEqual(delays,[5000]);
+  delays.length = 0;
+  await assert.rejects(download(archive,async()=>new Response(null,{status:503}),wait),/503/);
+  assert.deepEqual(delays,[5000,10000,20000]);
+  delays.length = 0;
+  await assert.rejects(download(archive,async()=>new Response(null,{status:404}),wait),/404/);
+  assert.equal(delays.length,0);
+});
