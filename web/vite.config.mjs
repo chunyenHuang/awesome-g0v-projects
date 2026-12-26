@@ -1,9 +1,12 @@
+import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { readCsv } = require('../functions/process');
 const { projectPath } = require('../functions/pages');
 
+const { publication } = require('../functions/publication');
 export default {
+  define: { __PUBLICATION__:JSON.stringify(publication(fileURLToPath(new URL('./public/',import.meta.url)))) },
   server: { watch: { ignored: ['**/public/projects/**', '**/public/people/**', '**/public/data/**'] } },
   plugins: [{
     name: 'project-paths',

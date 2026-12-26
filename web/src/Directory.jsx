@@ -1,3 +1,4 @@
+import Publication from './components/Publication';
 import React, { useEffect, useState } from 'react';
 import { Redirect, Route, Switch, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -41,8 +42,7 @@ export default function Directory() {
         <a href="/projects/index.html">{en ? 'Directory' : '專案目錄'}</a>
         <a href="#/unsolved">{en ? 'Unassigned' : '未歸檔資料'}</a>
         <a href="#/info">{en ? 'Data sources' : '資料來源'}</a>
-        {updatedAt && <span>{en ? 'Updated' : '更新於'} {updatedAt.slice(0,10)}</span>}
-      </footer>
+      <Publication en={en}/></footer>
     </main>
   </div>;
 }
