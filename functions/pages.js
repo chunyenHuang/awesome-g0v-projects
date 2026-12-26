@@ -27,7 +27,7 @@ function decodePath(url) {
   try { return decodeURI(pathname); } catch { return pathname; }
 }
 
-function page(title, description, route, type, body, keywords) {
+function renderPage(footer, title, description, route, type, body, keywords) {
   const url = site + route;
   const schema = { '@context': 'https://schema.org', '@type': type, name: title, description, url, keywords, inLanguage: 'zh-Hant-TW' };
   const profile = route.startsWith('/people/');
@@ -47,10 +47,11 @@ ${profile || project ? '<link rel="stylesheet" href="/network.css">' : ''}
 <body class="home ${profile ? 'person' : project ? 'directory' : 'reading'}">${project ? `<div id="project-root" data-project="${esc(title)}">` : ''}<header><div class="wrap">
 <a class="brand" href="/"><img src="/g0v.svg" width="74" height="31" alt="g0v"> Awesome Projects</a>
 <nav>${link('/', '全站搜尋')}${link(directory, '專案目錄')}</nav></div></header>
-${profile ? '<div class="skyline"></div><main class="wrap">' : project ? '<main class="wrap profile">' : `<div class="panorama"></div><main class="wrap"><h1>${esc(title)}</h1><p>${esc(description)}</p>`}${body}</main>${project ? '</div><script type="module" src="/project.js"></script>' : ''}</body></html>`;
+${profile ? '<div class="skyline"></div><main class="wrap">' : project ? '<main class="wrap profile">' : `<div class="panorama"></div><main class="wrap"><h1>${esc(title)}</h1><p>${esc(description)}</p>`}${body}</main><footer class="wrap static-footer">${footer}</footer>${project ? '</div><script type="module" src="/project.js"></script>' : ''}</body></html>`;
 }
 
 function generate(root, profiles = {}) {
+  const page = renderPage.bind(null,require('./publication').publication(root)[0]);
   const read = name => JSON.parse(fs.readFileSync(path.join(root, 'data', name + '.json'))).data;
   const write = (file, value) => fs.writeFileSync(path.join(root, file), value);
   const projectData = JSON.parse(fs.readFileSync(path.join(root,'data/projects.json')));

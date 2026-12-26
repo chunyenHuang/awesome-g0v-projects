@@ -1,3 +1,4 @@
+import Publication from './components/Publication';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -20,7 +21,7 @@ function Profile({project}) {
       </article>
       <footer><a href="/#/">{en ? 'Search' : '全站搜尋'}</a>
         <a href="/projects/index.html">{en ? 'Directory' : '專案目錄'}</a>
-        <a href="/#/info">{en ? 'Data sources' : '資料來源'}</a></footer>
+        <a href="/#/info">{en ? 'Data sources' : '資料來源'}</a><Publication en={en}/></footer>
     </main>
   </div>;
 }

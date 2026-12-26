@@ -1,3 +1,4 @@
+import Publication from './Publication';
 import { personFor } from '../identities.mjs';
 import RelatedLink from './RelatedLink';
 import { projectUrl } from '../projectUrl';
@@ -215,7 +216,7 @@ export default function Landing() {
               </article>)}</div>
           </section>
         </>}
-        <footer><a href="/projects/index.html">{tr('專案目錄','Directory')}</a><a href="/data/projects.json">{tr('開放資料','Open data')}</a><a href="https://g0v.tw/">{tr('關於 g0v','About g0v')}</a></footer>
+        <footer><a href="/projects/index.html">{tr('專案目錄','Directory')}</a><a href="/data/projects.json">{tr('開放資料','Open data')}</a><a href="https://g0v.tw/">{tr('關於 g0v','About g0v')}</a><Publication en={en}/></footer>
       </div>
     </main>
   </div>;
