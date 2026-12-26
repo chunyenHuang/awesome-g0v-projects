@@ -1,4 +1,43 @@
-const similarity = require('similarity');
+const { classify } = require('./taxonomy');
+const aliases = require('../../data/hackmd-tags.json');
+const normalize = value => (value || '').normalize('NFKC').trim().toLowerCase();
+
+const phrases = Object.entries(require('../../data/hackmd-titles.json'))
+  .flatMap(([name, words]) => words.map(word => [name, word]))
+  .sort((a, b) => b[1].length - a[1].length)
+  .map(([name, word]) => [name, new RegExp('(?<![a-z0-9])' + word.replaceAll('.', '\\.') + '(?![a-z0-9])')]);
+
+function indexNotes(notes) {
+  const byKey = new Map();
+  function add(key, note) {
+    if (!byKey.has(key)) byKey.set(key, new Set());
+    byKey.get(key).add(note);
+  }
+  for (const note of notes) {
+    for (const id of [note.id, note.shortId]) if (id) add('id:' + id, note);
+    if (note.title) {
+      const title = normalize(note.title);
+      add('title:' + title, note);
+      const plain = title.replace(/https?:\/\/\S+/g, '');
+      const match = phrases.find(([, pattern]) => pattern.test(plain));
+      if (match) add('title:' + normalize(match[0]), note);
+    }
+    for (const tag of note.tags || []) add('tag:' + normalize(tag), note);
+  }
+  return (name, urls) => {
+    const keys = ['title:' + normalize(name)];
+    for (const tag of aliases[name] || []) keys.push('tag:' + normalize(tag));
+    for (const { url } of urls) {
+      if (!URL.canParse(url)) continue;
+      const { hostname, pathname } = new URL(url);
+      if (!['g0v.hackmd.io', 'hackmd.io'].includes(hostname)) continue;
+      for (const part of pathname.split('/')) keys.push('id:' + part);
+    }
+    const matches = new Set();
+    for (const key of keys) for (const note of byKey.get(key) || []) matches.add(note);
+    return [...matches].sort((a, b) => Date.parse(b.lastchangeAt) - Date.parse(a.lastchangeAt));
+  };
+}
 const moment = require('moment');
 
 const isValidLink = (string) => {
@@ -6,6 +45,7 @@ const isValidLink = (string) => {
 };
 
 const associate = (projects, repos = [], g0vDbData = [], hackmds = []) => {
+  const matchNotes = indexNotes(hackmds);
   const updatedProjects = projects
     .map((item) => {
       const projectName = item.name;
@@ -28,7 +68,7 @@ const associate = (projects, repos = [], g0vDbData = [], hackmds = []) => {
 
       let totalContributors = 0;
       item.repos = repos
-        .filter((x) => item.github_repos.includes(x.full_name))
+        .filter((x) => item.github_repos.some(name => name.toLowerCase() === x.full_name.toLowerCase()))
         .map(addProjectName)
         .map((x) => {
           totalContributors += x.contributors.length;
@@ -38,9 +78,9 @@ const associate = (projects, repos = [], g0vDbData = [], hackmds = []) => {
       item.github_contributors_count = totalContributors;
 
       const lastProposedDate = (item.proposals[0] || {}).date;
-      item.lastProposedDate = lastProposedDate ? moment(lastProposedDate).toISOString() : null;
+      item.lastProposedDate = lastProposedDate ? moment.utc(lastProposedDate, [moment.ISO_8601, "YYYY/M/D"]).toISOString() : null;
 
-      const lastRepoUpdatedDate = (item.repos[0] || {}).pushed_at;
+      const lastRepoUpdatedDate = item.repos.map(r => r.pushed_at).filter(Boolean).sort().pop();
       item.lastRepoUpdatedDate = lastRepoUpdatedDate ? moment(lastRepoUpdatedDate).toISOString() : null;
 
       // fill homepage url if possible
@@ -59,7 +99,7 @@ const associate = (projects, repos = [], g0vDbData = [], hackmds = []) => {
       const urls = [];
 
       const addUrl = (name, url) => {
-        if (url) urls.push({ name, url });
+        if (typeof url === 'string' && /^https?:\/\//i.test(url)) urls.push({ name, url });
       };
 
       addUrl('homepage', item.homepage);
@@ -68,8 +108,8 @@ const associate = (projects, repos = [], g0vDbData = [], hackmds = []) => {
       item.proposals.forEach((proposal) => {
         addUrl('guideline', proposal.guideline);
         addUrl('doc', proposal.other_document);
-        addUrl('doc2', proposal.other_document2);
-        addUrl('doc3', proposal.other_document3);
+        addUrl('doc2', proposal.other_document_2);
+        addUrl('doc3', proposal.other_document_3);
         addUrl('video', proposal.video_link);
 
         proposal.three_brief = proposal.three_brief.filter((x) => x);
@@ -89,54 +129,19 @@ const associate = (projects, repos = [], g0vDbData = [], hackmds = []) => {
 
       item.repos.forEach((repo) => {
         addUrl('repo', repo.html_url);
-        if (typeof repo.g0vJson === 'object') {
+        if (repo.g0vJson && typeof repo.g0vJson === 'object') {
           addUrl('document', repo.g0vJson.document);
           addUrl('homepage', repo.g0vJson.homepage);
         }
       });
 
-      const matchedHackmds = hackmds
-        .filter((hackmd) => {
-          const { id } = hackmd;
+      item.hackmds = matchNotes(item.name, urls).map(addProjectName);
 
-          const matchedUrl = urls.find(({ url }) => url.includes(id));
-          if (matchedUrl) return true;
-
-          return false;
-        });
-      const matchedHackmdsIds = matchedHackmds.map(({ id }) => id);
-      const targetHackmdTags = matchedHackmds.reduce((tags, item) => {
-        return [...tags, ...(item.tags || [])];
-      }, []);
-
-      const otherHackmds = hackmds
-        .filter((hackmd) => {
-          const { id, title } = hackmd;
-          // dot not add the exact match again.
-          if (matchedHackmdsIds.includes(id)) return false;
-
-          // use the tags from the exact matched hackmd
-          // if there is any matched tag.
-          if (hackmd.tags && hackmd.tags.some((x) => targetHackmdTags.includes(x))) {
-            return true;
-          }
-
-          // TODO: use partial match for tags
-          if (similarity(item.name, title) >= 0.8) {
-            return true;
-          }
-
-          return false;
-        });
-
-      item.hackmds = [...matchedHackmds, ...otherHackmds]
-        .map(addProjectName);
-
-      const lastHackmdUpdatedDate = (item.hackmds[0] || {}).lastchangeAt;
+      const lastHackmdUpdatedDate = item.hackmds.map(h => h.lastchangeAt).filter(Boolean).sort().pop();
       item.lastHackmdUpdatedDate = lastHackmdUpdatedDate ? moment(lastHackmdUpdatedDate).toISOString() : null;
 
       item.lastUpdatedAt = [
-        // item.lastProposedDate,
+        item.lastProposedDate,
         item.lastRepoUpdatedDate,
         item.lastHackmdUpdatedDate,
       ].filter((x) => x).sort((a, b) => a > b ? -1 : 1)[0];
@@ -157,9 +162,9 @@ const associate = (projects, repos = [], g0vDbData = [], hackmds = []) => {
         });
       });
 
-      item.needs.filter((x) => x).map((x) => x.replace(/\n\r/g, ' '));
 
-      return item;
+
+      return classify(item);
     });
 
   const addMissingProjectName = (x) => {

@@ -1,0 +1,62 @@
+.home .panorama{background:#b9e7ff url(/taiwan.png) center bottom/100% 135% no-repeat;height:clamp(148px,14vw,225px);border-bottom:2px solid var(--ink);display:grid;justify-items:center;align-content:start;padding-top:clamp(22px,2.5vw,47px)}
+.home .panorama h1,.home .detail-title{font-size:clamp(26px,2.6vw,40px);overflow-wrap:anywhere}
+.directory main.wrap{width:min(1320px,92%)}
+.sections,.subnav{display:flex;gap:12px;margin:26px 0;flex-wrap:wrap}
+.sections a,.subnav a,.subnav button{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;border-radius:10px;font-weight:650;background:white;border:1.5px solid var(--ink);box-shadow:2px 3px var(--ink)}
+.sections a{flex:1}
+.sections svg{width:26px;height:26px}
+.sections a:hover,.subnav a:hover,.subnav button:hover{background:#eefbf7;transform:translateY(-2px)}
+.sections a[aria-current],.subnav a[aria-current],.subnav button[aria-pressed=true]{background:#ccf3e3}
+.subnav{margin:18px 0 26px;font-size:14px}
+.subnav a,.subnav button{padding:7px 13px;box-shadow:1px 2px var(--ink)}
+.directory .panel,.directory .data-table,.directory .MuiCard-root{border:1.5px solid var(--ink);border-radius:13px;box-shadow:3px 4px var(--ink);overflow:hidden;background:white}
+.directory .data-table .data-table{box-shadow:none}
+.directory .panel{padding:22px;overflow-wrap:anywhere}
+.directory .panel h2{font-size:20px;margin-bottom:15px}
+.directory .panel a,.directory .MuiLink-root{color:var(--green);font-weight:600}
+.directory .panel a:hover,.directory .MuiLink-root:hover{text-decoration:underline}
+.directory .MuiToolbar-root{color:var(--ink);padding-inline:18px}
+.directory .MuiTypography-h6{font:750 20px system-ui;display:flex;gap:10px;align-items:center}
+.directory .MuiTypography-h6:before{content:'';display:block;background:#19af90;box-shadow:2px 2px var(--ink);width:5px;height:18px}
+.directory .MuiTableCell-head{white-space:nowrap;background:#edf7f2;border-block:1px solid #c9ddd7}
+.directory .MuiTableCell-body,.directory .MuiTableCell-head{font-family:inherit;color:var(--ink);line-height:1.5;font-size:14px}
+.directory .MuiTableCell-body{padding:13px 10px;border-color:#d9e3e1}
+.directory .MuiTableCell-body ul{margin:0;padding:0;list-style:none}
+.directory .MuiTableCell-body .MuiLink-root{font-size:14px!important}
+.directory .MuiTableRow-hover:hover{background:#f2faf6}
+.directory .MuiButton-outlinedPrimary{color:#076652;border-color:var(--green);border-radius:7px;white-space:nowrap}
+.directory .MuiIconButton-root{color:#365566}
+.directory .Mui-disabled{opacity:.48}
+.directory .detail-title{margin:20px 0 8px}
+.directory .summary{color:#466371}
+.directory .details{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.directory .details>div{display:grid;gap:20px;min-width:0}
+.directory .details .MuiGrid-container{width:100%;padding:0;margin:0}
+.directory .details .MuiCard-root{margin:0 4px 6px 0;max-width:100%}
+.directory .details iframe{max-width:100%}
+.directory .details ul{margin:0;padding-left:22px;}
+.directory .details li{padding:4px}
+.directory .tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.directory .tags a{background:#daf4e9;padding:3px 9px;border-radius:6px;font-size:14px;color:#086550}
+.directory footer span{margin-left:auto}
+@media(max-width:850px){
+ .sections{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
+ .sections a{font-size:14px;gap:6px;padding:7px 3px}
+ .sections svg{width:22px;height:22px}
+ .directory .details{grid-template-columns:1fr}
+ .directory .MuiToolbar-root{padding-inline:6px}
+ .directory .MuiTypography-h6{font-size:16px}
+ .directory .MuiIconButton-root{padding:7px}
+ .directory .MuiTablePagination-toolbar{font-size:12px}
+ .directory .MuiTablePagination-actions{margin-left:4px}
+ .directory .MuiTablePagination-input{margin-inline:5px}
+ .directory .MuiTableCell-body{font-size:13px}
+ .directory .panel{padding:16px}
+ .directory footer span{margin:0}
+}
+@media(max-width:520px){.home .panorama{height:115px;background-size:100% 110%}.home .panorama h1{font-size:23px}.subnav{gap:8px}.subnav a,.subnav button{padding:5px 9px}}
+@media(max-width:850px){
+ .sections{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .sections a{grid-column:span 2}
+ .sections a:nth-child(n+4){grid-column:span 3}
+}

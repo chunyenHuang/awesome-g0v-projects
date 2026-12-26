@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+body{margin:0;overflow-wrap:anywhere}
+.reading .wrap{width:min(1080px,90%)}
+.reading .panorama{height:clamp(110px,12vw,180px);background:#afe5ff url(/taiwan.png) center bottom/100% 128%;border-bottom:2px solid var(--ink)}
+.reading main.wrap{padding:32px 0 60px}
+.reading h1{font-size:clamp(26px,3vw,38px)}
+.reading main p{margin:12px 0 24px;color:#476174}
+.reading main a{color:#086653;text-underline-offset:4px}
+.reading main a:hover{text-decoration:underline}
+.reading .open{display:inline-block;background:#087660;color:white;border:1.5px solid var(--ink);border-radius:9px;box-shadow:2px 3px var(--ink);padding:10px 18px}
+.reading .blocks,.reading ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px;margin:28px 0 0;padding:0}
+.reading ol{grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:13px}
+.reading article,.reading ol a{background:white;border:1.5px solid var(--ink);border-radius:12px;box-shadow:2px 3px var(--ink);padding:22px}
+.reading ol a{display:flex;align-items:center;padding:14px 18px;height:100%;font-weight:600}
+.reading ol a:hover{background:#dff7eb;transform:translateY(-2px)}
+.reading ul{padding-left:20px;line-height:1.75;margin-bottom:0}
+.reading h2{font-size:20px}
+.reading ul li{padding:4px}
+@media(max-width:780px){.reading .blocks,.reading ol{grid-template-columns:1fr}.reading nav a:first-child{display:block}.reading nav a:last-child{display:none}}

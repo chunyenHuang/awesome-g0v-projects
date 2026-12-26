@@ -1,116 +1,77 @@
-const AWS = require('aws-sdk');
-const csv = require('csvtojson');
-const request = require('request');
-const moment = require('moment');
-const fetch = require('node-fetch');
-
-const { getReposAndIssues } = require('./helper');
-const g0vDb = require('./g0vDb');
+const fs = require('node:fs');
+const path = require('node:path');
+const { parse } = require('csv-parse/sync');
+const { createClient, getRepos } = require('./helper');
+const proposals = require('./g0vDb');
 const associate = require('./associate');
 
-const s3 = new AWS.S3();
-const client = new AWS.SecretsManager({ region: 'us-east-1' });
+const sheet = 'https://docs.google.com/spreadsheets/d/1C9-g1pvkfqBJbfkjPB0gvfBbBxVlWYJj6tTVwaI5_x8/export?format=csv&gid=1563040282';
+const archive = 'https://raw.githubusercontent.com/g0v-data/g0v-hackmd-archive/main/posts.json';
+const csvBase = 'https://github.com/chunyenHuang/awesome-g0v-projects/blob/master/data/';
+const output = path.resolve(__dirname, '../../web/public/data');
+const cache = path.resolve(__dirname, '../../.cache/repos.json');
 
-const {
-  S3_BUCKET_DATA,
-  SECRET_NAME,
-  CSV_URL,
-} = process.env;
+function readCsv(name) {
+  return parse(fs.readFileSync(path.resolve(__dirname, '../../data', name + '.csv')), {
+    columns: true, trim: true, skip_empty_lines: true, bom: true,
+  });
+}
 
-let updatedAt;
+async function download(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(90000) });
+  if (!response.ok) throw new Error(url + ' returned ' + response.status);
+  return response.text();
+}
 
-const uploadJsonData = async (filename, data, source) => {
-  const params = {
-    Bucket: S3_BUCKET_DATA,
-    Key: filename,
-    Body: JSON.stringify({ updatedAt, source, data }),
-    ContentType: 'application/json',
-    ACL: 'public-read',
-    CacheControl: 'max-age=3600',
-  };
-  await s3.putObject(params).promise();
-};
-
-const getSecret = async () => {
-  const data = await client.getSecretValue({ SecretId: SECRET_NAME }).promise();
-  let secret;
-  if ('SecretString' in data) {
-    secret = data.SecretString;
-  } else {
-    const buff = new Buffer(data.SecretBinary, 'base64');
-    secret = buff.toString('ascii');
+function writeData(dir, { projects, owners, tags, db, posts, repos, logs }) {
+  if (![projects, owners, tags, db, posts, repos].every(rows => Array.isArray(rows) && rows.length)) {
+    throw new Error('Empty data source');
   }
-  return JSON.parse(secret);
-};
-
-const getHackmdData = async () => {
-  try {
-    const headers = {
-      'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
-      'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36',
-    };
-
-    const hackmdOverviewUrl = 'https://g0v.hackmd.io/api/overview';
-    const res = await fetch(hackmdOverviewUrl, { method: 'GET', headers });
-
-    const hackmdOverviewData = await res.json();
-
-    return { hackmdOverviewUrl, hackmdOverviewData };
-  } catch (e) {
-    // https://raw.githubusercontent.com/g0v-data/g0v-hackmd-archive/main/posts.json
-    // 因為現在 g0v.hackmd 搬進 hackmd 的 AWS 環境中，比照 hackmd 本身的資安規範，因此 WAF 變嚴格
-    // 不過先前揪松這邊有跟 hackmd 申請讓揪松的 IP 進到白名單，這樣才能讓 g0v-hackmd-archive 可以繼續運作，這邊就可以每小時更新一次資料了
-    const hackmdOverviewUrl = 'https://raw.githubusercontent.com/g0v-data/g0v-hackmd-archive/main/posts.json';
-
-    const res = await fetch(hackmdOverviewUrl);
-    const hackmdOverviewData = await res.json();
-
-    return { hackmdOverviewUrl, hackmdOverviewData: Object.values(hackmdOverviewData) };
+  const rows = new Set(db.map(p => p.row));
+  for (const p of projects) {
+    if (p.g0v_db_rows.split(',').some(row => row && !rows.has(Number(row)))) {
+      throw new Error('Missing proposal for ' + p.name);
+    }
   }
-};
+  const publicFields = ({email,...rest}) => rest;
+  const result = associate(projects, repos, db.map(publicFields), posts);
+  const updatedAt = new Date().toISOString();
+  fs.mkdirSync(dir, { recursive: true });
+  function save(key, data, source) {
+    fs.writeFileSync(path.join(dir, key + '.json'), JSON.stringify({ updatedAt, source, data }));
+    console.log(key, data.length);
+  }
+  save('projects', result.updatedProjects, csvBase + 'projects.csv');
+  save('repos', result.updatedRepos, 'GitHub');
+  save('hackmd', result.updatedHackmds, archive);
+  save('g0vDbData', result.updatedG0vData, sheet);
+  const known = new Set(tags.map(tag => tag.name));
+  for (const name of new Set(result.updatedProjects.flatMap(p => p.tags))) {
+    if (!known.has(name)) tags.push({ name, source: 'project' });
+  }
+  save('tags', tags, csvBase + 'tags.csv');
+  save('owners', owners.map(publicFields), csvBase + 'owners.csv');
+  save('logs', logs, 'GitHub Actions');
+}
 
-exports.handler = async () => {
-  const { GITHUB_API_KEY: githubApiKey } = await getSecret();
+async function main() {
+  if (!process.env.GITHUB_TOKEN) throw new Error('Set GITHUB_TOKEN to refresh public data');
+  const projects = readCsv('projects');
+  const previous = fs.existsSync(cache) ? JSON.parse(fs.readFileSync(cache)) : [];
+  const github = await getRepos(projects, createClient(process.env.GITHUB_TOKEN), previous);
+  const [csv, json] = await Promise.all([download(sheet), download(archive)]);
+  // Keep overview metadata only. Full note bodies would be duplicated in projects.json.
+  const posts = Object.values(JSON.parse(json)).filter(p => p?.id)
+    .map(({ content, ...overview }) => overview);
+  const snapshot = JSON.stringify(github.repos);
+  writeData(output, { projects, tags: readCsv('tags'), owners: readCsv('owners'),
+    db: proposals(csv), posts, ...github });
+  fs.mkdirSync(path.dirname(cache), { recursive: true });
+  fs.writeFileSync(cache, snapshot);
+}
 
-  const projectsCsvUrl = `${CSV_URL}/projects.csv`;
-  const tagsCsvUrl = `${CSV_URL}/tags.csv`;
-  const ownersCsvUrl = `${CSV_URL}/owners.csv`;
-
-  const [
-    projects,
-    tags,
-    owners,
-    { url: g0vDataUrl, data: g0vDbData },
-  ] = await Promise.all([
-    csv().fromStream(request.get(projectsCsvUrl)),
-    csv().fromStream(request.get(tagsCsvUrl)),
-    csv().fromStream(request.get(ownersCsvUrl)),
-    g0vDb(),
-  ]);
-  const { repos, issues, logs } = await getReposAndIssues(projects, githubApiKey);
-
-  const { hackmdOverviewUrl, hackmdOverviewData } = await getHackmdData();
-
-  const {
-    updatedProjects,
-    updatedRepos,
-    updatedHackmds,
-    updatedG0vData,
-  } = associate(projects, repos, g0vDbData, hackmdOverviewData);
-
-  updatedAt = moment().toISOString();
-
-  await Promise.all([
-    uploadJsonData('projects.json', updatedProjects, projectsCsvUrl),
-    uploadJsonData('repos.json', updatedRepos, 'GitHub'),
-    uploadJsonData('hackmd.json', updatedHackmds, hackmdOverviewUrl),
-    uploadJsonData('g0vDbData.json', updatedG0vData, g0vDataUrl.split('?')[0]),
-
-    uploadJsonData('tags.json', tags, tagsCsvUrl),
-    uploadJsonData('owners.json', owners, ownersCsvUrl),
-    uploadJsonData('issues.json', issues, 'GitHub'),
-    uploadJsonData('logs.json', logs, 'Server'),
-  ]);
-
-  return 'ok';
-};
+if (require.main === module) main().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});
+module.exports = { readCsv, writeData, download, sheet, archive };

@@ -1,11 +1,11 @@
-const fetch = require('node-fetch');
+const { parse } = require('csv-parse/sync');
 
-module.exports = async () => {
-  const url = 'https://sheets.googleapis.com/v4/spreadsheets/1C9-g1pvkfqBJbfkjPB0gvfBbBxVlWYJj6tTVwaI5_x8/values/%E5%A4%A7%E6%9D%BE%E6%8F%90%E6%A1%88%E5%88%97%E8%A1%A8!A1:W10000?key=AIzaSyBhiqVypmyLHYPmqZYtvdSvxEopcLZBdYU'; // eslint-disable-line
-  const res = await fetch(url);
-  const { values } = await res.json();
-
-  const headers = values.shift().map((x) => x.replace(/ /g, '_'));
+module.exports = (csv) => {
+  const values = parse(csv, { bom: true, to: 10000 });
+  const headers = values.shift().slice(0, 23).map(x => x.replace(/ /g, '_'));
+  for (const key of ['project', 'date', 'manpower', 'tags', 'three_brief']) {
+    if (!headers.includes(key)) throw new Error('Missing proposal column ' + key);
+  }
 
   const data = values
     .map((row, rowIndex) => {
@@ -22,10 +22,8 @@ module.exports = async () => {
         return obj;
       }, {});
     })
-    .sort((a, b) => a.date > b.date ? -1 : 1);
+    .filter(item => item.project.trim())
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
-  return {
-    url,
-    data,
-  };
+  return data;
 };

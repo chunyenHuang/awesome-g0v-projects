@@ -1,36 +1,54 @@
-# This workflow will do a clean install of node dependencies, build the source code and run tests across different versions of node
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
-
-name: Publish to AWS
-
+name: Refresh and publish Pages
 on:
   push:
-    branches: [ master ]
+    branches: [master]
+  schedule:
+    - cron: '0 19 * * *' # 03:00 Asia/Taipei (UTC+8)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 
 jobs:
-  publish:
-
+  build:
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        node-version: [12.x]
-
+    timeout-minutes: 150
     steps:
-    - uses: actions/checkout@v2
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v1
-      with:
-        node-version: ${{ matrix.node-version }}
-    - run: npm ci
-    - run: cd web && npm ci
-    - run: npm run build:web
-    - name: Deploy GitHub Page
-      uses: peaceiris/actions-gh-pages@v3.5.7
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: ./web/build
-    - run: npm run deploy
-      env:
-        AWS_ACCESS_KEY_ID: ${{secrets.aws_access_key_id}}
-        AWS_SECRET_ACCESS_KEY: ${{secrets.aws_secret_access_key}}
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm ci --prefix web
+      - run: npm test
+      - uses: actions/cache@v5
+        with:
+          path: .cache/repos.json
+          key: public-repos-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: public-repos-v1-
+      - run: npm run data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: web/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish

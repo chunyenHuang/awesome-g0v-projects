@@ -1,11 +1,11 @@
 # awesome-g0v-projects
 
-這個方案已經停止開發，除了基本除錯外，不再新增功能。專案管理與整理將移至 [Aray](https://github.com/g0v/aray)
+透過全站搜尋、議題標籤、專案形式與永續發展目標，找到想參與的公民科技專案。
 
 有感與@ael在深夜聊天時發現，[好像社群一直沒有辦法維護 g0v project hub 這種東西](https://g0v-tw.slack.com/archives/C0386M58S/p1587666570002700)，決定做一個能夠整合並追蹤專案的使用者介面，讓新血能夠更容易地找到適合的專案或是讓管理者能了解專案進度。
 
-- [Website 網站](https://chunyenhuang.github.io/awesome-g0v-projects)
-- [data.json 開放資料](https://awesome-g0v-projects-dev-data.s3.amazonaws.com/data.json)
+- [Website 網站](https://awesome.g0v.tw/)
+- [專案開放資料](https://awesome.g0v.tw/data/projects.json)
 
 ## 我能找到什麼 | Features
 
@@ -13,7 +13,7 @@
 - 提案 (根據 [大松提案列表](https://docs.google.com/spreadsheets/d/1C9-g1pvkfqBJbfkjPB0gvfBbBxVlWYJj6tTVwaI5_x8/edit#gid=1563040282))
 - 共筆 (根據 [g0v hackmd](https://g0v.hackmd.io/?nav=overview))
 - GitHub Repo
-- 幫手
+- 參與者（坑主、具名提案人和 GitHub 貢獻者）
 
 ## 我能幫上什麼 | How can I help? 
 
@@ -75,35 +75,52 @@ g0v database (google sheets)
 
 以我自己的經歷，當初剛知道g0v的時候，我先到官網看，發現很多連結都失效(hub也不能登入，一開始還以為沒有人了)文章也停留在2016-2018，後來發現了slack，加入後在 #general 看到 #disfactory 的徵人廣告，加入了頻道後看了一下共筆和Github Repo，發現其實幫不上什麼忙(技術落差)，就變成廢人在裡面旁聽。又陸續加入了一些看似有趣的頻道，但很多都沒有人在使用了。偶爾我會看一下Hackmd的新文章，但大部分時間都在神遊和清理未讀訊息。想說如果有一個地方可以讓我找一下還有在進行的專案會很不錯，也想有一個像是賞金獵人版一樣的東西，可以看一下有什麼簡單的任務可解(目前就是 #general)。
 
-## Workflow
+## 本機開發
 
-- Create Github PR to update the source file  [organization.csv](data/organizations.csv)
-- Every 12 hours
-  - AWS Lambda fetches github info (last update date, issues, contributors, details...)
-  - Update [data.json](https://awesome-g0v-projects-dev-data.s3.amazonaws.com/data.json) in S3 bucket
-  
-## Developement
+使用 Node.js 24。在根目錄執行以下指令。首次更新資料前，請在本機環境設定有讀取公開資料權限的 GITHUB_TOKEN，避免將憑證寫入專案。
 
-### Frontend
-
-```bash
-cd web
-npm i
+```sh
+npm ci
+npm ci --prefix web
+npm test
+npm run data
 npm start
 ```
 
-### Backend
+資料更新會讀取公開提案試算表、HackMD 封存與 GitHub，將結果存入 web/public/data。已有資料可直接 npm start。修改 CSV 或關聯規則後重新執行 npm run data。npm run build 會產生 web/build，包含靜態專案頁、分類頁、搜尋索引、sitemap.xml 與 llms.txt。
 
-```bash
-npm i
-```
+## 資料維護
 
-## Deployment
+- data/projects.csv 以試算表原始列號與完整 GitHub 儲存庫名稱連結資料。新增專案前先比對坑主、共筆和程式庫，延續提案優先併入既有專案。
+- 共筆依網址、完整專案名、data/hackmd-tags.json 的標籤及 data/hackmd-titles.json 的專名比對。標題中的專名優先比對較長的詞。範本標題與無標題共筆保留供核對。
+- data/taxonomy.json 定義議題、形式和別名。分類先比對專案名與原始標籤，再參考提案關鍵字。以 data/project-topics.json 修正個別分類。
+- data/sdgs.json 記錄[聯合國永續發展目標](https://sdgs.un.org/2030agenda)的中文簡稱、細項及專案對照理由。只在資料支持時指定細項。編輯對照不代表認證或成效評估。
 
-### Frontend
+## 發布
 
-- gp-pages
+GitHub Pages 的來源選 GitHub Actions，保留 awesome.g0v.tw 自訂網域。每天台灣時間凌晨 3 點（前一天 UTC 19:00）、推送到 master 或手動觸發時，.github/workflows/publish.yml 會更新資料、建置並發布網站。使用 Actions 內建權杖與快取。首次同步可能需要等待 GitHub API 配額恢復。
 
-### Backend
+切換後確認既有專案連結、資料更新與 GA4 即時報表，在 Search Console 提交網站地圖。確認舊資料網址沒有外部使用者後，再另行停用舊排程與儲存服務。GA4 僅在正式站啟用，搜尋事件只記錄結果數和是否命中。
 
-- serverless (AWS)
+網站標誌取自 [g0v/landing-page](https://github.com/g0v/landing-page/tree/6379d3183099a06cb779ac5e074c48aaa62e145e/web/static/assets/img)。
+
+## 坑主與 GitHub 帳號對照
+
+`data/people.json` 是人物關聯的維護入口。每筆包含一個 GitHub 帳號、坑主名稱陣列及對照依據。第一個名稱是主要入口，其他名稱需要附上 aliasEvidence。原始 CSV 保留原始署名，不依同名或部分字串自動合併。
+
+- evidence 為 owners.csv 代表原始名單有可用的 GitHub 帳號。其餘填入同名帳號實際參與的專案程式庫，頁面會標明屬於推定對照。發現誤配可修正或移除該筆，重新建置即可。
+- 坑主名稱區分大小寫，GitHub 帳號忽略大小寫。共同署名只有已收錄的名稱才拆開比對。組織、匿名及機器人不列入個人對照。
+- `npm test` 檢查重複、別名、原始名單及角色合併。調整對照後重新執行 `npm run build`。人物清單依現有資料整理，不代表完整參與歷史。
+
+
+### 參與者資料更新
+
+每次更新都會重新整理程式庫與參與者資料。程式庫推送時間和預設分支都沒變時會沿用快取。此流程不抓取 GitHub Issues。
+
+設定 GITHUB_TOKEN 後，npm run data 會一併更新 GitHub 公開頭像網址與自介。已有本機專案資料時，可單獨執行 npm run profiles，再執行 npm run build 或重新啟動 npm start。自介以純文字嵌入介紹頁，頭像由訪客瀏覽器向 GitHub 載入。沒有自介時僅顯示參與摘要，頭像載入失敗時改用像素圖。
+
+### 專案活躍度與智慧搜尋
+
+每次建置時，取最近提案、GitHub 推送、共筆編輯中最新的有效日期。30 天內、31 至 180 天、超過 180 天和資料不足分開顯示，忽略未來日期。這些紀錄無法判斷團隊是否仍在招募。
+
+搜尋在瀏覽器使用靜態索引。web/src/intent.mjs 定義常見問法、議題同義詞與協作技能。可用「我會設計」「查證謠言」「最近活躍的專案」「我想找曾經做過教育與 AI 的人」測試。搜尋結果會標示解讀條件，可切回原文搜尋。技能以歷次需求為依據，人物依參與專案列出，未推斷個人專長。

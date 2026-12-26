@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{margin:0}
+.directory .profile{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+.profile .return{display:inline-block;margin:22px 0;font-weight:600;font-size:14px}
+.profile .intro{padding:32px 36% 34px 34px;background:linear-gradient(100deg,#e8f7ff 54%,transparent 78%),url(/taiwan.png) right bottom/auto 100% no-repeat #e8f7ff;border:2px solid var(--ink);border-radius:14px;box-shadow:3px 4px var(--ink)}
+.profile .intro h1{font-size:clamp(28px,3.3vw,46px);margin:10px 0;letter-spacing:0}
+.profile .intro p{font-size:17px;line-height:1.75}
+.profile .byline,.profile .actions,.profile .textlinks{display:flex;align-items:center;flex-wrap:wrap;gap:9px 20px;font-size:14px}
+.profile .byline{margin-top:16px;color:#385668}
+.profile .byline:first-child{margin:0;gap:9px;font-weight:bold;letter-spacing:1px}
+.profile .byline svg{width:26px;height:26px}
+.profile .actions{margin-top:22px;gap:12px}
+.profile .actions a{padding:9px 16px;background:white;border:1.5px solid var(--ink);border-radius:8px;box-shadow:2px 2px var(--ink);font-weight:650}
+.profile .actions a:first-child{background:var(--green);color:white}
+.profile .actions a:hover{transform:translateY(-2px)}
+.profile .story{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:6%;margin-top:36px}
+.profile .story section{margin-bottom:32px}
+.profile .story h2{font-size:21px;margin-bottom:15px}
+.profile .story h3{font-size:18px;margin:5px 0}
+.profile .story a,.profile summary,.profile button{color:var(--green);font-weight:650;cursor:pointer}
+.profile .story a:hover,.profile .return:hover{text-decoration:underline}
+.profile .entry,.profile .story li{border-top:1px solid #d1dfe1;padding:14px 0}
+.profile .entry p,.profile .entry small,.profile li small{font-weight:400;color:#506677;margin:4px 0}
+.profile .join{background:#e5f6ee;border-radius:12px;padding:22px}
+.profile .join p,.profile .textlinks{margin-top:10px}
+.profile .story ul{list-style:none;padding:0;margin:0}
+.profile .story button{border:1px solid #aabfc6;background:white;font:inherit;padding:6px 12px;border-radius:8px}
+.profile .tags{margin-top:6px}
+@media(max-width:760px){
+ .profile .story{display:block;margin-top:26px}
+ .profile .intro{padding:20px 20px 94px;background:linear-gradient(#e8f7ff calc(100% - 102px),transparent calc(100% - 65px)),url(/taiwan.png) center bottom/100% auto no-repeat #e8f7ff}
+ .profile .intro p{font-size:15px}
+ .profile .actions a{padding:7px 10px}
+}
+
+#project-root>.wrap{width:min(1100px,92%)}
+.profile .story ul{overflow-wrap:anywhere}
+.profile .story .tags a{max-width:100%}

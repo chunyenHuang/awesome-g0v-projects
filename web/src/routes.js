@@ -1,6 +1,5 @@
 import ProjectTable from './components/ProjectTable';
 import ProposalEventTable from './components/ProposalEventTable';
-import TaskTable from './components/TaskTable';
 import HackmdTagTable from './components/HackmdTagTable';
 import RepoTable from './components/RepoTable';
 // import OrganizationTable from './components/OrganizationTable';
@@ -11,7 +10,7 @@ import Unsolved from './components/Unsolved';
 
 export default [{
   title: 'header.findProjects',
-  paths: ['/', '/projects'],
+  paths: ['/projects'],
   component: ProjectTable,
 }, {
   title: 'header.project',
@@ -25,10 +24,6 @@ export default [{
   title: 'header.findProposals',
   paths: ['/proposals'],
   component: ProposalEventTable,
-}, {
-  title: 'header.findTasks',
-  paths: ['/tasks'],
-  component: TaskTable,
 }, {
   title: 'header.findCowriting',
   paths: ['/cowriting'],
