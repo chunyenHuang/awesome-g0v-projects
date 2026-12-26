@@ -52,3 +52,7 @@ jobs:
     steps:
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: publish
+        # Remove after upgrading to a release with actions/deploy-pages#433.
+        # Only this action's bundled artifact client still imports node:punycode.
+        env:
+          NODE_OPTIONS: --disable-warning=DEP0040
