@@ -60,3 +60,24 @@
  .sections a{grid-column:span 2}
  .sections a:nth-child(n+4){grid-column:span 3}
 }
+
+.directory .directory-content{padding-top:28px}
+.archive-tools{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin:0 0 24px}
+.archive-tools label{display:grid;gap:6px;font-weight:650;font-size:14px;min-width:0}
+.archive-tools select{width:100%;min-width:0;font:inherit;color:inherit;background:white;border:1.5px solid var(--ink);border-radius:9px;min-height:44px;padding:8px 36px 8px 12px;max-width:100%;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 17px center,right 12px center;background-size:5px 5px;background-repeat:no-repeat}
+.project-filters .archive-tools label{flex:1}
+.archive-tools a,.about a{color:#00674f;text-decoration:underline;text-underline-offset:3px}
+.archive-tools>a{padding-block:11px}
+.directory-content>.subnav{margin-top:0}
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;line-height:1.8;overflow-wrap:anywhere}
+.about .panel{padding:20px}
+.about details{grid-column:1/-1}
+.about summary{cursor:pointer;font-weight:bold}
+@media(max-width:700px){
+ .about{grid-template-columns:1fr}
+ .archive-tools{gap:10px}
+ .project-filters .archive-tools label{flex:1 1 40%}
+ .project-filters .archive-tools label:nth-child(3){flex-basis:100%}
+ .directory .subnav{gap:8px}
+ .directory .subnav a{padding:9px 10px}
+}

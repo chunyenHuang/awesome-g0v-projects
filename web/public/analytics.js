@@ -8,30 +8,24 @@
   tag('js', new Date());
   tag('config', id, {
     send_page_view: false,
+    page_referrer: document.referrer?.split(/[?#]/)[0] || '',
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     page_location: location.origin + location.pathname,
   });
 
   let previous;
-  const titles = {
-    projects: '專案列表', proposals: '提案', cowriting: '共筆',
-    repositories: '程式庫', developers: '參與者', unsolved: '未歸檔資料', info: '資料來源',
-  };
+  const titles = {projects:'探索專案', people:'參與者名錄', about:'關於與開放資料'};
   function view() {
-    const [, route, project, tab] = location.hash.split('?')[0].split('/');
+    if (location.hash.startsWith('#/')) return;
     let path = location.pathname;
     let title = document.title;
-    if (path === '/') {
-      if (route === 'project' && project) {
-        return; // Only count the canonical project after the redirect.
-      } else if (Object.hasOwn(titles, route)) {
-        path = '/' + route;
-        title = titles[route];
-      } else if (location.hash.startsWith('#/?')) {
-        path = '/search';
-        title = '全站搜尋';
-      }
+    const route = path.split('/')[1];
+    if (path === '/' && location.search) {
+      path = '/search';
+      title = '全站搜尋';
+    } else if (path === '/'+route+'/' && Object.hasOwn(titles,route)) {
+      title = titles[route];
     }
     if (previous === path) return;
     const page_location = location.origin + path;
@@ -40,7 +34,8 @@
     previous = path;
   }
   window.trackDirectory = (event, fields) => tag('event', event, fields);
-  window.addEventListener('hashchange', view);
+  window.trackDirectoryPage = view;
+  window.addEventListener('popstate', view);
   view();
   const script = document.createElement('script');
   script.async = true;

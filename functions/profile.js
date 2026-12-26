@@ -31,6 +31,7 @@ function profileBody(person,byName,byRepo,{esc,related,categoryPath,projectPath}
   const bio = profile?.bio ? '<p class="github-bio"><small>GitHub 自我介紹</small>'+esc(profile.bio)+'</p>' : '';
   const topics = new Map(), years = new Map(), roles = new Map();
   const signed = text => bylineNames(text).some(n => personUrl(n) === url);
+  const timeline = new Map();
   let proposals = 0;
   const rows = projects.map(title => {
     const p = byName.get(title);
@@ -38,7 +39,11 @@ function profileBody(person,byName,byRepo,{esc,related,categoryPath,projectPath}
     proposals += records.length;
     for (const x of records) {
       const year = String(x.date).match(/^(?:19|20)\d{2}/)?.[0];
-      if (year) count(years,year);
+      if (year) {
+        count(years,year);
+        if (!timeline.has(year)) timeline.set(year,new Set());
+        timeline.get(year).add(title);
+      }
     }
     const badges = [];
     if (p.owners.some(signed)) badges.push('owner');
@@ -46,7 +51,7 @@ function profileBody(person,byName,byRepo,{esc,related,categoryPath,projectPath}
     if (p.repos.some(r => repos.includes(r.full_name))) badges.push('github');
     for (const role of badges) count(roles,role);
     for (const t of new Set(p.topics)) count(topics,t);
-    return `<li><div>${related(projectPath(title),title + ' ↗')}<small>${esc(p.topics.join(' · '))}</small></div>
+    return `<li><div>${related(projectPath(title),title + ' ↗')}<small>${p.topics.map(t=>related(categoryPath('topic',t),t)).join(' · ')}</small></div>
       <div class="badges">${badges.map(r => '<span>'+labels[r]+'</span>').join('')}</div></li>`;
   });
   const ranked = [...topics].sort(descending);
@@ -77,6 +82,9 @@ function profileBody(person,byName,byRepo,{esc,related,categoryPath,projectPath}
     ${chart('參與角色',[...roles].sort(descending),'依專案數統計，同一專案可有多種角色。',r=>labels[r])}
     ${chart('專案主題',ranked,'依專案數統計，一個專案可涵蓋多個主題。',t=>related(categoryPath('topic',t),t))}
     ${chart('歷年提案',[...years].sort((a,b)=>b[0]-a[0]),'只計入有日期且具名的提案。',esc)}
+    ${timeline.size ? '<section><h2>參與時間軸</h2><small>依具名提案年份整理，不推測其他參與日期。</small>'+
+      [...timeline].sort(([a],[b])=>b-a).map(([year,names])=>'<details><summary>'+year+' 年 · '+names.size+' 個專案</summary><ul>'+
+        [...names].map(title=>'<li>'+related(projectPath(title),title)+'</li>').join('')+'</ul></details>').join('')+'</section>' : ''}
     </div><div>
     ${rows.length ? '<section><h2>參與專案 <em>'+rows.length+'</em></h2><ul>'+rows.join('')+'</ul></section>' : ''}
     ${chart('程式庫貢獻',contributions,'GitHub 記錄的提交次數，未涵蓋設計、翻譯等其他參與方式。',r=>related('https://github.com/'+r,r+' ↗'))}

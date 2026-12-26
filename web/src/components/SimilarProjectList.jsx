@@ -20,7 +20,7 @@ export default function SimilarProjectList({ project }) {
     <ul>{similar.slice(0,5).map(p => <li key={p.name}>
       <a href={projectUrl(p.name)}>{p.name}</a>
       <small>{p.reasons.slice(0,3).map((v,i) => <React.Fragment key={v}>{i > 0 && ' · '}
-        <RelatedLink type={v.startsWith('SDG ') ? 'sdg' : 'tag'} value={v.replace(/^SDG /,'')}>{v}</RelatedLink>
+        <RelatedLink type={v.startsWith('SDG ') ? 'sdg' : project.topics.includes(v)?'topic':project.formats.includes(v)?'format':'tag'} value={v.replace(/^SDG /,'')}>{v}</RelatedLink>
       </React.Fragment>)}</small>
     </li>)}</ul>
   </section>;

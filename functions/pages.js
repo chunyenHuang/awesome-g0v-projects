@@ -1,3 +1,4 @@
+const {lists,categoryPath} = require('../web/src/cleanRoutes.mjs');
 const {networkIndex,projectNetworkIndex,networkSection} = require('./network');
 const {participantDirectory,projectParticipants} = require('../web/src/participants.mjs');
 const {activity,activityText} = require('../web/src/activity.mjs');
@@ -9,16 +10,16 @@ const { createHash } = require('node:crypto');
 const { goals, targets } = require('../data/sdgs.json');
 const identities = require('../data/people.json');
 const taxonomy = require('../data/taxonomy.json');
-const categoryPath = (key, id) => '/projects/' + key + '-' +
+const legacyCategoryPath = (key, id) => '/projects/' + key + '-' +
   (key === 'sdg' ? id : projectPath(id).slice(10,-5)) + '.html';
 const site = 'https://awesome.g0v.tw';
-const directory = '/projects/index.html';
+const directory = '/projects/';
 const esc = value => String(value).replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const clean = value => String(value || '').replace(/\s+/g, ' ').trim();
 const http = url => typeof url === 'string' && /^https?:\/\//i.test(url) && URL.canParse(url);
 const related = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
-const find = (key,value) => related('/#/?' + key + '=' + encodeURIComponent(value), value);
+const find = (key,value) => related('/?' + key + '=' + encodeURIComponent(value), value);
 const projectPath = name => '/projects/' + createHash('sha256').update(name).digest('hex').slice(0, 16) + '.html';
 const link = (url, title) => `<a href="${esc(url)}">${esc(title)}</a>`;
 
@@ -27,10 +28,11 @@ function decodePath(url) {
   try { return decodeURI(pathname); } catch { return pathname; }
 }
 
+const mainLinks = '<a href="/projects/">專案</a><a href="/people/">參與者</a><a href="/resources/proposals/">社群資源</a><a href="/about/">關於</a>';
 function renderPage(footer, title, description, route, type, body, keywords) {
   const url = site + route;
   const schema = { '@context': 'https://schema.org', '@type': type, name: title, description, url, keywords, inLanguage: 'zh-Hant-TW' };
-  const profile = route.startsWith('/people/');
+  const profile = route.startsWith('/people/') && type==='AboutPage';
   const project = type === 'WebPage';
   return `<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -46,8 +48,8 @@ ${profile || project ? '<link rel="stylesheet" href="/network.css">' : ''}
 <link rel="stylesheet" href="${profile ? '/person.css' : project ? '/project.css' : '/reading.css'}"></head>
 <body class="home ${profile ? 'person' : project ? 'directory' : 'reading'}">${project ? `<div id="project-root" data-project="${esc(title)}">` : ''}<header><div class="wrap">
 <a class="brand" href="/"><img src="/g0v.svg" width="74" height="31" alt="g0v"> Awesome Projects</a>
-<nav>${link('/', '全站搜尋')}${link(directory, '專案目錄')}</nav></div></header>
-${profile ? '<div class="skyline"></div><main class="wrap">' : project ? '<main class="wrap profile">' : `<div class="panorama"></div><main class="wrap"><h1>${esc(title)}</h1><p>${esc(description)}</p>`}${body}</main><footer class="wrap static-footer">${footer}</footer>${project ? '</div><script type="module" src="/project.js"></script>' : ''}</body></html>`;
+<nav class="site-nav"><a href="/#search">搜尋</a><div class="wide-nav">${mainLinks}</div><details class="compact-nav"><summary aria-label="選單">☰</summary><div>${mainLinks}</div></details></nav></div></header>
+${profile ? '<div class="skyline"></div><main class="wrap">' : project ? '<main class="wrap profile">' : `<div class="panorama"></div><main class="wrap"><h1>${esc(title)}</h1><p>${esc(description)}</p>`}${body}</main><footer class="wrap static-footer"><a href="/about/">關於與開放資料</a><a href="/resources/notes/?archive=unassigned">協助整理</a>${footer}</footer>${project ? '</div><script type="module" src="/project.js"></script>' : ''}</body></html>`;
 }
 
 function generate(root, profiles = {}) {
@@ -70,7 +72,7 @@ function generate(root, profiles = {}) {
   const githubOwners = new Map(identities.map(person => [person.github.toLowerCase(),person.owners]));
   if (!projects.length) throw new Error('Empty directory');
   fs.mkdirSync(path.join(root, 'projects'), { recursive: true });
-  const routes = ['/', directory];
+  const routes = ['/', ...Object.keys(lists).map(slug=>'/'+slug+'/')];
   const list = [];
   const records = [];
   const counts = Array(5).fill(0);
@@ -93,7 +95,7 @@ function generate(root, profiles = {}) {
     const intro = p.description || p.repos.find(r => r.description)?.description ||
       (latest?.three_brief?.length ? '提案重點 · ' + latest.three_brief.join('、') : latest?.project);
     const body = [
-      '<a class="return" href="/#/projects">← 所有專案</a><div class="intro">',
+      '<a class="return" href="/projects/">← 所有專案</a><div class="intro">',
       '<div class="byline">專案介紹</div><h1>' + esc(p.name) + '</h1>',
       intro && intro !== p.name ? '<p>' + esc(intro) + '</p>' : '',
       '<div class="byline">' + (owners.length ? '<span>坑主　' + owners.map(v => related(personUrl(v),v)).join('、') + '</span>' : ''),
@@ -135,11 +137,14 @@ function generate(root, profiles = {}) {
     const route = categoryPath(key, id);
     const title = label + ' · g0v 專案';
     const intro = key === 'sdg' ? '依專案資料整理與聯合國永續發展目標的關聯，供探索參考。' : '';
-    const body = link('/#/?' + key + '=' + encodeURIComponent(id), '進一步篩選') +
+    const body = link(directory, '所有專案') +
       (key === 'sdg' ? ' · ' + link('https://sdgs.un.org/goals/goal' + id.split('.')[0], '聯合國目標原文') : '') +
       '<ol>' + rows.map(p => '<li>' + link(projectPath(p.name), p.name) + '</li>').join('') + '</ol>';
-    write(route, page(title, label + '收錄 ' + rows.length + ' 個相關公民科技專案。' + intro, route, 'CollectionPage', body));
-    routes.push(route);
+    const parent = id.split('.')[0];
+    const shared = key==='sdg' && id.includes('.') && rows.length===projects.filter(p=>p.sdgs.some(code=>code.split('.')[0]===parent)).length;
+    const canonical = shared ? categoryPath(key,parent) : route;
+    write(legacyCategoryPath(key,id), page(title, label + '收錄 ' + rows.length + ' 個相關公民科技專案。' + intro, canonical, 'CollectionPage', body).replace('<body ', '<body data-list="'+route+'" '));
+    if (!shared) routes.push(route);
     categories.push('<li>' + related(route, label) + '</li>');
     return rows.length;
   }
@@ -156,7 +161,7 @@ function generate(root, profiles = {}) {
       .map(([id,name]) => ({ id, name, count: group('sdg', id, 'SDG ' + id + ' ' + name,
         p => p.sdgs.includes(id)) })).filter(t => t.count),
   }));
-  write(directory, page('g0v 零時政府專案目錄', `共收錄 ${projects.length} 個公民科技專案。依專案瀏覽提案、協作需求與原始資料。`,
+  write(directory+'index.html', page('g0v 零時政府專案目錄', `共收錄 ${projects.length} 個公民科技專案。依專案瀏覽提案、協作需求與原始資料。`,
     directory, 'CollectionPage', '<h2>專案標籤與聯合國 SDGs</h2><ol>' + categories.join('') +
     '</ol><h2>所有專案</h2><ol>' + list.join('') + '</ol>'));
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
@@ -193,6 +198,8 @@ function generate(root, profiles = {}) {
     add(4, person.name, url, person.aliases, person.github, person.roles.map(r =>
       ({owner:'坑主',proposer:'提案人',github:'GitHub 貢獻者'})[r]), person.projects, person.repos);
   }
+  write('people/index.html',page('參與者名錄','探索 g0v 坑主、提案人與 GitHub 貢獻者。','/people/','CollectionPage',
+    '<ol>'+participants.map(p=>'<li>'+link(p.url,p.name)+'</li>').join('')+'</ol>'));
   write('data/participants.json',JSON.stringify(participants));
   for (const file of fs.readdirSync(peopleDir)) {
     if (/^(name|github)-[a-z0-9-]+\.(html|svg)$/.test(file) && !active.has(file)) fs.unlinkSync(path.join(peopleDir,file));

@@ -1,3 +1,4 @@
+import ProjectFilters, {projectParams} from './ProjectFilters';
 import { activityLabels,activityText } from '../activity.mjs';
 import { projectUrl } from '../projectUrl';
 import React, { useState, useEffect } from 'react';
@@ -15,7 +16,8 @@ import TextLink from './TextLink';
 
 function ProjectTable({ data: inData, maxHeight }) {
   const { t, i18n } = useTranslation();
-  const [data, setData] = useState([]);
+  const [data, setData] = useState();
+  const [stats,setStats] = useState();
   // const [keywords, setKeywords] = useState([]);
 
   const title = t('table.project.title');
@@ -84,7 +86,7 @@ function ProjectTable({ data: inData, maxHeight }) {
     label: t('table.project.needs'),
     options: {
       display: false,
-      filter: false,
+      filter: true,
       sort: false,
       customBodyRender: (value) => <CellList value={value} />,
     },
@@ -179,18 +181,26 @@ function ProjectTable({ data: inData, maxHeight }) {
   }];
 
   useEffect(() => {
-    if (inData) {
-      setData(inData);
-    } else {
-      (async () => {
-        const {data:projects} = await getProjects();
-        setData(projects);
-      })();
-    }
+    Promise.all([inData ? {data:inData} : getProjects(),fetch('/data/stats.json').then(r=>r.json())])
+      .then(([{data:projects},stats])=>{
+        const params = projectParams();
+        const sdg = params.get('sdg');
+        setStats(stats);
+        setData(projects.filter(p=>
+          (!params.get('topic') || p.topics.includes(params.get('topic'))) &&
+          (!params.get('format') || p.formats.includes(params.get('format'))) &&
+          (!params.get('tag') || p.tags.includes(params.get('tag'))) &&
+          (!sdg || p.sdgs.some(id=>id===sdg || id.startsWith(sdg+'.')))));
+      }).catch(()=>setData(null));
   }, [inData]);
 
-  return (
+  if (data===null) return <p role="alert">{en?'Cannot load projects':'專案資料載入失敗，請重新整理'}</p>;
+  if (!data) return <p role="status">{en?'Loading…':'載入中…'}</p>;
+  const statusFilter = projectParams().get('status');
+  return <>
+    <ProjectFilters stats={stats} en={en}/>
     <Table
+      options={{initialFilters:Object.hasOwn(status,statusFilter)?{status:[statusFilter]}:{}}}
       primary="name"
       title={title}
       description={description}
@@ -198,7 +208,7 @@ function ProjectTable({ data: inData, maxHeight }) {
       columns={columns}
       maxHeight={maxHeight}
     />
-  );
+  </>;
 }
 
 ProjectTable.propTypes = {

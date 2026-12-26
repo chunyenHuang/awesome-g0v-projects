@@ -1,52 +1,11 @@
 import ProjectTable from './components/ProjectTable';
-import ProposalEventTable from './components/ProposalEventTable';
-import HackmdTagTable from './components/HackmdTagTable';
-import RepoTable from './components/RepoTable';
-// import OrganizationTable from './components/OrganizationTable';
+import Resources from './components/Resources';
 import DeveloperTable from './components/DeveloperTable';
 import Info from './components/Info';
-import Project from './components/Project';
-import Unsolved from './components/Unsolved';
 
-export default [{
-  title: 'header.findProjects',
-  paths: ['/projects'],
-  component: ProjectTable,
-}, {
-  title: 'header.project',
-  paths: [
-    '/project/:name',
-    '/project/:name/*',
-  ],
-  component: Project,
-  hide: true,
-}, {
-  title: 'header.findProposals',
-  paths: ['/proposals'],
-  component: ProposalEventTable,
-}, {
-  title: 'header.findCowriting',
-  paths: ['/cowriting'],
-  component: HackmdTagTable,
-}, {
-  title: 'header.findRepositories',
-  paths: ['/repositories'],
-  component: RepoTable,
-  // }, {
-  //   title: 'header.findOrganizations',
-  //   paths:[ '/organizations',
-  //   component: OrganizationTable,
-}, {
-  title: 'header.findDevelopers',
-  paths: ['/developers'],
-  component: DeveloperTable,
-}, {
-  title: 'header.unsolved',
-  paths: ['/unsolved'],
-  component: Unsolved,
-}, {
-  title: 'header.info',
-  paths: ['/info'],
-  component: Info,
-  hide: true,
-}];
+export default [
+  {path:['/projects','/projects/:group/:value'],component:ProjectTable},
+  {path:'/people',component:DeveloperTable},
+  {path:'/resources/:kind',component:Resources},
+  {path:'/about',component:Info},
+];

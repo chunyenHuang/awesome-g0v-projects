@@ -3,7 +3,7 @@ import { personUrl,personFor } from './identities.mjs';
 const normalize = text => text.normalize('NFKC').toLowerCase().replaceAll('臺', '台');
 
 export function makeIndex(rows) {
-  return rows.filter(([, , url]) => url.startsWith('/projects/') || url.startsWith('/people/') || /^\/#\/\?(owner|github)=/.test(url) || /^https?:\/\//i.test(url))
+  return rows.filter(([, , url]) => url.startsWith('/projects/') || url.startsWith('/people/') || /^\/\?(owner|github)=/.test(url) || /^https?:\/\//i.test(url))
     .map(([kind, title, url, detail, facets]) => ({
       kind, title, url, detail, facets, name: normalize(title), text: normalize(title + ' ' + detail + ' ' + url + ' ' + (facets?.goals.join(' ') || '')),
     }));

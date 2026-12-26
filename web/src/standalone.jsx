@@ -1,10 +1,9 @@
-import Publication from './components/Publication';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import CssBaseline from '@material-ui/core/CssBaseline';
 import { useTranslation } from 'react-i18next';
 import i18n from './i18n';
-import Header from './components/Header';
+import Header, {Footer} from './components/Header';
 import ProjectDashboard from './components/ProjectDashboard';
 import { getProject } from './data';
 import directoryStyle from './directory.css?inline';
@@ -16,12 +15,10 @@ function Profile({project}) {
     <CssBaseline/><Header/>
     <main className="wrap">
       <article className="profile">
-        <a className="return" href="/#/projects">← {en ? 'All projects' : '所有專案'}</a>
+        <a className="return" href="/projects/">← {en ? 'All projects' : '所有專案'}</a>
         <ProjectDashboard project={project} section={location.hash.slice(1)} en={en}/>
       </article>
-      <footer><a href="/#/">{en ? 'Search' : '全站搜尋'}</a>
-        <a href="/projects/index.html">{en ? 'Directory' : '專案目錄'}</a>
-        <a href="/#/info">{en ? 'Data sources' : '資料來源'}</a><Publication en={en}/></footer>
+      <Footer/>
     </main>
   </div>;
 }

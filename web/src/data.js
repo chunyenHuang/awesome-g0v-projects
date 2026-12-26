@@ -52,47 +52,6 @@ export const getHackmdData = async () => {
   return output;
 };
 
-export const getHackmdDataByTag = async (inRepos) => {
-  const key = 'hackmd-byTag';
-  if (cache[key]) return cache[key];
-
-  const { data: hackmdData } = await getHackmdData();
-
-  // group by tags
-  const list = Object.create(null);
-
-  hackmdData.forEach((record) => {
-    const { lastchangeAt, title } = record;
-    record.tags = record.tags || [];
-    record.tags.forEach((tag) => {
-      const data = list[tag] || {
-        tag,
-        tagUrl: `https://g0v.hackmd.io/?nav=overview&tags=%5B"${tag}"%5D`,
-        recentTitle: '',
-        recentLastChangedAt: undefined,
-        records: [],
-        githubRepoUrl: '',
-      };
-      data.records.push(record);
-
-      if (!data.recentLastChangedAt || data.recentLastChangedAt < lastchangeAt) {
-        data.recentLastChangedAt = lastchangeAt;
-        data.recentTitle = title;
-      }
-
-      list[tag] = data;
-    });
-  });
-
-  const output = Object.keys(list)
-    .map((key) => list[key])
-    .sort(sortByKey('recentLastChangedAt', true));
-
-  cache[key] = output;
-
-  return output;
-};
-
 export const getTags = async () => {
   const key = 'tags';
   if (cache[key]) return cache[key];
@@ -164,24 +123,6 @@ export const getProposals = async () => {
   cache[key] = output;
 
   return output;
-};
-
-export const getProposalEvents = async () => {
-  const events = {};
-  const { data } = await getProposals();
-
-  data.forEach((item) => {
-    events[item.term] = events[item.term] || {
-      term: item.term,
-      date: item.date,
-      event_name: item.event_name,
-      dummy_event_type: item.dummy_event_type,
-      proposals: [],
-    };
-    events[item.term].proposals.push(item);
-  });
-
-  return Object.keys(events).reverse().map((key) => events[key]);
 };
 
 export const getLogs = async () => {
