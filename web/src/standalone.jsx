@@ -1,5 +1,6 @@
+import {localLink} from './localeRoutes.mjs';
 import {tr} from './i18n';
-import {bindStaticLabels} from './staticLabels';
+import {bindStaticLabels} from './staticLabels.mjs';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -17,7 +18,7 @@ function Profile({project}) {
     <CssBaseline/><Header/>
     <main className="wrap">
       <article className="profile">
-        <a className="return" href="/projects/">← {tr('所有專案','All projects')}</a>
+        <a className="return" href={localLink('/projects/')}>← {tr('所有專案','All projects')}</a>
         <ProjectDashboard project={project} section={location.hash.slice(1)} lang={lang}/>
       </article>
       <Footer/>

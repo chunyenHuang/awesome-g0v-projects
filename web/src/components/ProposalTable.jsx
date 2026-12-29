@@ -1,3 +1,4 @@
+import {localLink} from '../localeRoutes.mjs';
 import { proposalPath } from '../proposals.mjs';
 import React from 'react';
 import PropTypes from 'prop-types';
@@ -57,7 +58,7 @@ function ProposalTable({ data, nested = false, hideFields = [], maxHeight }) {
       filter: false,
       sort: true,
       customBodyRender: (value,{dataIndex}) =>
-        <a className="related-link" href={proposalPath(data[dataIndex].row)}>{value}</a>,
+        <a className="related-link" href={localLink(proposalPath(data[dataIndex].row))}>{value}</a>,
     },
   }, {
     name: 'owner_name',
@@ -114,7 +115,7 @@ function ProposalTable({ data, nested = false, hideFields = [], maxHeight }) {
     label: ' ',
     options: {
       sort: false,
-      customBodyRender: row => <a className="visit primary" href={proposalPath(row)}>
+      customBodyRender: row => <a className="visit primary" href={localLink(proposalPath(row))}>
         {t('table.proposal.view')} <span aria-hidden="true">→</span>
       </a>,
     },

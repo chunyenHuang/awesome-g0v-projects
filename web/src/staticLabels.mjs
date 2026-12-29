@@ -46,11 +46,11 @@ function translate(text,lang) {
     .replace(/^其他署名　/,label('Aliases · '));
 }
 
-export function bindStaticLabels(i18n) {
+export function staticRenderer(document) {
   const entries = [];
   for (const element of document.querySelectorAll(selectors.join(','))) {
     for (const node of element.childNodes) {
-      if (node.nodeType!==Node.TEXT_NODE) continue;
+      if (node.nodeType!==3) continue;
       const original = node.data;
       entries.push([node,lang=>translate(original,lang)]);
     }
@@ -68,6 +68,12 @@ export function bindStaticLabels(i18n) {
     const network = document.querySelector('.network[aria-label]');
     if (network) network.setAttribute('aria-label',network.querySelector('h2').textContent);
   };
+  return apply;
+}
+
+export function bindStaticLabels(i18n) {
+  if (document.documentElement?.dataset?.prerendered) return;
+  const apply = staticRenderer(document);
   i18n.on('languageChanged',apply);
   apply(i18n.language);
 }

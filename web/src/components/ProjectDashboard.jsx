@@ -1,3 +1,5 @@
+import {projectSummary} from '../projectSummary.mjs';
+import {localLink} from '../localeRoutes.mjs';
 import {tr} from '../i18n';
 import englishReasons from '../sdgReasons.en.json';
 import {tagLabel} from '../tagLabels.mjs';
@@ -53,6 +55,7 @@ export default function ProjectDashboard({project:p, section, lang}) {
   const leads = [...new Set(p.owners.flatMap(bylineNames))];
   const links = [...new Set(p.urls.map(item => item.url).filter(web))];
   const actions = links.slice(0,3);
+  const overview = projectSummary(p.name,p.topics,p.proposals.length,lang);
   const summary = p.description || p.repos.find(r => r.description)?.description ||
     (latest?.three_brief.length ? tr('提案重點','Proposal highlights') + ' · ' + latest.three_brief.join('、') : latest?.project);
   useEffect(() => {
@@ -64,6 +67,7 @@ export default function ProjectDashboard({project:p, section, lang}) {
     <div className="intro">
       <div className="byline"><Pixel id={0}/>{tr('專案介紹','Project overview')}</div>
       <h1>{p.name}</h1>
+      {overview && <p>{overview}</p>}
       {summary && summary !== p.name && <p>{summary}</p>}
       <div className="byline">
         {leads.length > 0 && <span>{tr('坑主','Project leads')}　<strong>{relatedLinks(leads,'owner')}</strong></span>}
@@ -74,7 +78,7 @@ export default function ProjectDashboard({project:p, section, lang}) {
         <small>{tr('依最近提案、程式碼推送或共筆編輯判斷。','Based on proposals, code pushes and note edits.')}</small>
       </div>}
       {actions.length > 0 && <div className="actions">{actions.map(url =>
-        <a href={url} key={url} target="_blank" rel="noreferrer">{resource(url)} ↗</a>)}</div>}
+        <a href={localLink(url)} key={url} target="_blank" rel="noreferrer">{resource(url)} ↗</a>)}</div>}
     </div>
     <div data-project-network=""/>
     <div className="story">
@@ -87,20 +91,20 @@ export default function ProjectDashboard({project:p, section, lang}) {
         </section>}
         <Rows id="proposals" title={tr('歷次提案','Proposal history')} rows={proposals} render={x => <>
           <small>{x.date}　{editionLabel(x.term,x.event_name)}</small>
-          <h3><a href={proposalPath(x.row)} aria-label={[x.project,x.date,x.topic].filter(Boolean).join(' · ')}>{x.project} →</a></h3>
+          <h3><a href={localLink(proposalPath(x.row))} aria-label={[x.project,x.date,x.topic].filter(Boolean).join(' · ')}>{x.project} →</a></h3>
           {x.topic && <p>{tr('主題','Topic')}　{x.topic}</p>}
           {bylineNames(x.owner_name).length > 0 && <p>{tr('提案人','Proposed by')}　{relatedLinks(bylineNames(x.owner_name),'owner',{showGithub:true})}</p>}
         </>}/>
         <Rows id="cowritings" title={tr('相關共筆','Notes')} rows={p.hackmds} render={x =>
           <a href={'https://g0v.hackmd.io/' + encodeURIComponent(x.id)}><small>{date(x.lastchangeAt)}</small>{x.title || x.id} ↗</a>}/>
         <Rows id="repos" title={tr('程式庫','Repositories')} rows={p.repos} render={x => <>
-          <a href={x.html_url}>{x.full_name} ↗</a><p>{x.description}</p>
+          <a href={localLink(x.html_url)}>{x.full_name} ↗</a><p>{x.description}</p>
           <small>{[x.languagePrimary,date(x.pushed_at)].filter(Boolean).join(' · ')}</small>
         </>}/>
         <Rows id="links" title={tr('其他資源','More resources')} rows={links.slice(actions.length)} render={url =>
-          <a href={url}>{resource(url)} ↗<small>{url}</small></a>}/>
+          <a href={localLink(url)}>{resource(url)} ↗<small>{url}</small></a>}/>
         <Rows id="developers" title={tr('專案參與者','Participants')} rows={people} render={u =>
-          <><a href={u.url} target="_blank" rel="noreferrer">{u.name}</a>
+          <><a href={localLink(u.url)} target="_blank" rel="noreferrer">{u.name}</a>
             {u.github && <> · <a href={'https://github.com/' + u.github} target="_blank" rel="noreferrer">@{u.github} ↗</a></>}
             <small>{u.roles.map(r => ({owner:tr('坑主','Lead'),proposer:tr('提案人','Proposer'),github:tr('GitHub 貢獻者','GitHub contributor')})[r]).join(' · ')}</small></>}/>
       </div>

@@ -1,3 +1,5 @@
+import {writeLocalizedPages} from './seo.mjs';
+import {unprefixed} from './src/localeRoutes.mjs';
 import {writeListPages} from './listPages.mjs';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -12,11 +14,12 @@ export default {
     name: 'list-pages',
     configureServer(server) {
       server.middlewares.use((req,res,next)=>{
+        req.url = unprefixed(req.url);
         if (/^\/(?:projects|people)\/(?:index\.html|(?:topics|formats|sdgs)\/[^/?]+\/?)?(?:\?|$)/.test(req.url)) req.url = '/index.html';
         next();
       });
     },
-    writeBundle(options) { writeListPages(options.dir); },
+    writeBundle(options) { writeListPages(options.dir); writeLocalizedPages(options.dir); },
   }, {
     // Static project pages load project.js directly, without Vite's injected HTML globals.
     name: 'publication',

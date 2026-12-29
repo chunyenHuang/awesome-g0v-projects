@@ -1,14 +1,16 @@
-import {languages,translate} from './locale.mjs';
+import {locales,routeLanguage} from './localeRoutes.mjs';
+import {translate} from './locale.mjs';
 import i18n from 'i18next';
 import Backend from 'i18next-http-backend';
 import { initReactI18next } from 'react-i18next';
 
-const preferred = localStorage.getItem('language');
+const preferred = routeLanguage(location.pathname);
 export const tr = (zh,english)=>translate(zh,english,i18n.language);
 const defaultLng = 'zh-TW';
 
 i18n.on('languageChanged',lang=>{
-  document.documentElement.lang = lang==='zh-TW'?'zh-Hant-TW':lang;
+  document.documentElement.lang = locales[lang].html;
+  document.documentElement.dataset.localePrefix = locales[lang].prefix;
   document.dispatchEvent(new CustomEvent('g0v-language',{detail:lang}));
 });
 
@@ -16,7 +18,7 @@ i18n
   .use(Backend)
   .use(initReactI18next)
   .init({
-    lng: Object.hasOwn(languages,preferred) ? preferred : defaultLng,
+    lng: preferred,
     backend: {
       /* translation file path */
       loadPath: `/assets/i18n/{{ns}}/{{lng}}.json`,

@@ -1,3 +1,4 @@
+import {localLink} from '../localeRoutes.mjs';
 import {tr} from '../i18n';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,14 +21,14 @@ export default function DeveloperTable() {
 
   const columns = [
     {name:'url',label:'',options:{customBodyRender:(url,{dataIndex}) =>
-      <a className="visit primary" href={url} target="_blank" rel="noopener noreferrer"
+      <a className="visit primary" href={localLink(url)} target="_blank" rel="noopener noreferrer"
         aria-label={tr('查看介紹','View profile') + ' · ' + data[dataIndex].name}>
         {tr('查看介紹','View profile')} ↗
       </a>}},
     {name:'name',label:tr('參與者','Participant'),options:{customBodyRender:(name,{dataIndex}) => {
       const person = data[dataIndex];
       const avatar = person.avatar;
-      return <a className="related-link participant-link" target="_blank" rel="noreferrer" href={person.url}>
+      return <a className="related-link participant-link" target="_blank" rel="noreferrer" href={localLink(person.url)}>
         {avatar && <img key={person.url} src={avatar.src} alt="" width="40" height="40"
           loading="lazy" referrerPolicy="no-referrer" onError={({currentTarget}) => {
             if (currentTarget.getAttribute('src') !== avatar.fallback) currentTarget.src = avatar.fallback;
@@ -40,7 +41,7 @@ export default function DeveloperTable() {
     {name:'projects.length',label:tr('專案數','Projects')},
     {name:'projects',label:tr('參與專案','Related projects'),options:{sort:false,customBodyRender:projects =>
       <div className="tokens">{projects.slice(0,2).map(name =>
-        <a key={name} className="related-link" href={projectUrl(name)} target="_blank" rel="noreferrer">{name}</a>)}
+        <a key={name} className="related-link" href={localLink(projectUrl(name))} target="_blank" rel="noreferrer">{name}</a>)}
         {projects.length > 2 && <small>+{projects.length-2}</small>}</div>}},
     {name:'github',label:'GitHub',options:{customBodyRender:login => login &&
       <a className="related-link" href={'https://github.com/' + login} target="_blank" rel="noreferrer">@{login} ↗</a>}},

@@ -8,7 +8,7 @@ test('GA4 excludes previews, opt-outs, duplicate page views and search strings',
   const location = { origin: 'http://localhost:5173', pathname: '/', hash: '', search: '' };
   const navigator = {};
   const window = { addEventListener: (event, fn) => { window[event] = fn; } };
-  const document = { title: 'g0v', createElement: () => ({}), head: { appendChild() {} } };
+  const document = { documentElement:{dataset:{}}, title: 'g0v', createElement: () => ({}), head: { appendChild() {} } };
   const run = () => vm.runInNewContext(code, { window, location, navigator, document });
   run();
   assert.equal(window.dataLayer, undefined);
@@ -23,5 +23,9 @@ test('GA4 excludes previews, opt-outs, duplicate page views and search strings',
   window.trackDirectoryPage();
   window.trackDirectory('directory_search', { result_count: 2 });
   assert.equal(window.dataLayer.filter(entry => entry[1] === 'page_view').length, 2);
+  document.documentElement.dataset.localePrefix = '/ko';
+  location.pathname = '/ko/';
+  window.trackDirectoryPage();
+  assert.equal(window.dataLayer.at(-1)[2].page_location,'https://awesome.g0v.tw/ko/search');
   assert.doesNotMatch(JSON.stringify(window.dataLayer), /private-keyword/);
 });

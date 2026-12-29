@@ -23,6 +23,7 @@
     "build": "vite build"
   },
   "devDependencies": {
+    "linkedom": "^0.18.15",
     "vite": "^8.0.0"
   }
 }
