@@ -1,3 +1,4 @@
+import {unprefixed,localLink} from './localeRoutes.mjs';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import './index.css';
@@ -9,6 +10,7 @@ import {personUrl} from './identities.mjs';
 function migrateBookmark() {
   const legacy = legacyRoute(location.hash,projectUrl);
   const url = new URL(legacy || location.href,location.origin);
+  url.pathname = unprefixed(url.pathname);
   const slug = url.pathname.slice(1).replace(/(?:index\.html|\/)$/,'').replace(/\/$/,'');
   let next = legacy;
   if (Object.hasOwn(aliases,slug)) next = listRoute(slug,url.search.slice(1));
@@ -20,11 +22,12 @@ function migrateBookmark() {
     if ((owner || github) && !params.has('q')) {
       const target = personUrl(owner,github);
       fetch('/data/participants.json').then(r=>r.json()).then(people=>{
-        if (people.some(p=>p.url===target) && location.search===url.search) location.replace(target);
+        if (people.some(p=>p.url===target) && location.search===url.search) location.replace(localLink(target));
       }).catch(()=>{}); // Keep the search results if the directory is unavailable.
     }
   }
   if (!next) return false;
+  next = localLink(next);
   if (next===location.pathname+location.search) {
     history.replaceState(null,'',next);
     return false;

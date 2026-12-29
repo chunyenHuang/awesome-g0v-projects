@@ -103,11 +103,11 @@ function generate(root, profiles = {}) {
       (latest?.three_brief?.length ? '提案重點 · ' + latest.three_brief.join('、') : latest?.project);
     const body = [
       '<a class="return" href="/projects/">← 所有專案</a><div class="intro">',
-      '<div class="byline">專案介紹</div><h1>' + esc(p.name) + '</h1>',
+      '<div data-count="'+p.proposals.length+'" class="byline">專案介紹</div><h1>' + esc(p.name) + '</h1>',
       intro && intro !== p.name ? '<p>' + esc(intro) + '</p>' : '',
       '<div class="byline">' + (owners.length ? '<span>坑主　' + owners.map(v => related(personUrl(v),v)).join('、') + '</span>' : ''),
       latest ? '<span>最近提案　' + esc(latest.date) + '</span>' : '', '</div>',
-      '<p class="activity '+p.status+'">'+activityText(p.activity)+'</p>',
+      '<p class="activity '+p.status+'" data-activity="'+esc(JSON.stringify(p.activity))+'">'+activityText(p.activity)+'</p>',
       '<div class="actions">' + sources.slice(0,3).map(url => related(url,new URL(url).hostname + ' ↗')).join('') + '</div></div>',
       networkSection(projectNetwork(p.name),related),
       '<div class="story"><div>',

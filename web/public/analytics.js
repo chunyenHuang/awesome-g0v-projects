@@ -21,9 +21,10 @@
     let path = location.pathname;
     let title = document.title;
     const route = path.split('/')[1];
-    if (path === '/' && location.search) {
-      path = '/search';
-      title = '全站搜尋';
+    const prefix = document.documentElement.dataset.localePrefix || '';
+    if (path === prefix+'/' && location.search) {
+      path = prefix+'/search';
+      title = ({'/en':'Search','/ja':'サイト内検索','/ko':'통합 검색'})[prefix] || '全站搜尋';
     } else if (path === '/'+route+'/' && Object.hasOwn(titles,route)) {
       title = titles[route];
     }

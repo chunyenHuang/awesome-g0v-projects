@@ -39,7 +39,7 @@
   };
   const link = item => {
     const a = el('a','');
-    a.href = item.url;
+    a.href = (document.documentElement.dataset.localePrefix || '') + item.url;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     return a;

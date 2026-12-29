@@ -59,7 +59,7 @@ function proposalBody(x, projects, people, {esc, link, related, projectPath, htt
   }).join('');
 
   return `<a class="return" href="${list}">← 提案列表</a>
-    <div class="intro">
+    <div class="intro" data-term="${esc(x.term ?? '')}" data-date="${esc(x.date || '')}" data-authors="${esc(bylineNames(x.owner_name).join('、'))}">
       <div class="byline">大松提案 · ${esc(x.date || '')}</div>
       <h1>${esc(x.project)}</h1>
       ${x.topic ? '<p><strong>主題</strong>　'+esc(x.topic)+'</p>' : ''}

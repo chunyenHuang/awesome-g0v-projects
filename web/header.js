@@ -1,6 +1,6 @@
 import {localeIndex} from './src/locale.mjs';
 import {tr} from './src/i18n';
-import {bindStaticLabels} from './src/staticLabels';
+import {bindStaticLabels} from './src/staticLabels.mjs';
 import publication from 'virtual:publication';
 import React from 'react';
 import ReactDOM from 'react-dom';

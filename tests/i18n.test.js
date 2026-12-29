@@ -67,7 +67,7 @@ test('shared UI labels include Japanese and Korean',()=>{
 });
 
 test('language changes always render static labels from the original text',async t=>{
-  const {bindStaticLabels} = require('../web/src/staticLabels.js');
+  const {bindStaticLabels} = require('../web/src/staticLabels.mjs');
   const node = {nodeType:3,data:'跨專案合作網絡',set textContent(value){this.data=value}};
   global.Node = {TEXT_NODE:3};
   global.document = {querySelector:()=>null,querySelectorAll:s=>s.includes('.network>h2')?[{childNodes:[node]}]:[]};

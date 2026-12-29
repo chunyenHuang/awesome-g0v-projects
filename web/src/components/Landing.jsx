@@ -1,3 +1,4 @@
+import {localLink} from '../localeRoutes.mjs';
 import {tr} from '../i18n';
 import {tagLabel} from '../tagLabels.mjs';
 import {directoryQuery} from '../cleanRoutes.mjs';
@@ -87,7 +88,7 @@ export default function Landing() {
     if (key !== 'q') input.trim() ? params.set('q',input.trim()) : params.delete('q');
     if (!params.size) params.set('browse',filtered ? 'projects' : 'all');
     const directory = directoryQuery(params);
-    if (directory) return window.location.assign(directory);
+    if (directory) return window.location.assign(localLink(directory));
     history.push('/?' + params);
     if (key !== 'q') window.trackDirectory?.('filter_results', { content_type: key, item_id: value });
   }
@@ -144,7 +145,7 @@ export default function Landing() {
       <div className="wrap">
         {!active && <section><div className="line"><h2>{tr('分類探索','Browse by category')}</h2></div>
           <div className="categories">{[0,4,1,2,3].map(i =>
-            <a key={paths[i]} href={'/' + paths[i] + '/'} onClick={() =>
+            <a key={paths[i]} href={localLink('/' + paths[i] + '/')} onClick={() =>
               window.trackDirectory?.('browse_category', { content_type: types[i] })}><Pixel id={i}/><div><b>{labels[i]}</b><small>{number(stats.counts?.[i])}</small></div></a>)}</div>
         </section>}
         {!active && stats.goals && <div className="explore">
@@ -168,7 +169,7 @@ export default function Landing() {
           <div className="line"><h2>{owner || github ? (person?.owners[0] || owner || '@'+github) + tr(' 參與的專案',' · Projects') : tag ? '#' + tagLabel(tag,lang) : browse === 'projects' ? tr('所有專案','All projects') : tr('搜尋結果','Results')}{query && '「' + query + '」'} · {index ? number(hits.length) : '…'}</h2>
             <button onClick={() => {
               setInput(''); setKind(-1); setLimit(20);
-              if (filtered && !query) return window.location.assign('/projects/');
+              if (filtered && !query) return window.location.assign(localLink('/projects/'));
               const next = '/?browse=all';
               if (location.pathname + location.search !== next) history.push(next);
             }}>{tr('清除全部','Clear all')}</button></div>
@@ -197,7 +198,7 @@ export default function Landing() {
               {!visible.length && <p role="status">{tr('沒有符合的資料，請試試其他關鍵字或類別。','No matches. Try another keyword or category.')}</p>}
               {visible.slice(0,limit).map(({kind,title,url,detail,facets,reason,matchedProjects},i) =>
                 <div key={url + i}>
-                <a className="hit" href={url} onClick={() =>
+                <a className="hit" href={localLink(url)} onClick={() =>
                   window.trackDirectory?.('select_content', { content_type: types[kind], position: i+1 })}><Pixel id={kind}/><div><small>{owner || github ? rolesFor({facets},owner,github).map(role =>
                     ({owner:tr('坑主','Lead'),proposer:tr('提案人','Proposer'),github:tr('GitHub 貢獻者','GitHub contributor')})[role]).join(' · ') : labels[kind]}</small><h3>{title}</h3>
                     {facets?.activity && <span className={'activity '+facets.activity.status}>{activityText(facets.activity,lang)}</span>}
@@ -227,7 +228,7 @@ export default function Landing() {
                       discover:tr('探索發現','Discover'),manual:tr('編輯推薦','Editor’s pick'),
                     }[reason]}</strong><ArrowForward/>
                   </div>
-                  <h3><a href={projectUrl(name)}>{name}</a></h3>
+                  <h3><a href={localLink(projectUrl(name))}>{name}</a></h3>
                   {summary && <p>{summary}</p>}
                   {need && <p className="pick-need">{date} {tr('提案徵求','requested')} · {need}</p>}
                   <div className="pick-tags">

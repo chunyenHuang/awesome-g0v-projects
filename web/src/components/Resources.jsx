@@ -1,3 +1,4 @@
+import {localLink} from '../localeRoutes.mjs';
 import {tr} from '../i18n';
 import React, {useState,useEffect,useMemo} from 'react';
 import {useTranslation} from 'react-i18next';
@@ -56,7 +57,7 @@ export default function Resources({match}) {
   return <>
     <div className="subnav">{Object.entries(tabs).map(([key,tab])=>
       <a key={key} aria-current={key===kind?'page':undefined}
-        href={'/resources/'+key+'/'+(editing?'?archive=unassigned':selected==='linked'?'?archive=linked':'')}>{tr(tab[2],tab[3])}</a>)}</div>
+        href={localLink('/resources/'+key+'/'+(editing?'?archive=unassigned':selected==='linked'?'?archive=linked':''))}>{tr(tab[2],tab[3])}</a>)}</div>
     <div className="archive-tools">
       <label>{tr('歸檔狀態','Archive status')} <select value={selected}
         onChange={e=>changeFilter('archive',e.target.value==='all'?'':e.target.value)}>{Object.entries(states).map(([key,label])=>

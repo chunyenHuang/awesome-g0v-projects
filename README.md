@@ -139,3 +139,11 @@ GitHub Pages 的來源選 GitHub Actions，保留 awesome.g0v.tw 自訂網域。
 新增功能時，介面文案、按鈕、提示、無障礙標籤與錯誤訊息都要提供繁中、英文、日文與韓文。優先使用 i18next，並同步維護 `web/public/assets/i18n/translations/zh-TW.json` 、`en-US.json`、`ja-JP.json`、`ko-KR.json`。靜態頁與搜尋共用的英文文案要在 `web/src/locale.mjs` 補上日韓譯文。新增分類請同步更新 `web/src/tagLabels.mjs`，SDG 對照說明則更新 `web/src/sdgReasons.en.json`。網址和篩選條件使用原始資料值。保留使用者姓名、專案原文和未收錄的自由標籤。
 
 執行 `npm test` 檢查翻譯鍵、分類與 SDG 說明。介面有變動時，請在桌機與手機來回切換語言，確認選取狀態、連結和排版。
+
+### 多語系網址與搜尋索引
+
+繁中保留原網址，英文、日文、韓文使用相同路徑加上 `/en/`、`/ja/`、`/ko/`。直接開啟或分享網址時，以網址指定的語言為準。切換語言會保留查詢參數與頁內錨點。新增站內連結請用 `localLink`，React Router 的路由使用既有 basename。圖片、資料檔和外部連結共用原路徑。
+
+`npm run build` 會在 `web/build` 產生四語靜態 HTML。每頁包含在地化摘要、canonical、雙向 hreflang、x-default、Open Graph 與 JSON-LD。專案、提案與署名保留來源文字。新增可索引頁型時，請更新 `web/seo.mjs` 的路由清單、摘要與翻譯，並確認 `sitemap.xml` 只收錄正式網址。四語 `llms.txt` 提供公開資料入口。
+
+請在儲存庫根目錄和 web 分別安裝依賴後執行 `npm test`。檢查 SEO 時請直接預覽建置產物，例如 `python3 -m http.server 4182 --bind 127.0.0.1 --directory web/build`。開發伺服器共用原始 HTML，正式的四語標頭在建置時產生。
