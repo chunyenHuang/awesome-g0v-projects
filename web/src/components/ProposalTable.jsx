@@ -1,37 +1,34 @@
-import { projectUrl } from '../projectUrl';
+import { proposalPath } from '../proposals.mjs';
 import React from 'react';
 import PropTypes from 'prop-types';
 import moment from 'moment';
 import { useTranslation } from 'react-i18next';
-import DescriptionIcon from '@material-ui/icons/Description';
-import VideocamIcon from '@material-ui/icons/Videocam';
-import LooksOneIcon from '@material-ui/icons/LooksOne';
-import LooksTwoIcon from '@material-ui/icons/LooksTwo';
-import Looks3Icon from '@material-ui/icons/Looks3';
-
+import useMediaQuery from '@material-ui/core/useMediaQuery';
 import Table from './Table';
-import CellList from './table/CellList';
-import VisitButton from './VisitButton';
-import TextLink from './TextLink';
 
 function ProposalTable({ data, nested = false, hideFields = [], maxHeight }) {
   const { t } = useTranslation();
+  const compact = useMediaQuery('(max-width: 1060px)', {noSsr:true});
 
   const title = t('table.proposal.listTitle');
 
   const columns = [{
+    name: 'topic',
+    label: t('table.proposal.topic'),
+    options: {showOnMobile: true, sort: true},
+  }, {
     name: 'term',
     label: t('table.proposal.term'),
     options: {
       display: !hideFields.includes('term'),
-      filter: true,
+      filter: nested,
       sort: true,
     },
   }, {
     name: 'event_name',
     label: t('table.proposal.eventName'),
     options: {
-      display: !hideFields.includes('event_name'),
+      display: false,
       filter: !nested,
       sort: true,
     },
@@ -39,7 +36,9 @@ function ProposalTable({ data, nested = false, hideFields = [], maxHeight }) {
     name: 'dummy_event_type',
     label: t('table.proposal.eventType'),
     options: {
-      display: !hideFields.includes('dummy_event_type'),
+      filterLabel: value=>value==='大松'?t('table.proposal.hackathon'):value,
+      customBodyRender: value=>value==='大松'?t('table.proposal.hackathon'):value,
+      display: false,
       filter: !nested,
       sort: true,
     },
@@ -49,7 +48,7 @@ function ProposalTable({ data, nested = false, hideFields = [], maxHeight }) {
     options: {
       display: !hideFields.includes('date'),
       sort: true,
-      customBodyRender: (value) => moment(value).format('YYYY/MM/DD'),
+      customBodyRender: (value) => moment(value,'YYYY/M/D').format('YYYY/MM/DD'),
     },
   }, {
     name: 'project',
@@ -57,7 +56,8 @@ function ProposalTable({ data, nested = false, hideFields = [], maxHeight }) {
     options: {
       filter: false,
       sort: true,
-      customBodyRender: (value,{dataIndex}) => data[dataIndex].projectName ? <TextLink title={value} url={projectUrl(data[dataIndex].projectName)} /> : value,
+      customBodyRender: (value,{dataIndex}) =>
+        <a className="related-link" href={proposalPath(data[dataIndex].row)}>{value}</a>,
     },
   }, {
     name: 'owner_name',
@@ -67,9 +67,10 @@ function ProposalTable({ data, nested = false, hideFields = [], maxHeight }) {
       sort: true,
     },
   }, {
-    name: 'slack_id',
-    label: t('table.proposal.slackId'),
+    name: 'three_brief',
+    label: t('table.proposal.threeBrief'),
     options: {
+      showOnMobile: true,
       filter: false,
       sort: true,
     },
@@ -81,20 +82,11 @@ function ProposalTable({ data, nested = false, hideFields = [], maxHeight }) {
       sort: true,
     },
   }, {
-    name: 'three_brief',
-    label: t('table.proposal.threeBrief'),
-    options: {
-      filter: false,
-      sort: true,
-      customBodyRender: (value) => <CellList value={value}/>,
-    },
-  }, {
     name: 'manpower',
     label: t('table.proposal.manpower'),
     options: {
       filter: true,
       sort: true,
-      customBodyRender: (value) => <CellList value={value}/>,
     },
   }, {
     name: 'tags',
@@ -102,7 +94,6 @@ function ProposalTable({ data, nested = false, hideFields = [], maxHeight }) {
     options: {
       filter: true,
       sort: true,
-      customBodyRender: (value) => <CellList value={value}/>,
     },
   }, {
     name: 'education_project',
@@ -119,52 +110,15 @@ function ProposalTable({ data, nested = false, hideFields = [], maxHeight }) {
       sort: true,
     },
   }, {
-    name: 'video_link',
+    name: 'row',
     label: ' ',
     options: {
-      filter: false,
-      sort: true,
-      customBodyRender: (value) => <VisitButton url={value} title={t('table.proposal.video')} icon={<VideocamIcon />}/>,
-    },
-  }, {
-    name: 'guideline',
-    label: ' ',
-    options: {
-      filter: false,
       sort: false,
-      customBodyRender: (value) => <VisitButton url={value} title={t('table.proposal.guideline')} icon={<DescriptionIcon />}/>,
-    },
-  }, {
-    name: 'other_document',
-    label: ' ',
-    options: {
-      filter: false,
-      sort: false,
-      customBodyRender: (value) => <VisitButton url={value} title={t('table.proposal.otherDocument')} icon={<LooksOneIcon />}/>,
-    },
-  }, {
-    name: 'other_document_2',
-    label: ' ',
-    options: {
-      filter: false,
-      sort: false,
-      customBodyRender: (value) => <VisitButton url={value} title={t('table.proposal.otherDocument')} icon={<LooksTwoIcon />}/>,
-    },
-  }, {
-    name: 'other_document_3',
-    label: ' ',
-    options: {
-      filter: false,
-      sort: false,
-      customBodyRender: (value) => <VisitButton url={value} title={t('table.proposal.otherDocument')} icon={<Looks3Icon />}/>,
+      customBodyRender: row => <a className="visit primary" href={proposalPath(row)}>
+        {t('table.proposal.view')} <span aria-hidden="true">→</span>
+      </a>,
     },
   }];
-
-  const options = {
-    expandableRows: true,
-    isRowExpandable: () => false,
-  };
-
 
   return (
     <Table
@@ -172,7 +126,7 @@ function ProposalTable({ data, nested = false, hideFields = [], maxHeight }) {
       title={title}
       data={data}
       columns={columns}
-      options={options}
+      options={{tableClassName:'proposal-table', actionLabel:t('table.proposal.details'), maxColumns:compact ? 5 : 7}}
       nested={nested}
       maxHeight={maxHeight}
     />

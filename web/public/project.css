@@ -36,3 +36,16 @@ body{margin:0}
 #project-root>.wrap{width:min(1100px,92%)}
 .profile .story ul{overflow-wrap:anywhere}
 .profile .story .tags a{max-width:100%}
+
+.proposal .intro .byline a{color:#065f50;text-decoration:underline;text-underline-offset:3px}
+.proposal dl{margin:0}
+.proposal dl>div,.proposal .proposal-resources li{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid #d1dfe1}
+.proposal dt,.proposal .proposal-resources strong{font-size:14px;color:#405d6e;font-weight:650}
+.proposal .story:has(>aside:empty){display:block}
+.proposal dd{margin:0;display:flex;gap:6px;flex-wrap:wrap}
+.proposal dd a{padding:4px 10px;border-radius:6px;font-size:14px;background:#e6f5ef;max-width:100%}
+.proposal .proposal-project{padding:20px 22px;border:1px solid #accdc0;background:white;border-radius:12px}
+.proposal .proposal-project p{font-size:14px;color:#405d6e;margin-top:8px}
+.proposal .proposal-project h4{font-size:15px;margin:20px 0 8px}
+.proposal .proposal-project li{padding:10px 0;font-size:15px}
+.proposal .proposal-project summary{padding:8px 0;font-size:14px}

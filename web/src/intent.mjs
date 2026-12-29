@@ -18,6 +18,13 @@ const skills = [
   ['開發',/寫程式|開發|程式設計/g,/開發|工程師|程式|前端|後端|developer/],
 ];
 export function interpret(input) {
+  const examples = {
+    'デザインができます':'我會設計','디자인을 할 수 있어요':'我會設計',
+    'ファクトチェック':'查證謠言','팩트체크':'查證謠言',
+    '最近活動したプロジェクト':'最近活躍的專案','최근 활동한 프로젝트':'最近活躍的專案',
+    'i can design':'我會設計','fact-checking':'查證謠言','recently active projects':'最近活躍的專案'};
+  const example = input.trim().toLowerCase();
+  if (Object.hasOwn(examples,example)) input = examples[example];
   let text = input.normalize('NFKC').trim().toLowerCase();
   if (/不會設計|不想設計|不需要設計|不會翻譯/.test(text)) return null;
   const people = /(?:哪些人|找.*(?:的人|夥伴|參與者|貢獻者)|誰在)/.test(text);

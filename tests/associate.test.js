@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { writeData } = require('../functions/process');
+const { writeData, readCsv } = require('../functions/process');
 const { generate, projectPath } = require('../functions/pages');
 
 test('build connects proposals, short note IDs and explicit tags without propagating generic tags', async t => {
@@ -70,4 +70,37 @@ test('build connects proposals, short note IDs and explicit tags without propaga
 test('canonical project URLs are independent of row order and safe for names with slashes', () => {
   assert.equal(projectPath('珊瑚體檢十年數據怎麼看'), '/projects/dfba583233c5680e.html');
   assert.match(projectPath('a/b?#'), /^\/projects\/[a-f0-9]{16}\.html$/);
+});
+
+test('HackMD custom URLs use the account and slug, including encoded book pages', () => {
+  const associate = require('../functions/process/associate');
+  const links = ['@alice/guide/?view#intro', '@bob/guide/edit', '@other/guide',
+    '@alice/guide/%2Fchild', '@alice/guide/%ZZ', '@alice/draft', '@alice/short'];
+  const projects = links.map(path => ({
+    name: path, homepage: 'https://g0v.hackmd.io/' + path,
+    g0v_db_rows: '', github_repos: '', owners: '', tags: '',
+  }));
+  const notes = [
+    {id:'a', userpath:'alice', permalink:'guide', title:'Alice guide'},
+    {id:'b', userpath:'bob', permalink:'guide', title:'Bob guide'},
+    {id:'child', title:'Chapter'},
+    {id:'draft-id', userpath:'alice', permalink:'draft', title:'Untitled'},
+    {id:'legacy', shortId:'short', title:'Legacy'},
+  ];
+  associate(projects, [], [], notes);
+  assert.deepEqual(projects.map(p => p.hackmds.map(x => x.id)),
+    [['a'], ['b'], [], ['child'], [], [], ['legacy']]);
+});
+
+test('new HackMD tags link titled notes only and refer to existing projects', () => {
+  const associate = require('../functions/process/associate');
+  const projects = readCsv('projects');
+  const names = new Set(projects.map(p => p.name));
+  for (const name of Object.keys(require('../data/hackmd-titled-tags.json'))) {
+    assert.ok(names.has(name), name);
+  }
+  const notes = ['週會', ' Untitled ', '', '  '].map((title,i) =>
+    ({id:'test-note-' + i, title, tags:[' G0V-SUMMIT ']}));
+  associate(projects, [], [], notes);
+  assert.deepEqual(notes.map(x => x.projectName), ['g0v Summit 台灣零時政府高峰會', null, null, null]);
 });

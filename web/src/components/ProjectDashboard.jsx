@@ -1,3 +1,7 @@
+import {tr} from '../i18n';
+import englishReasons from '../sdgReasons.en.json';
+import {tagLabel} from '../tagLabels.mjs';
+import { proposalPath, editionLabel } from '../proposals.mjs';
 import { activityText } from '../activity.mjs';
 import { personFor } from '../identities.mjs';
 import React, { useEffect, useState } from 'react';
@@ -6,40 +10,43 @@ import SimilarProjectList from './SimilarProjectList';
 import Pixel from './Pixel';
 import RelatedLink from './RelatedLink';
 
-function relatedLinks(items,type = 'q') {
-  return items.map((value,i) => <React.Fragment key={i}>{i > 0 && '、'}<RelatedLink type={type} value={value}/>
-    {type === 'owner' && personFor(value) && <> · <a target="_blank" rel="noreferrer" href={'https://github.com/' + personFor(value).github}>@{personFor(value).github} ↗</a></>}</React.Fragment>);
+function relatedLinks(items,type = 'q',{showGithub = false} = {}) {
+  return items.map((value,i) => {
+    const github = showGithub && personFor(value)?.github;
+    return <React.Fragment key={i}>{i > 0 && '、'}<RelatedLink type={type} value={value}/>
+      {github && <> · <a target="_blank" rel="noreferrer" href={'https://github.com/' + github}>@{github} ↗</a></>}
+    </React.Fragment>;
+  });
 }
 
 function web(url) {
   try { return ['http:', 'https:'].includes(new URL(url).protocol); } catch { return false; }
 }
 const date = x => x?.slice(0,10);
-function resource(url, en) {
+function resource(url) {
   const { hostname, pathname } = new URL(url);
-  if (hostname.endsWith('hackmd.io')) return en ? 'HackMD notes' : '專案共筆';
-  if (hostname === 'docs.google.com' && pathname.startsWith('/presentation/')) return en ? 'Slides' : '提案簡報';
-  if (hostname === 'docs.google.com' && pathname.startsWith('/document/')) return en ? 'Google Docs' : '專案文件';
-  if (hostname === 'docs.google.com' && pathname.startsWith('/spreadsheets/')) return en ? 'Google Sheets' : '試算表';
+  if (hostname.endsWith('hackmd.io')) return tr('專案共筆','HackMD notes');
+  if (hostname === 'docs.google.com' && pathname.startsWith('/presentation/')) return tr('提案簡報','Slides');
+  if (hostname === 'docs.google.com' && pathname.startsWith('/document/')) return tr('專案文件','Google Docs');
+  if (hostname === 'docs.google.com' && pathname.startsWith('/spreadsheets/')) return tr('試算表','Google Sheets');
   if (hostname === 'github.com') return 'GitHub';
-  if (/youtube|youtu\.be/.test(hostname)) return en ? 'Video' : '提案影片';
-  if (hostname.endsWith('.google.com')) return en ? 'Google Drive' : '雲端文件';
+  if (/youtube|youtu\.be/.test(hostname)) return tr('提案影片','Video');
+  if (hostname.endsWith('.google.com')) return tr('雲端文件','Google Drive');
   return hostname;
 }
 
-function Rows({id, title, rows, en, render, size = 5}) {
+function Rows({id, title, rows, render, size = 5}) {
   const [limit, setLimit] = useState(size);
   if (!rows.length) return null;
   return <section id={id}>
     <h2>{title}<small>{rows.length}</small></h2>
     {rows.slice(0,limit).map((item,i) => <div className="entry" key={i}>{render(item)}</div>)}
     {limit < rows.length && <button onClick={() => setLimit(limit+20)}>
-      {en ? 'Show more' : '顯示更多'} ＋</button>}
+      {tr('顯示更多','Show more')} ＋</button>}
   </section>;
 }
 
-export default function ProjectDashboard({project:p, section, en}) {
-  const tr = (zh,english) => en ? english : zh;
+export default function ProjectDashboard({project:p, section, lang}) {
   const proposals = [...p.proposals].sort((a,b) => b.row - a.row);
   const latest = proposals[0];
   const people = participantDirectory([p],p.repos);
@@ -63,11 +70,11 @@ export default function ProjectDashboard({project:p, section, en}) {
         {latest && <span>{tr('最近提案','Latest proposal')}　<strong>{latest.date}</strong></span>}
       </div>
       {p.activity && <div className="activity-line">
-        <span className={'activity '+p.activity.status}>{activityText(p.activity,en)}</span>
+        <span className={'activity '+p.activity.status}>{activityText(p.activity,lang)}</span>
         <small>{tr('依最近提案、程式碼推送或共筆編輯判斷。','Based on proposals, code pushes and note edits.')}</small>
       </div>}
       {actions.length > 0 && <div className="actions">{actions.map(url =>
-        <a href={url} key={url} target="_blank" rel="noreferrer">{resource(url,en)} ↗</a>)}</div>}
+        <a href={url} key={url} target="_blank" rel="noreferrer">{resource(url)} ↗</a>)}</div>}
     </div>
     <div data-project-network=""/>
     <div className="story">
@@ -78,21 +85,21 @@ export default function ProjectDashboard({project:p, section, en}) {
           <p>{relatedLinks([...new Set([...(latest?.manpower || []),...p.needs])].slice(0,8))}</p>
           {p.needs.length > 8 && <details><summary>{tr('所有協作需求','All requests')}</summary>{relatedLinks(p.needs)}</details>}
         </section>}
-        <Rows id="proposals" title={tr('提案歷程','Proposal history')} rows={proposals} en={en} render={x => <>
-          <small>{x.date}　{x.event_name}</small><h3>{x.project}</h3>
-          {bylineNames(x.owner_name).length > 0 && <p>{tr('提案人','Proposed by')}　{relatedLinks(bylineNames(x.owner_name),'owner')}</p>}
-          <div className="textlinks">{[x.guideline,x.other_document,x.other_document_2,x.other_document_3,x.video_link]
-            .filter(web).map((url,i) => <a key={i} href={url} target="_blank" rel="noreferrer">{resource(url,en)} ↗</a>)}</div>
+        <Rows id="proposals" title={tr('歷次提案','Proposal history')} rows={proposals} render={x => <>
+          <small>{x.date}　{editionLabel(x.term,x.event_name)}</small>
+          <h3><a href={proposalPath(x.row)} aria-label={[x.project,x.date,x.topic].filter(Boolean).join(' · ')}>{x.project} →</a></h3>
+          {x.topic && <p>{tr('主題','Topic')}　{x.topic}</p>}
+          {bylineNames(x.owner_name).length > 0 && <p>{tr('提案人','Proposed by')}　{relatedLinks(bylineNames(x.owner_name),'owner',{showGithub:true})}</p>}
         </>}/>
-        <Rows id="cowritings" title={tr('相關共筆','Notes')} rows={p.hackmds} en={en} render={x =>
+        <Rows id="cowritings" title={tr('相關共筆','Notes')} rows={p.hackmds} render={x =>
           <a href={'https://g0v.hackmd.io/' + encodeURIComponent(x.id)}><small>{date(x.lastchangeAt)}</small>{x.title || x.id} ↗</a>}/>
-        <Rows id="repos" title={tr('程式庫','Repositories')} rows={p.repos} en={en} render={x => <>
+        <Rows id="repos" title={tr('程式庫','Repositories')} rows={p.repos} render={x => <>
           <a href={x.html_url}>{x.full_name} ↗</a><p>{x.description}</p>
           <small>{[x.languagePrimary,date(x.pushed_at)].filter(Boolean).join(' · ')}</small>
         </>}/>
-        <Rows id="links" title={tr('其他資源','More resources')} rows={links.slice(actions.length)} en={en} render={url =>
-          <a href={url}>{resource(url,en)} ↗<small>{url}</small></a>}/>
-        <Rows id="developers" title={tr('專案參與者','Participants')} rows={people} en={en} render={u =>
+        <Rows id="links" title={tr('其他資源','More resources')} rows={links.slice(actions.length)} render={url =>
+          <a href={url}>{resource(url)} ↗<small>{url}</small></a>}/>
+        <Rows id="developers" title={tr('專案參與者','Participants')} rows={people} render={u =>
           <><a href={u.url} target="_blank" rel="noreferrer">{u.name}</a>
             {u.github && <> · <a href={'https://github.com/' + u.github} target="_blank" rel="noreferrer">@{u.github} ↗</a></>}
             <small>{u.roles.map(r => ({owner:tr('坑主','Lead'),proposer:tr('提案人','Proposer'),github:tr('GitHub 貢獻者','GitHub contributor')})[r]).join(' · ')}</small></>}/>
@@ -109,7 +116,7 @@ export default function ProjectDashboard({project:p, section, en}) {
         </section>
         {p.sdgs.length > 0 && <section><h2>{tr('聯合國 SDGs','UN SDGs')}</h2>
           {p.sdgs.map((id,i) => <div className="entry" key={id}>
-            <RelatedLink type="sdg" value={id}>SDG {id}　{p.sdgLabels[i]}</RelatedLink><small>{p.sdgReasons[id]}</small>
+            <RelatedLink type="sdg" value={id}>SDG {id}　{tagLabel(p.sdgLabels[i],lang)}</RelatedLink><small>{tr(p.sdgReasons[id],englishReasons[p.sdgReasons[id]])}</small>
           </div>)}</section>}
         <SimilarProjectList project={p}/>
       </aside>

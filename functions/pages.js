@@ -1,3 +1,6 @@
+const {proposalBody} = require('./proposal');
+const {proposalPath} = require('../web/src/proposals.mjs');
+const {featuredProjects} = require('./featured');
 const {lists,categoryPath} = require('../web/src/cleanRoutes.mjs');
 const {networkIndex,projectNetworkIndex,networkSection} = require('./network');
 const {participantDirectory,projectParticipants} = require('../web/src/participants.mjs');
@@ -34,6 +37,9 @@ function renderPage(footer, title, description, route, type, body, keywords) {
   const schema = { '@context': 'https://schema.org', '@type': type, name: title, description, url, keywords, inLanguage: 'zh-Hant-TW' };
   const profile = route.startsWith('/people/') && type==='AboutPage';
   const project = type === 'WebPage';
+  const proposal = type === 'CreativeWork';
+  const detail = project || proposal;
+  const standaloneHeader = profile || proposal;
   return `<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | Awesome g0v Projects</title><link rel="canonical" href="${url}">
@@ -45,11 +51,12 @@ function renderPage(footer, title, description, route, type, body, keywords) {
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/landing.css">
 ${profile || project ? '<link rel="stylesheet" href="/network.css">' : ''}
-<link rel="stylesheet" href="${profile ? '/person.css' : project ? '/project.css' : '/reading.css'}"></head>
-<body class="home ${profile ? 'person' : project ? 'directory' : 'reading'}">${project ? `<div id="project-root" data-project="${esc(title)}">` : ''}<header><div class="wrap">
+<link rel="stylesheet" href="${profile ? '/person.css' : detail ? '/project.css' : '/reading.css'}"></head>
+<body class="home ${profile ? 'person' : detail ? 'directory' : 'reading'}">${project ? `<div id="project-root" data-project="${esc(title)}">` : ''}${standaloneHeader ? '<div id="site-header">' : ''}<header><div class="wrap">
 <a class="brand" href="/"><img src="/g0v.svg" width="74" height="31" alt="g0v"> Awesome Projects</a>
 <nav class="site-nav"><a href="/#search">搜尋</a><div class="wide-nav">${mainLinks}</div><details class="compact-nav"><summary aria-label="選單">☰</summary><div>${mainLinks}</div></details></nav></div></header>
-${profile ? '<div class="skyline"></div><main class="wrap">' : project ? '<main class="wrap profile">' : `<div class="panorama"></div><main class="wrap"><h1>${esc(title)}</h1><p>${esc(description)}</p>`}${body}</main><footer class="wrap static-footer"><a href="/about/">關於與開放資料</a><a href="/resources/notes/?archive=unassigned">協助整理</a>${footer}</footer>${project ? '</div><script type="module" src="/project.js"></script>' : ''}</body></html>`;
+${standaloneHeader ? '</div><script type="module" src="/header.js"></script>' : ''}
+${profile ? '<div class="skyline"></div><main class="wrap">' : detail ? `<main class="wrap profile${proposal ? ' proposal' : ''}">` : `<div class="panorama"></div><main class="wrap"><h1>${esc(title)}</h1><p>${esc(description)}</p>`}${body}</main><footer class="wrap static-footer"><a href="/about/">關於與開放資料</a><a href="/resources/notes/?archive=unassigned">協助整理</a>${footer}</footer>${project ? '</div><script type="module" src="/project.js"></script>' : ''}</body></html>`;
 }
 
 function generate(root, profiles = {}) {
@@ -106,7 +113,8 @@ function generate(root, profiles = {}) {
       '<div class="story"><div>',
       p.needs.length ? '<section class="join"><h2>如何參與</h2><small>歷次記錄的協作需求，參與前請先向團隊確認。</small><p>' +
         p.needs.map(v => find('q',v)).join('、') + '</p></section>' : '',
-      section('歷次提案', p.proposals.map(x => esc([x.date, x.project, x.event_name].join(' · ')))),
+      section('歷次提案', p.proposals.map(x => link(proposalPath(x.row),
+        [x.date, x.project, x.topic, x.event_name].filter(Boolean).join(' · ')))),
       section('專案網站與文件', sources.map(url => link(url, new URL(url).hostname + decodePath(url)))),
       section('相關共筆', p.hackmds.slice(0,10).map(note =>
         link('https://g0v.hackmd.io/' + encodeURIComponent(note.id), note.title || note.id))),
@@ -148,7 +156,7 @@ function generate(root, profiles = {}) {
     categories.push('<li>' + related(route, label) + '</li>');
     return rows.length;
   }
-  const stats = { counts };
+  const stats = { counts, featured:featuredProjects(projects,now,require('../data/featured.json')) };
   for (const key of ['topic','format']) {
     stats[key] = Object.keys(taxonomy[key + 's']).map(id => ({
       id, count: group(key, id, id, p => p[key + 's'].includes(id)),
@@ -170,10 +178,28 @@ function generate(root, profiles = {}) {
 
   const proposals = read('g0vDbData');
   write('data/project-search.json',JSON.stringify(records));
-  for (const x of proposals) add(1, x.project,
-    [x.guideline, x.other_document, x.video_link].find(http) ||
-    (x.projectName ? projectPath(x.projectName) : 'https://docs.google.com/spreadsheets/d/1C9-g1pvkfqBJbfkjPB0gvfBbBxVlWYJj6tTVwaI5_x8/edit#gid=1563040282&range=A' + x.row),
-    x.date, x.event_name, x.owner_name, x.three_brief, x.manpower, x.tags, x.projectName, x.slack_channel);
+  const byName = new Map(projects.map(p => [p.name,p]));
+  const people = new Set(participants.map(p => p.url));
+  const proposalDir = path.join(root,'proposals');
+  fs.mkdirSync(proposalDir,{recursive:true});
+  const proposalFiles = new Set();
+  for (const x of proposals) {
+    const route = proposalPath(x.row);
+    const file = path.basename(route);
+    if (proposalFiles.has(file)) throw new Error('Duplicate proposal row: ' + x.row);
+    proposalFiles.add(file);
+    const names = [...new Set([...(x.projectNames || []), x.projectName].filter(Boolean))];
+    const linked = names.map(name => byName.get(name)).filter(Boolean);
+    const title = [x.project, x.term && '第 '+x.term+' 屆大松提案'].filter(Boolean).join(' · ');
+    const description = clean([x.topic,x.date,x.owner_name,...x.three_brief,x.event_name].filter(Boolean).join(' · '));
+    const body = proposalBody(x,linked,people,{esc,link,related,projectPath,http});
+    write(route,page(title,description,route,'CreativeWork',body,x.three_brief));
+    routes.push(route);
+    add(1, x.project, route, x.date, x.event_name, x.topic, x.owner_name, x.three_brief, x.manpower, x.tags, names, x.slack_channel);
+  }
+  for (const file of fs.readdirSync(proposalDir)) {
+    if (/^\d+\.html$/.test(file) && !proposalFiles.has(file)) fs.unlinkSync(path.join(proposalDir,file));
+  }
   for (const x of read('hackmd')) add(2, clean(x.title) || x.id, 'https://g0v.hackmd.io/' + encodeURIComponent(x.id),
     x.tags, x.userpath, x.projectNames, x.shortId, x.lastchangeAt?.slice(0,10));
   for (const r of repos.filter(repo => !repo.fork)) {
@@ -181,7 +207,6 @@ function generate(root, profiles = {}) {
   }
   const peopleDir = path.join(root,'people');
   fs.mkdirSync(peopleDir,{recursive:true});
-  const byName = new Map(projects.map(p => [p.name,p]));
   const byRepo = new Map(repos.map(r => [r.full_name,r]));
   const networkFor = networkIndex(participants,projectPath);
   const active = new Set();

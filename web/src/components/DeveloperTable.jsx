@@ -1,12 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import {tr} from '../i18n';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { projectUrl } from '../projectUrl';
 import Table from './Table';
 
 export default function DeveloperTable() {
-  const {i18n} = useTranslation();
-  const en = i18n.language === 'en-US';
-  const tr = (zh,english) => en ? english : zh;
+  useTranslation();
   const [people,setPeople] = useState();
   useEffect(() => {
     fetch('/data/participants.json').then(r => {
@@ -14,11 +13,8 @@ export default function DeveloperTable() {
       return r.json();
     }).then(setPeople).catch(() => setPeople(null));
   },[]);
-  const data = useMemo(() => {
-    const labels = en ? {owner:'Lead',proposer:'Proposer',github:'GitHub contributor'} :
-      {owner:'坑主',proposer:'提案人',github:'GitHub 貢獻者'};
-    return people?.map(p => ({...p,roles:p.roles.map(r => labels[r])}));
-  },[people,en]);
+  const data = people;
+  const labels = {owner:tr('坑主','Lead'),proposer:tr('提案人','Proposer'),github:tr('GitHub 貢獻者','GitHub contributor')};
   if (people === null) return <p role="alert">{tr('參與者資料載入失敗','Unable to load participants')}</p>;
   if (!data) return <p role="status">{tr('載入中…','Loading…')}</p>;
 
@@ -39,8 +35,8 @@ export default function DeveloperTable() {
         <span>{name}</span>
       </a>;
     }}},
-    {name:'roles',label:tr('參與角色','Roles'),options:{filter:true,sort:false,customBodyRender:roles =>
-      <div className="tokens">{roles.map(role => <span key={role} className="role-chip">{role}</span>)}</div>}},
+    {name:'roles',label:tr('參與角色','Roles'),options:{filter:true,filterLabel:role=>labels[role],sort:false,customBodyRender:roles =>
+      <div className="tokens">{roles.map(role => <span key={role} className="role-chip">{labels[role]}</span>)}</div>}},
     {name:'projects.length',label:tr('專案數','Projects')},
     {name:'projects',label:tr('參與專案','Related projects'),options:{sort:false,customBodyRender:projects =>
       <div className="tokens">{projects.slice(0,2).map(name =>
@@ -48,7 +44,6 @@ export default function DeveloperTable() {
         {projects.length > 2 && <small>+{projects.length-2}</small>}</div>}},
     {name:'github',label:'GitHub',options:{customBodyRender:login => login &&
       <a className="related-link" href={'https://github.com/' + login} target="_blank" rel="noreferrer">@{login} ↗</a>}},
-    {name:'repos.length',label:tr('程式庫數','Repositories')},
     {name:'aliases',label:tr('其他署名','Aliases'),options:{display:false}},
     {name:'contributions',label:tr('GitHub 貢獻次數','GitHub contributions'),options:{display:false}},
     {name:'repos',label:tr('程式庫','Repositories'),options:{display:false,sort:false}},

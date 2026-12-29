@@ -1,3 +1,4 @@
+import {tr} from '../i18n';
 import { projectUrl } from '../projectUrl';
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
@@ -16,7 +17,7 @@ import G0vJsonProjectDetails from './G0vJsonProjectDetails';
 import { getRepos } from '../data';
 
 function RepoTable({ data: inData, nested = false, maxHeight }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [data, setData] = useState([]);
 
   const title = t('table.repo.title');
@@ -29,7 +30,7 @@ function RepoTable({ data: inData, nested = false, maxHeight }) {
       filter: false,
       sort: true,
       customBodyRender(value) {
-        return i18n.language === 'en-US' ? (value ? 'Archived' : 'Not archived') : (value ? '已封存' : '未封存');
+        return value ? tr('已封存','Archived') : tr('未封存','Not archived');
       },
     },
   }, {
@@ -177,7 +178,7 @@ function RepoTable({ data: inData, nested = false, maxHeight }) {
 
   return (
     <Table
-      detailLabel={i18n.language === 'en-US' ? 'View details' : '專案資訊'}
+      detailLabel={tr('專案資訊','View details')}
       primary="name"
       title={title}
       description={description}

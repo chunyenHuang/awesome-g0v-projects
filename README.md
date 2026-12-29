@@ -10,7 +10,7 @@
 ## 我能找到什麼 | Features
 
 - 專案 (根據 [手動整理](https://github.com/chunyenHuang/awesome-g0v-projects/blob/master/data/projects.csv) [大松提案列表](https://docs.google.com/spreadsheets/d/1C9-g1pvkfqBJbfkjPB0gvfBbBxVlWYJj6tTVwaI5_x8/edit#gid=1563040282))
-- 提案 (根據 [大松提案列表](https://docs.google.com/spreadsheets/d/1C9-g1pvkfqBJbfkjPB0gvfBbBxVlWYJj6tTVwaI5_x8/edit#gid=1563040282))
+- 提案（第 70～75 屆取自[揪松網各屆共筆](https://jothon.g0v.tw/events/)的「活動流程與專案清單」，歷史資料取自[大松提案列表](https://docs.google.com/spreadsheets/d/1C9-g1pvkfqBJbfkjPB0gvfBbBxVlWYJj6tTVwaI5_x8/edit#gid=1563040282)）
 - 共筆 (根據 [g0v hackmd](https://g0v.hackmd.io/?nav=overview))
 - GitHub Repo
 - 參與者（坑主、具名提案人和 GitHub 貢獻者）
@@ -91,8 +91,11 @@ npm start
 
 ## 資料維護
 
+- [data/hackathon-proposals.json](data/hackathon-proposals.json) 按屆收錄各活動試算表的提案區，不含開場、中場短講、成果報告或參加者聯絡資料。每屆的 sheet 指向原分頁，sourceRow 是原表列號。補入新屆次時請收齊整屆，建置會優先採用本檔涵蓋的屆次，避免和總表重複。
+- 分屆資料的 g0v_db_rows 使用「屆數 × 1000 ＋ 原表列號」，例如第 75 屆第 15 列為 75015。歷史總表仍沿用原始列號。
+
 - data/projects.csv 以試算表原始列號與完整 GitHub 儲存庫名稱連結資料。新增專案前先比對坑主、共筆和程式庫，延續提案優先併入既有專案。
-- 共筆依網址、完整專案名、data/hackmd-tags.json 的標籤及 data/hackmd-titles.json 的專名比對。標題中的專名優先比對較長的詞。範本標題與無標題共筆保留供核對。
+- 共筆依網址、完整專案名、data/hackmd-tags.json 的標籤及 data/hackmd-titles.json 的專名比對。網址支援文件 ID、短 ID 和 `@帳號/自訂網址`，書本連結會解析內頁。data/hackmd-titled-tags.json 的標籤只用於有標題且非 Untitled 的共筆。標題中的專名優先比對較長的詞。範本標題與無標題共筆保留供核對。
 - data/taxonomy.json 定義議題、形式和別名。分類先比對專案名與原始標籤，再參考提案關鍵字。以 data/project-topics.json 修正個別分類。
 - data/sdgs.json 記錄[聯合國永續發展目標](https://sdgs.un.org/2030agenda)的中文簡稱、細項及專案對照理由。只在資料支持時指定細項。編輯對照不代表認證或成效評估。
 
@@ -124,3 +127,15 @@ GitHub Pages 的來源選 GitHub Actions，保留 awesome.g0v.tw 自訂網域。
 每次建置時，取最近提案、GitHub 推送、共筆編輯中最新的有效日期。30 天內、31 至 180 天、超過 180 天和資料不足分開顯示，忽略未來日期。這些紀錄無法判斷團隊是否仍在招募。
 
 搜尋在瀏覽器使用靜態索引。web/src/intent.mjs 定義常見問法、議題同義詞與協作技能。可用「我會設計」「查證謠言」「最近活躍的專案」「我想找曾經做過教育與 AI 的人」測試。搜尋結果會標示解讀條件，可切回原文搜尋。技能以歷次需求為依據，人物依參與專案列出，未推斷個人專長。
+
+### 首頁精選專案
+
+每天建置時依台灣日期產生 10 批精選，每批最多 3 個專案。近 30 天有活動的專案、近 180 天提案曾列出協作需求的專案及資料較完整的專案會優先入選。同一輪不重複，並盡量分散每批的議題。提案需求只代表當時的紀錄。
+
+可在 `data/featured.json` 依序填入專案完整名稱，例如 `["萌典", "Cofacts 真的假的"]`。每批優先放一個指定專案，重複或不存在的名稱會略過。使用空陣列即可全部自動挑選。執行 `npm run build` 後可在 `web/public/data/stats.json` 的 `featured` 查看名單。
+
+### 多語系開發
+
+新增功能時，介面文案、按鈕、提示、無障礙標籤與錯誤訊息都要提供繁中、英文、日文與韓文。優先使用 i18next，並同步維護 `web/public/assets/i18n/translations/zh-TW.json` 、`en-US.json`、`ja-JP.json`、`ko-KR.json`。靜態頁與搜尋共用的英文文案要在 `web/src/locale.mjs` 補上日韓譯文。新增分類請同步更新 `web/src/tagLabels.mjs`，SDG 對照說明則更新 `web/src/sdgReasons.en.json`。網址和篩選條件使用原始資料值。保留使用者姓名、專案原文和未收錄的自由標籤。
+
+執行 `npm test` 檢查翻譯鍵、分類與 SDG 說明。介面有變動時，請在桌機與手機來回切換語言，確認選取狀態、連結和排版。

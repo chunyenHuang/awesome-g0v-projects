@@ -50,3 +50,43 @@ test('external downloads recover from 503, cap retries and stop immediately on 4
   await assert.rejects(download(archive,async()=>new Response(null,{status:404}),wait),/404/);
   assert.equal(delays.length,0);
 });
+
+test('event sheets preserve source rows and replace overlapping master terms once', () => {
+  const events = require('../data/hackathon-proposals.json');
+  const rows = parse([
+    'date,term,project,three brief,manpower,tags',
+    '2025/9/21,69,Original,,,',
+    '2026/11/8,75,OpenTransLive,,,',
+  ].join('\n'), events);
+  assert.equal(rows.at(-1).row, 2);
+  assert.deepEqual([...new Set(rows.map(p => p.term))], ['75','74','73','72','71','70','69']);
+  assert.deepEqual(events.map(e => rows.filter(p => p.term === e.term).length), [16,11,11,13,10,13]);
+  assert.equal(new Set(rows.map(p => p.row)).size, rows.length);
+  const latest = rows.find(p => p.row === 75015);
+  assert.equal(latest.project, 'OpenTransLive');
+  assert.match(latest.sourceUrl, /#gid=0&range=A15$/);
+  assert.equal(rows.filter(p => p.project === 'OpenTransLive').length, 6);
+  for (const p of rows.slice(0,-1)) {
+    assert.ok(p.project.trim() && p.term && p.event_name);
+    for (const key of ['three_brief','manpower','tags','license_data']) assert.ok(Array.isArray(p[key]));
+    for (const key of ['guideline','other_document','other_document_2','other_document_3','video_link','sourceUrl']) {
+      if (p[key]) assert.match(p[key], /^https?:\/\/\S+$/);
+    }
+  }
+});
+
+test('every proposal from hackathons 70–75 links to a project across editions', () => {
+  const events = require('../data/hackathon-proposals.json').filter(e => +e.term >= 70 && +e.term <= 75);
+  const proposals = parse('date,project,three brief,manpower,tags\n', events);
+  const associate = require('../functions/process/associate');
+  const { updatedG0vData } = associate(readCsv('projects'), [], proposals);
+  for (const p of updatedG0vData) {
+    assert.ok(p.projectName, p.term + ' / ' + p.project);
+  }
+  const names = new Map(updatedG0vData.map(p => [p.row, p.projectName]));
+  for (const [first, ...later] of [[70020,71026],[70022,75021],[70023,71017,72018],[72012,73020]]) {
+    for (const row of later) assert.equal(names.get(row), names.get(first));
+  }
+  assert.equal(names.get(73019), 'OONI 臺灣網路自由觀察');
+  assert.equal(names.get(72014), 'vTaiwan');
+});

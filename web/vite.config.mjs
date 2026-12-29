@@ -7,7 +7,6 @@ const { projectPath } = require('../functions/pages');
 
 const { publication } = require('../functions/publication');
 export default {
-  define: { __PUBLICATION__:JSON.stringify(publication(fileURLToPath(new URL('./public/',import.meta.url)))) },
   server: { watch: { ignored: ['**/public/projects/**', '**/public/people/**', '**/public/data/**'] } },
   plugins: [{
     name: 'list-pages',
@@ -18,6 +17,17 @@ export default {
       });
     },
     writeBundle(options) { writeListPages(options.dir); },
+  }, {
+    // Static project pages load project.js directly, without Vite's injected HTML globals.
+    name: 'publication',
+    resolveId(id) {
+      if (id === 'virtual:publication') return '\0virtual:publication';
+    },
+    load(id) {
+      if (id !== '\0virtual:publication') return;
+      const markup = publication(fileURLToPath(new URL('./public/',import.meta.url)));
+      return 'export default ' + JSON.stringify(markup);
+    },
   }, {
     name: 'project-paths',
     resolveId(id) {
@@ -32,8 +42,8 @@ export default {
   build: {
     outDir: 'build',
     rollupOptions: {
-      input: { index:'index.html', project:'project.js' },
-      output: { entryFileNames: chunk => chunk.name === 'project' ? 'project.js' : 'assets/[name]-[hash].js' },
+      input: { index:'index.html', project:'project.js', header:'header.js' },
+      output: { entryFileNames: chunk => ['project','header'].includes(chunk.name) ? '[name].js' : 'assets/[name]-[hash].js' },
     },
   },
 };

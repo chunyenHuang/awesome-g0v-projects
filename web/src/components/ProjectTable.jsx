@@ -1,33 +1,44 @@
-import ProjectFilters, {projectParams} from './ProjectFilters';
+import {tr} from '../i18n';
+import {tagLabel} from '../tagLabels.mjs';
+import ProjectFilters from './ProjectFilters';
+import { filterProjects, projectSelections } from '../projectFilters.mjs';
 import { activityLabels,activityText } from '../activity.mjs';
 import { projectUrl } from '../projectUrl';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import moment from 'moment';
-import DescriptionIcon from '@material-ui/icons/Description';
+import Tooltip from '@material-ui/core/Tooltip';
+import WhatshotIcon from '@material-ui/icons/Whatshot';
+import ScheduleIcon from '@material-ui/icons/Schedule';
+import NightsStayIcon from '@material-ui/icons/NightsStay';
+import HelpOutlineIcon from '@material-ui/icons/HelpOutline';
 
 import Table from './Table';
+import RelatedLink from './RelatedLink';
 import CellList from './table/CellList';
 import VisitButton from './VisitButton';
 // import ProjectDetails from './G0vJsonProjectDetails';
 import { getProjects } from '../data';
 import TextLink from './TextLink';
 
+const activityIcons = {hot: WhatshotIcon, normal: ScheduleIcon, low: NightsStayIcon, unknown: HelpOutlineIcon};
+
 function ProjectTable({ data: inData, maxHeight }) {
   const { t, i18n } = useTranslation();
-  const [data, setData] = useState();
+  const [projects, setProjects] = useState();
   const [stats,setStats] = useState();
-  // const [keywords, setKeywords] = useState([]);
+  const location = useLocation();
+  const selected = useMemo(() => projectSelections(location), [location]);
+  const {rows:data, counts} = useMemo(() => filterProjects(projects || [], selected), [projects, selected]);
 
   const title = t('table.project.title');
   const description = 'Data Source: g0v database & GitHub & g0v.json';
 
-  const en = i18n.language === 'en-US';
-  const status = Object.fromEntries(Object.entries(activityLabels).map(([k,v])=>[k,v[Number(en)]]));
-  const source = i18n.language === 'en-US' ?
-    {manual:'Manual',g0v_db:'Hackathons',github:'GitHub'} :
-    {manual:'人工整理',g0v_db:'大松提案',github:'GitHub'};
+  const lang = i18n.language;
+  const status = Object.fromEntries(Object.entries(activityLabels).map(([k,v])=>[k,tr(...v)]));
+  const source = {manual:tr('人工整理','Manual'),g0v_db:tr('大松提案','Hackathons'),github:'GitHub'};
   const columns = [{
     name: 'source',
     label: t('table.project.source'),
@@ -40,13 +51,22 @@ function ProjectTable({ data: inData, maxHeight }) {
     },
   }, {
     name: 'status',
-    label: en ? 'Activity' : '專案活躍度',
+    label: tr('專案活躍度','Activity'),
     options: {
+      showOnMobile: true,
       filter: true,
       sort: true,
       filterLabel: v => status[v] || v,
-      customBodyRender: (v,{dataIndex}) => <span className={'activity '+v}>
-        {data[dataIndex].activity ? activityText(data[dataIndex].activity,en) : status[v]}</span>,
+      customBodyRender: (v,{dataIndex}) => {
+        const {activity} = data[dataIndex];
+        const label = activity ? activityText(activity,lang) : status[v] || status.unknown;
+        const Icon = activityIcons[v] || HelpOutlineIcon;
+        return <Tooltip title={label} arrow enterTouchDelay={0} classes={{tooltip:'activity-tooltip'}}>
+          <span className={'activity activity-icon '+v} role="img" aria-label={label} tabIndex={0}>
+            <Icon fontSize="small"/>
+          </span>
+        </Tooltip>;
+      },
     },
   }, {
     name: 'name',
@@ -97,6 +117,20 @@ function ProjectTable({ data: inData, maxHeight }) {
       filter: false,
       sort: true,
       customBodyRender: (value) => <CellList value={value}/>,
+    },
+  }, {
+    name: 'sdgs',
+    label: 'SDGs',
+    options: {
+      sort: false,
+      showOnMobile: true,
+      customBodyRender: (codes,{dataIndex}) => <div className="tokens">
+        {codes.map((code,i) => {
+          const label = tagLabel(data[dataIndex].sdgLabels?.[i],lang);
+          return <RelatedLink key={code} type="sdg" value={code}
+            title={['SDG '+code,label].filter(Boolean).join(' · ')}/>;
+        })}
+      </div>,
     },
   }, {
     name: 'g0v_db_rows.length',
@@ -163,14 +197,6 @@ function ProjectTable({ data: inData, maxHeight }) {
       display: false,
     },
   }, {
-    name: 'homepage',
-    label: ' ',
-    options: {
-      filter: false,
-      sort: false,
-      customBodyRender: (value) => <VisitButton url={value} title={t('table.project.homepage')} icon={<DescriptionIcon />}/>,
-    },
-  }, {
     name: 'name',
     label: ' ',
     options: {
@@ -182,25 +208,19 @@ function ProjectTable({ data: inData, maxHeight }) {
 
   useEffect(() => {
     Promise.all([inData ? {data:inData} : getProjects(),fetch('/data/stats.json').then(r=>r.json())])
-      .then(([{data:projects},stats])=>{
-        const params = projectParams();
-        const sdg = params.get('sdg');
+      .then(([{data:rows},stats])=>{
         setStats(stats);
-        setData(projects.filter(p=>
-          (!params.get('topic') || p.topics.includes(params.get('topic'))) &&
-          (!params.get('format') || p.formats.includes(params.get('format'))) &&
-          (!params.get('tag') || p.tags.includes(params.get('tag'))) &&
-          (!sdg || p.sdgs.some(id=>id===sdg || id.startsWith(sdg+'.')))));
-      }).catch(()=>setData(null));
+        setProjects(rows);
+      }).catch(()=>setProjects(null));
   }, [inData]);
 
-  if (data===null) return <p role="alert">{en?'Cannot load projects':'專案資料載入失敗，請重新整理'}</p>;
-  if (!data) return <p role="status">{en?'Loading…':'載入中…'}</p>;
-  const statusFilter = projectParams().get('status');
+  if (projects===null) return <p role="alert">{tr('專案資料載入失敗，請重新整理','Cannot load projects')}</p>;
+  if (!projects) return <p role="status">{tr('載入中…','Loading…')}</p>;
+  const statusFilter = new URLSearchParams(location.search).get('status');
   return <>
-    <ProjectFilters stats={stats} en={en}/>
+    <ProjectFilters stats={stats} selected={selected} counts={counts} lang={lang}/>
     <Table
-      options={{initialFilters:Object.hasOwn(status,statusFilter)?{status:[statusFilter]}:{}}}
+      options={{tableClassName:'project-table',maxColumns:8,initialFilters:Object.hasOwn(status,statusFilter)?{status:[statusFilter]}:{}}}
       primary="name"
       title={title}
       description={description}

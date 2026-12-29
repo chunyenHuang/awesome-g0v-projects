@@ -1,3 +1,4 @@
+const {tagLabel} = require('../web/src/tagLabels.mjs');
 const {createHash} = require('node:crypto');
 const {personUrl,personFor} = require('../web/src/identities.mjs');
 const {bylineNames} = require('../web/src/participants.mjs');
@@ -60,6 +61,17 @@ function profileBody(person,byName,byRepo,{esc,related,categoryPath,projectPath}
   const focus = ranked.slice(0,3).map(([t]) => t).join('、');
   const description = projects.length ? `${name} 參與了 ${projects.length} 個 g0v 專案${focus ? '，涵蓋'+focus+'等主題' : ''}。` :
     `${name} 在 ${repos.length} 個程式庫留下貢獻紀錄，目前尚未連結至專案。`;
+  const focusFor = lang=>ranked.slice(0,3).map(([topic])=>tagLabel(topic,lang)).join(lang==='ja-JP'?'、':', ');
+  const ja = projects.length
+    ? name+' は g0v の '+projects.length+' 件のプロジェクトに参加しました。'+(ranked.length?'主な分野：'+focusFor('ja-JP'):'')
+    : name+' は GitHub の '+repos.length+' 件のリポジトリに貢献しました。関連プロジェクトはまだありません。';
+  const ko = projects.length
+    ? name+' 님은 g0v 프로젝트 '+projects.length+'개에 참여했습니다.'+(ranked.length?' 주요 분야 · '+focusFor('ko-KR'):'')
+    : name+' 님은 GitHub 저장소 '+repos.length+'개에 기여했습니다. 아직 연결된 프로젝트가 없습니다.';
+  const englishFocus = ranked.slice(0,3).map(([topic])=>tagLabel(topic,true)).join(', ');
+  const englishDescription = projects.length
+    ? name+' contributed to '+projects.length+' g0v project'+(projects.length===1?'':'s')+(englishFocus?' covering '+englishFocus:'')+'.'
+    : name+' contributed to '+repos.length+' GitHub repositor'+(repos.length===1?'y':'ies')+'. No projects have been linked yet.';
   const stats = [[projects.length,'參與專案'],[proposals,'署名提案'],[repos.length,'貢獻程式庫'],[topics.size,'專案主題']]
     .filter(([n]) => n).map(([n,label]) => `<div><b>${n}</b>${label}</div>`).join('');
   function chart(title,data,caption,render,limit=6) {
@@ -76,7 +88,7 @@ function profileBody(person,byName,byRepo,{esc,related,categoryPath,projectPath}
     ${github ? related('https://github.com/'+github,'@'+github+' ↗') : ''}</div>
     ${inferred ? '<small>依同名署名與 '+related('https://github.com/'+identity.evidence,identity.evidence)+' 貢獻紀錄推定帳號</small>' : ''}
     ${aliases.length ? '<small>其他署名　'+esc(aliases.join('、'))+'</small>' : ''}</div></div>
-    ${bio}<p>${esc(description)}</p><div class="numbers">${stats}</div></article>
+    ${bio}<p data-ja="${esc(ja)}" data-ko="${esc(ko)}" data-english="${esc(englishDescription)}">${esc(description)}</p><div class="numbers">${stats}</div></article>
     ${network}
     <div class="panels"><div>
     ${chart('參與角色',[...roles].sort(descending),'依專案數統計，同一專案可有多種角色。',r=>labels[r])}

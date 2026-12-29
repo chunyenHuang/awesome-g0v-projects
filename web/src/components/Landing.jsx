@@ -1,3 +1,5 @@
+import {tr} from '../i18n';
+import {tagLabel} from '../tagLabels.mjs';
 import {directoryQuery} from '../cleanRoutes.mjs';
 import { personFor } from '../identities.mjs';
 import RelatedLink from './RelatedLink';
@@ -12,17 +14,11 @@ import Shuffle from '@material-ui/icons/Shuffle';
 import Pixel from './Pixel';
 import { activityLabels,activityText } from '../activity.mjs';
 import { interpret } from '../intent.mjs';
-import { makeIndex, search, rolesFor } from '../search.mjs';
+import ProjectFilters from './ProjectFilters';
+import {projectSelections} from '../projectFilters.mjs';
+import { makeIndex, searchWithFilters, rolesFor } from '../search.mjs';
 
 const types = ['project','proposal','note','repository','participant'];
-const picks = [
-  ['Cofacts 真的假的', '一起查證通訊軟體上流傳的訊息，讓查核結果人人可用。', 'Collaboratively verify messages shared on chat apps.', '事實查核', 'Fact checking'],
-  ['萌典', '查詢國語、臺語和客語辭典，探索詞義與讀音。', 'Explore Mandarin, Taiwanese and Hakka dictionaries.', '語言教育', 'Language'],
-  ['違章工廠舉報系統 Disfactory', '透過地圖回報農地上的違章工廠，追蹤處理進度。', 'Map and track reports of illegal factories on farmland.', '環境保護', 'Environment'],
-  ['vTaiwan', '讓公民參與公共政策討論，線上線下共同尋找共識。', 'Join public policy discussions online and offline.', '民主參與', 'Democracy'],
-  ['中央政府總預算', '透過視覺化，了解中央政府各項預算如何分配。', 'Visualize the distribution of the national budget.', '開放資料', 'Open data'],
-  ['阿美語萌典', '用線上辭典查詢阿美語詞彙，參與族語數位保存。', 'Look up Amis words in an open dictionary.', '語言教育', 'Language'],
-];
 const pending = {};
 async function json(name) {
   const response = await fetch('/data/' + name + '.json');
@@ -32,28 +28,33 @@ async function json(name) {
 
 export default function Landing() {
   const { i18n } = useTranslation();
-  const en = i18n.language === 'en-US';
-  const tr = (zh, english) => en ? english : zh;
-  const labels = categories(en);
+  const lang = i18n.language;
+  const labels = categories();
   const history = useHistory();
   const location = useLocation();
   const params = new URLSearchParams(location.search);
-  const [query,topic,format,sdg,owner,tag,github] = ['q','topic','format','sdg','owner','tag','github'].map(key => params.get(key) || '');
+  const [query,owner,tag,github] = ['q','owner','tag','github'].map(key => params.get(key) || '');
   const person = personFor(owner,github);
   const browse = ['projects','all'].includes(params.get('browse')) ? params.get('browse') : '';
-  const status = Object.hasOwn(activityLabels,params.get('status')) ? params.get('status') : '';
   const literal = params.get('mode') === 'literal';
   const intent = !literal && interpret(query);
-  const filtered = Boolean(status || topic || format || sdg || owner || tag || github || browse === 'projects');
+  const selected = useMemo(() => {
+    const values = projectSelections(location);
+    values.status = new URLSearchParams(location.search).getAll('status').filter(id=>Object.hasOwn(activityLabels,id));
+    if (intent?.recent && !values.status.length) values.status.push('hot');
+    return values;
+  }, [location.search]);
+  const hasChips = Object.values(selected).some(values => values.length);
+  const filtered = Boolean(hasChips || owner || github || browse === 'projects');
   const active = query || filtered || browse;
   const [input, setInput] = useState(query);
   const [stats, setStats] = useState({});
-  const goal = stats.goals?.find(g => g.id === sdg.split('.')[0]);
   const [index, setIndex] = useState(null);
   const [error, setError] = useState(false);
   const [kind, setKind] = useState(-1);
   const [limit, setLimit] = useState(20);
-  const [offset, setOffset] = useState(0);
+  const [batch,setBatch] = useState(0);
+  const featured = stats.featured || [];
   const field = useRef();
   const request = useRef(0);
   useEffect(()=>{if (location.hash==='#search') field.current?.focus();},[location.hash]);
@@ -73,24 +74,17 @@ export default function Landing() {
     setInput(query);
     setKind(-1);
     setLimit(20);
+    if (!location.state?.chip) window.scrollTo(0,0);
+  }, [location.search]);
+  useEffect(() => {
     setIndex(null);
     if (active) load();
-    window.scrollTo(0,0);
     return () => {request.current++;};
-  }, [location.search]);
+  }, [dataset, Boolean(active)]);
   function change(key, value) {
     value ? params.set(key,value) : params.delete(key);
-    if (key === 'status' && intent?.recent) {
-      const remaining = input.replace(/最近|近期|活躍|還在運作|近30天/g,'').trim();
-      const q = /^(的?專案)?$/.test(remaining) ? '' : remaining;
-      if (q) params.set('q',q);
-      else {
-        params.delete('q');
-        params.set('browse','projects');
-      }
-    }
     if (key === 'q' || !input.trim()) params.delete('mode');
-    if (key !== 'q' && !(key === 'status' && intent?.recent)) input.trim() ? params.set('q',input.trim()) : params.delete('q');
+    if (key !== 'q') input.trim() ? params.set('q',input.trim()) : params.delete('q');
     if (!params.size) params.set('browse',filtered ? 'projects' : 'all');
     const directory = directoryQuery(params);
     if (directory) return window.location.assign(directory);
@@ -102,14 +96,35 @@ export default function Landing() {
     if (q !== query) change('q',q);
     else field.current.focus();
   }
-  const hits = useMemo(() => search(index || [], query, {topic, format, sdg, owner, tag, github, browse, status, literal}), [index, query, topic, format, sdg, owner, tag, github, browse, status, literal]);
+  function updateFilters(next) {
+    for (const key of Object.keys(selected)) {
+      params.delete(key);
+      for (const value of next[key] || []) params.append(key,value);
+    }
+    if (intent?.recent) {
+      if (next.status?.length === 1 && next.status[0] === 'hot') params.delete('status');
+      else {
+        const remaining = query.replace(/recently active projects|最近活動したプロジェクト|최근 활동한 프로젝트|最近|近期|活躍|還在運作|近30天/gi,'').trim();
+        if (/^(的?專案)?$/.test(remaining)) {
+          params.delete('q');
+          params.set('browse','projects');
+        } else params.set('q',remaining);
+      }
+    }
+    if (!params.size) params.set('browse','all');
+    history.push('/?' + params, {chip:true});
+    window.trackDirectory?.('filter_results', {content_type:'project_filters'});
+  }
+  const {hits,counts} = useMemo(() => searchWithFilters(index || [], query, {
+    owner, github, browse:hasChips ? 'projects' : browse, literal,
+  }, selected), [index, query, selected, owner, github, browse, hasChips, literal]);
   useEffect(() => {
     if (query && index) window.trackDirectory?.('directory_search', {
       result_count: hits.length, has_results: hits.length ? 'yes' : 'no',
     });
   }, [index, query, hits]);
   const visible = kind < 0 ? hits : hits.filter(hit => hit.kind === kind);
-  const number = value => value?.toLocaleString('en-US') ?? '–';
+  const number = value => value?.toLocaleString(lang) ?? '–';
   return <div className="home">
     <Header/>
     <main>
@@ -123,7 +138,7 @@ export default function Landing() {
           <button>{tr('搜尋','Search')}</button>
         </form>
         <div className="examples">{tr('試試看','Try')}
-          {['我會設計','查證謠言','最近活躍的專案','Cofacts','AI'].map(x => <button key={x} onClick={() => history.push('/?q='+encodeURIComponent(x))}>{x}</button>)}
+          {[tr('我會設計','I can design'),tr('查證謠言','Fact-checking'),tr('最近活躍的專案','Recently active projects'),'Cofacts','AI'].map(x => <button key={x} onClick={() => history.push('/?q='+encodeURIComponent(x))}>{x}</button>)}
         </div>
       </section>
       <div className="wrap">
@@ -137,7 +152,7 @@ export default function Landing() {
             {['topic','format'].map(key => <div key={key}>
               <h3>{key === 'topic' ? tr('議題領域','Topics') : tr('專案形式','Formats')}</h3>
               <div className="filters">{stats[key].map(({id,count}) =>
-                <RelatedLink key={id} type={key} value={id}>{id} <span>{count}</span></RelatedLink>)}</div>
+                <RelatedLink key={id} type={key} value={id}>{tagLabel(id,lang)} <span>{count}</span></RelatedLink>)}</div>
             </div>)}
           </section>
           <section><div className="line"><h2>{tr('聯合國 SDGs','UN SDGs')}</h2>
@@ -150,10 +165,10 @@ export default function Landing() {
           </section>
         </div>}
         {active ? <section className="results">
-          <div className="line"><h2>{owner || github ? (person?.owners[0] || owner || '@'+github) + tr(' 參與的專案',' · Projects') : tag ? '#' + tag : browse === 'projects' ? tr('所有專案','All projects') : tr('搜尋結果','Results')}{query && '「' + query + '」'} · {index ? number(hits.length) : '…'}</h2>
+          <div className="line"><h2>{owner || github ? (person?.owners[0] || owner || '@'+github) + tr(' 參與的專案',' · Projects') : tag ? '#' + tagLabel(tag,lang) : browse === 'projects' ? tr('所有專案','All projects') : tr('搜尋結果','Results')}{query && '「' + query + '」'} · {index ? number(hits.length) : '…'}</h2>
             <button onClick={() => {
               setInput(''); setKind(-1); setLimit(20);
-              if (filtered) return window.location.assign('/projects/');
+              if (filtered && !query) return window.location.assign('/projects/');
               const next = '/?browse=all';
               if (location.pathname + location.search !== next) history.push(next);
             }}>{tr('清除全部','Clear all')}</button></div>
@@ -167,28 +182,11 @@ export default function Landing() {
             </small>
           </section>}
           {(intent || literal) && <div className="intent">
-            <span>{literal ? tr('原文搜尋','Literal search') : tr('搜尋條件','Interpreted as')+' · '+intent.reasons.join(' ＋ ')}</span>
+            <span>{literal ? tr('原文搜尋','Literal search') : tr('搜尋條件','Interpreted as')+' · '+intent.reasons.map(v=>tagLabel(v,lang)).join(' ＋ ')}</span>
             <button onClick={()=>change('mode',literal ? '' : 'literal')}>{literal ? tr('智慧搜尋','Smart search') : tr('改用原文搜尋','Search literally')}</button>
           </div>}
-          {stats.goals && <div className="refine">
-            {['topic','format','sdg'].map((key,i) => {
-              const title = [tr('議題領域','Topics'),tr('專案形式','Formats'),tr('聯合國 SDGs','UN SDGs')][i];
-              return <select key={key} aria-label={title} value={key === 'sdg' ? sdg.split('.')[0] : params.get(key) || ''}
-                onChange={e => change(key,e.target.value)}>
-                <option value="">{title}</option>
-                {(key === 'sdg' ? stats.goals : stats[key]).map(g =>
-                  <option key={g.id} value={g.id}>{key === 'sdg' ? g.id + ' ' + tr(g.name,g.en) : g.id}</option>)}
-              </select>;
-            })}
-            <select aria-label={tr('專案活躍度','Project activity')} value={status || (intent?.recent ? 'hot' : '')} onChange={e=>change('status',e.target.value)}>
-              <option value="">{tr('專案活躍度','Project activity')}</option>
-              {Object.entries(activityLabels).map(([id,text])=><option key={id} value={id}>{text[Number(en)]}</option>)}
-            </select>
-          </div>}
-          {goal?.targets.length > 0 && <div className="filters">
-            {[{id:goal.id,name:tr('全目標','All targets')},...goal.targets].map(t =>
-              <button key={t.id} aria-pressed={sdg === t.id} onClick={() => change('sdg',t.id)}>{t.id} {t.name}</button>)}
-          </div>}
+          {stats.goals && (hasChips || Object.values(counts).some(group=>group.size)) &&
+            <ProjectFilters stats={stats} selected={selected} counts={counts} lang={lang} onChange={updateFilters}/>}
           {error ? <button onClick={load}>{tr('索引載入失敗，按此重試','Retry loading search')}</button> :
             !index ? <p role="status">{tr('正在載入搜尋索引…','Loading search…')}</p> : <>
               {!projectsOnly && !intent?.people && <div className="filters">{[tr('全部','All'),...labels].map((label,i) =>
@@ -202,24 +200,44 @@ export default function Landing() {
                 <a className="hit" href={url} onClick={() =>
                   window.trackDirectory?.('select_content', { content_type: types[kind], position: i+1 })}><Pixel id={kind}/><div><small>{owner || github ? rolesFor({facets},owner,github).map(role =>
                     ({owner:tr('坑主','Lead'),proposer:tr('提案人','Proposer'),github:tr('GitHub 貢獻者','GitHub contributor')})[role]).join(' · ') : labels[kind]}</small><h3>{title}</h3>
-                    {facets?.activity && <span className={'activity '+facets.activity.status}>{activityText(facets.activity,en)}</span>}
+                    {facets?.activity && <span className={'activity '+facets.activity.status}>{activityText(facets.activity,lang)}</span>}
                     {reason && <p className="evidence">{tr('歷次協作需求','Past requests')} · {reason.slice(0,140)}</p>}
                     <p>{matchedProjects ? tr('相關專案','Matching projects')+' · '+matchedProjects.slice(0,3).join('、') : detail.slice(0,260)}</p></div><ArrowForward/></a>
                 {facets && <div className="result-links">
                   {facets.owners.map(v => <RelatedLink key={'owner'+v} type="owner" value={v}>@{v}</RelatedLink>)}
-                  {facets.tags.map(v => <RelatedLink key={'tag'+v} type={facets.topics.includes(v)?'topic':facets.formats.includes(v)?'format':'tag'} value={v}>#{v}</RelatedLink>)}
+                  {facets.tags.map(v => <RelatedLink key={'tag'+v} type={facets.topics.includes(v)?'topic':facets.formats.includes(v)?'format':'tag'} value={v}>#{tagLabel(v,lang)}</RelatedLink>)}
                 </div>}</div>)}
               {visible.length > limit && <button className="more" onClick={() => setLimit(limit+20)}>{tr('顯示更多','Show more')}</button>}
             </>}
         </section> : <>
-          <section><div className="line"><h2>{tr('精選專案','Featured projects')}</h2>
-            <button onClick={() => setOffset(offset ? 0 : 3)}><Shuffle fontSize="small"/>{tr('換一批','Show others')}</button></div>
-            <div className="picks">{picks.slice(offset,offset+3).map(([name,zh,english,tag,tagEn],i) =>
-              <article key={name}>
-                <div><Pixel id={offset ? [4,3,6][i] : i+5}/><RelatedLink type={['q','topic','topic','topic','format','topic'][i+offset]} value={['事實查核','語言文字','環境生態','公民參與','開放資料','語言文字'][i+offset]}>{tr(tag,tagEn)}</RelatedLink><ArrowForward/></div>
-                <h3><a href={projectUrl(name)}>{name}</a></h3><p>{tr(zh,english)}</p>
-              </article>)}</div>
-          </section>
+          {featured.length>0 && <section className="featured">
+            <div className="line">
+              <h2>{tr('精選專案','Featured projects')}</h2>
+              {featured.length>1 && <button aria-controls="featured-cards" onClick={()=>setBatch(i=>(i+1)%featured.length)}>
+                <small>{batch+1} / {featured.length}</small><Shuffle fontSize="small"/>{tr('換一批','Show others')}
+              </button>}
+            </div>
+            <div className="picks" id="featured-cards" aria-live="polite">
+              {featured[batch].map(({name,reason,topic,format,summary,activity,need,date}) =>
+                <article key={name}>
+                  <div className="pick-reason">
+                    <Pixel id={{active:1,help:5,discover:6,manual:0}[reason]}/>
+                    <strong>{{
+                      active:tr('近期活躍','Recently active'),help:tr('協作需求','Collaboration'),
+                      discover:tr('探索發現','Discover'),manual:tr('編輯推薦','Editor’s pick'),
+                    }[reason]}</strong><ArrowForward/>
+                  </div>
+                  <h3><a href={projectUrl(name)}>{name}</a></h3>
+                  {summary && <p>{summary}</p>}
+                  {need && <p className="pick-need">{date} {tr('提案徵求','requested')} · {need}</p>}
+                  <div className="pick-tags">
+                    {topic && <RelatedLink type="topic" value={topic}/>}
+                    {format && <RelatedLink type="format" value={format}/>}
+                  </div>
+                  <span className={'activity '+activity.status}>{activityText(activity,lang)}</span>
+                </article>)}
+            </div>
+          </section>}
         </>}
         <Footer/>
       </div>

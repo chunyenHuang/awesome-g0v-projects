@@ -1,11 +1,13 @@
+import {tagAliases,sdgAliases} from './tagLabels.mjs';
+import { filterProjects } from './projectFilters.mjs';
 import { interpret,matchProject } from './intent.mjs';
 import { personUrl,personFor } from './identities.mjs';
 const normalize = text => text.normalize('NFKC').toLowerCase().replaceAll('臺', '台');
 
 export function makeIndex(rows) {
-  return rows.filter(([, , url]) => url.startsWith('/projects/') || url.startsWith('/people/') || /^\/\?(owner|github)=/.test(url) || /^https?:\/\//i.test(url))
+  return rows.filter(([, , url]) => url.startsWith('/projects/') || /^\/proposals\/\d+\.html$/.test(url) || url.startsWith('/people/') || /^\/\?(owner|github)=/.test(url) || /^https?:\/\//i.test(url))
     .map(([kind, title, url, detail, facets]) => ({
-      kind, title, url, detail, facets, name: normalize(title), text: normalize(title + ' ' + detail + ' ' + url + ' ' + (facets?.goals.join(' ') || '')),
+      kind, title, url, detail, facets, name: normalize(title), text: normalize(title + ' ' + detail + ' ' + (facets?.tags || []).flatMap(tagAliases).join(' ') + ' ' + url + ' ' + (facets?.goals?.join(' ') || '') + ' ' + (facets?.sdgs || []).flatMap(sdgAliases).join(' ')),
     }));
 }
 
@@ -26,10 +28,26 @@ export function rolesFor(row, owner, github) {
   return roles;
 }
 
-export function search(index, query, { topic, format, sdg, owner, tag, github, browse, status, literal=false } = {}) {
+export function search(index, query, options = {}) {
+  const intent = !options.literal && interpret(query);
+  const rows = searchRows(index, query, options, intent);
+  return intent?.people ? matchingPeople(index, rows) : rows;
+}
+
+export function searchWithFilters(index, query, options, selected) {
+  const intent = !options.literal && interpret(query);
+  // Apply recency as a chip so other activity choices still get counts.
+  const candidates = searchRows(index, query, options, intent?.recent ? {...intent,recent:false} : intent);
+  const projects = candidates.filter(row => row.kind === 0);
+  const {rows, counts} = filterProjects(projects, selected, row => row.facets);
+  const filtered = Object.values(selected).some(values => values.length);
+  const hits = intent?.people ? matchingPeople(index, rows) : filtered ? rows : candidates;
+  return {hits, counts};
+}
+
+function searchRows(index, query, { topic, format, sdg, owner, tag, github, browse, status, literal }, intent) {
   const phrase = normalize(query.trim());
   if (!phrase && !topic && !format && !sdg && !owner && !tag && !github && !browse && !status) return [];
-  const intent = !literal && interpret(phrase);
   const matched = [];
   const codes = [];
   const words = phrase.replace(/(?:\bsdgs?\s*|^(?=\d{1,2}\.[1-9]\d*$))([1-9]\d?(?:\.\d+)?)(?![\w.])/g,
@@ -59,7 +77,10 @@ export function search(index, query, { topic, format, sdg, owner, tag, github, b
   if (!intent) return buckets.flat();
   matched.sort((a,b)=>Number(b.name===phrase)-Number(a.name===phrase) ||
     (b.facets.activity.date || '').localeCompare(a.facets.activity.date || ''));
-  if (!intent.people) return [...matched,...buckets.flat()];
+  return [...matched,...buckets.flat()];
+}
+
+function matchingPeople(index, matched) {
   const projects = new Map();
   for (const {facets:f,title} of matched) {
     const urls = new Set([...f.owners,...f.proposers].map(n=>personUrl(n)));

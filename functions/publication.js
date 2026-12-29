@@ -1,3 +1,4 @@
+const {languages,translate} = require('../web/src/locale.mjs');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -19,14 +20,15 @@ function publication(root, env=process.env) {
   const run = env.GITHUB_ACTIONS==='true' && Object.hasOwn(events,env.GITHUB_EVENT_NAME) &&
     /^\d+$/.test(env.GITHUB_RUN_ID) ? env.GITHUB_RUN_ID : '';
   const target = 'target="_blank" rel="noopener noreferrer"';
-  return [0,1].map(en=>{
-    const trigger = run ? events[env.GITHUB_EVENT_NAME][en] : en?'Local preview':'本機預覽';
+  return Object.keys(languages).map(lang=>{
+    const tr = (zh,english)=>translate(zh,english,lang);
+    const trigger = run ? tr(...events[env.GITHUB_EVENT_NAME]) : tr('本機預覽','Local preview');
     const current = run ? `<a href="${actions}/runs/${run}" ${target}>${trigger} ↗</a>` : trigger;
     return `<div class="publication">
-      <div><strong>${en?'Refresh schedule':'更新排程'}</strong>${en?'Daily at 03:00 Taipei time':'每天凌晨 03:00（台灣時間）'}</div>
-      ${time ? `<div><strong>${en?'Data updated':'資料更新'}</strong><time datetime="${date.toISOString()}">${time} UTC+8</time></div>` : ''}
-      <div><strong>${en?'This build':'本次建置'}</strong>${current}</div>
-      <a class="workflow" href="${workflow}" ${target}>GitHub Actions ${en?'history':'執行紀錄'} ↗</a>
+      <div><strong>${tr('更新排程','Refresh schedule')}</strong>${tr('每天凌晨 03:00（台灣時間）','Daily at 03:00 Taipei time')}</div>
+      ${time ? `<div><strong>${tr('資料更新','Data updated')}</strong><time datetime="${date.toISOString()}">${time} UTC+8</time></div>` : ''}
+      <div><strong>${tr('本次建置','This build')}</strong>${current}</div>
+      <a class="workflow" href="${workflow}" ${target}>GitHub Actions ${tr('執行紀錄','history')} ↗</a>
     </div>`;
   });
 }

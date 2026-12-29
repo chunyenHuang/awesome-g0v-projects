@@ -1,6 +1,6 @@
 const { parse } = require('csv-parse/sync');
 
-module.exports = (csv) => {
+module.exports = (csv, events = []) => {
   const values = parse(csv, { bom: true, to: 10000 });
   const headers = values.shift().slice(0, 23).map(x => x.replace(/ /g, '_'));
   for (const key of ['project', 'date', 'manpower', 'tags', 'three_brief']) {
@@ -22,8 +22,20 @@ module.exports = (csv) => {
         return obj;
       }, {});
     })
-    .filter(item => item.project.trim())
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    .filter(item => item.project.trim());
 
-  return data;
+  // Keep stable project references even if the master sheet later adds these terms.
+  const localTerms = new Set(events.map(event => event.term));
+  const additions = events.flatMap(({ term, date, event_name, sheet, proposals }) =>
+    proposals.map(({ sourceRow, ...proposal }) => ({
+      term, date, event_name,
+      row: Number(term) * 1000 + sourceRow,
+      sourceUrl: sheet + '&range=A' + sourceRow,
+      owner_name: '', three_brief: [], manpower: [], tags: [], license_data: [],
+      ...proposal,
+    })));
+
+  return data.filter(item => !localTerms.has(item.term))
+    .concat(additions)
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 };
