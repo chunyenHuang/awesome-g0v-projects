@@ -1,3 +1,4 @@
+import {tr} from './i18n';
 import React from 'react';
 import { Redirect, Route, Switch, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +8,7 @@ import './directory.css';
 
 export default function Directory() {
   const {pathname} = useLocation();
-  const {i18n} = useTranslation();
+  useTranslation();
   const title = {
     projects:['探索專案','Explore projects'], people:['參與者名錄','People'],
     resources:['社群資源','Resources'], about:['關於與開放資料','About & open data'],
@@ -15,7 +16,7 @@ export default function Directory() {
   if (!title) return <Redirect to="/"/>;
   return <div className="home directory">
     <Header/>
-    <div className="panorama"><h1>{title[Number(i18n.language==='en-US')]}</h1></div>
+    <div className="panorama"><h1>{tr(...title)}</h1></div>
     <main className="wrap directory-content">
       <Switch>{routes.map(({path,component}) =>
         <Route path={path} exact key={String(path)} component={component}/>)}

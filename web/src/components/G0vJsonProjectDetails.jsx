@@ -57,7 +57,7 @@ function ProjectDetails({ project = {} }) {
                         variant="body2"
                         color="textSecondary"
                       >
-                        {t(`table.g0vJsonProject.${key}`)}
+                        {t(`table.g0vJsonProject.${key}`,{defaultValue:key})}
                       </Typography>
                     }
                     secondary={

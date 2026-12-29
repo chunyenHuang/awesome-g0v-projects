@@ -87,7 +87,8 @@
 .records-table :is(th,td):first-child{padding-left:16px}
 .records-table thead th{position:sticky;top:0;z-index:2;background:#e5f4ed;border-bottom:1px solid #b0c9c0;padding-block:4px}
 .records-table thead th:first-child{width:24%;border-radius:11px 0 0 0}
-.records-table thead th:last-child{width:18%;text-align:right;border-radius:0 11px 0 0;padding-right:16px}
+.records-table thead th:last-child{border-top-right-radius:11px;padding-right:16px}
+.records-table thead th:last-child:not([data-field]){width:18%;text-align:right}
 .directory .records-table thead button{font:inherit;padding:0;border:none;background:none;text-align:left}
 .records-table tbody tr+tr>*{border-top:1px solid #dbe5e5}
 .records-table tbody tr:hover{background:#f2fbf6}
@@ -108,7 +109,7 @@
 .home .tokens .related-link:hover{background:#c4eedd;text-decoration:underline}
 @media(max-width:800px){
  .records-table thead th:first-child{width:60%}
- .records-table thead th:last-child{width:40%}
+ .records-table thead th:last-child:not([data-field]){width:40%}
  .records-table .record-actions :is(.visit,button:not(.MuiButtonBase-root)){min-height:44px}
  .records .list-heading .view-switch button{min-height:40px}
 }
@@ -129,7 +130,98 @@
 }
 .participant-note{color:#425f6c;font-size:15px}
 .role-chip{font-size:13px;background:#e5f5ef;color:#075546;padding:4px 8px;border-radius:6px}
-.records-table thead th[data-field=projects]{width:22%}
+.records-table thead th[data-field="projects.length"]:not(:last-child){width:92px}
+.records-table thead th[data-field=projects]{width:28%}
+.home .records .activity-icon{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;cursor:help;vertical-align:middle}
+.home .activity-icon.low{background:#e9edfc;color:#47538b}
+.activity-icon:focus-visible{outline:3px solid #175fb4;outline-offset:3px}
+.MuiTooltip-tooltip.activity-tooltip{font-size:14px;line-height:1.5;padding:7px 12px}
+.records-table thead th[data-field=status]{width:110px;text-align:center}
+.records-table td:has(>.activity-icon){text-align:center}
+.records-table.project-table thead th:last-child{width:96px}
+@media(min-width:801px){
+ .records-table.project-table thead th:first-child{width:25%}
+ .records-table.project-table thead th[data-field=tags]{width:20%}
+ .project-table thead th[data-field="g0v_db_rows.length"]{width:60px}
+ .project-table thead th[data-field="github_repos.length"]{width:80px}
+ .project-table thead th[data-field="hackmds.length"]{width:88px}
+}
+@media(min-width:801px) and (max-width:1199px){
+ .records-table.project-table :is(th,td){padding-inline:5px}
+ .records-table.project-table thead th:first-child{width:23%}
+ .records-table.project-table thead th[data-field=tags]{width:18%}
+ .records-table.project-table thead th[data-field=status]{width:90px}
+ .records-table.project-table thead th[data-field=lastUpdatedAt]{width:92px}
+ .records-table.project-table thead th:last-child{width:84px}
+ .project-table thead th[data-field="g0v_db_rows.length"]{width:46px}
+ .project-table thead th[data-field="github_repos.length"]{width:62px}
+ .project-table thead th[data-field="hackmds.length"]{width:70px}
+}
+@media(min-width:801px) and (max-width:949px){
+ .records-table.project-table thead th:first-child{width:21%}
+ .records-table.project-table thead th[data-field=tags]{width:16%}
+ .records-table.project-table thead th[data-field=status]{width:82px}
+ .records-table.project-table thead th[data-field=lastUpdatedAt]{width:86px}
+ .records-table.project-table thead th:last-child{width:58px}
+ .records-table.project-table .record-actions .visit{padding-inline:7px;white-space:nowrap}
+ .project-table .visit span[aria-hidden]{display:none}
+ .home .project-table .tokens .related-link{padding-inline:4px}
+}
+@media(max-width:800px){
+ .records-table.project-table thead th:first-child{width:auto}
+ .home .records .activity-icon{width:40px;height:40px}
+}
 .records .participant-link{display:inline-flex;align-items:center;gap:10px;max-width:100%;vertical-align:middle}
 .records .participant-link img{flex:none;border:1px solid var(--ink);border-radius:8px;background:#c4f3df;object-fit:cover}
 .records .participant-link span{min-width:0;overflow-wrap:anywhere}
+.records-table.proposal-table thead th:last-child{width:96px}
+.records-table.proposal-table thead th[data-field=term]{width:64px}
+.records-table.proposal-table thead th[data-field=date]{width:108px}
+.records-table.proposal-table thead th[data-field=topic]{width:20%}
+@media(min-width:801px) and (max-width:1060px){
+ .records-table.proposal-table :is(th,td){padding-inline:6px}
+ .records-table.proposal-table thead th[data-field=term]{width:52px}
+ .records-table.proposal-table thead th[data-field=date]{width:96px}
+ .records-table.proposal-table thead th:last-child{width:84px}
+}
+@media(max-width:800px){
+ .records-table.proposal-table :is(th,td){padding-inline:6px}
+ .records-table.proposal-table thead th:first-child{width:30%}
+ .records-table.proposal-table thead th[data-field=topic]{width:auto}
+ .records-table.proposal-table thead th:last-child{width:62px}
+ .records-table.proposal-table .record-actions .visit{padding-inline:7px;white-space:nowrap}
+ .proposal-table .visit span[aria-hidden]{display:none}
+}
+
+.home .tokens a.related-link[data-kind="sdg"]{
+  background:#e3f0ff;color:#154f86;font-variant-numeric:tabular-nums;white-space:nowrap;padding-inline:6px
+}
+.home .tokens a.related-link[data-kind="sdg"]:is(:hover,:focus-visible){
+  background:#c9e3ff;color:#0b3b69;text-decoration:underline
+}
+.records-table.project-table thead th[data-field=sdgs]{width:74px}
+@media(min-width:801px){
+ .records-table.project-table thead th:first-child{width:22%}
+ .records-table.project-table thead th[data-field=tags]{width:16%}
+}
+@media(min-width:801px) and (max-width:1099px){
+ .records-table.project-table thead th:first-child{width:19%}
+ .records-table.project-table thead th[data-field=tags]{width:14%}
+ .records-table.project-table thead th[data-field=sdgs]{width:63px}
+ .records-table.project-table thead th[data-field=status]{width:68px}
+}
+@media(max-width:800px){
+ .records-table.project-table thead th[data-field=sdgs]{width:64px}
+ .records-table.project-table thead th[data-field=status]{width:60px}
+ .records-table.project-table thead th:last-child{width:60px}
+ .records-table.project-table :is(th,td){padding-inline:5px}
+ .records-table.project-table .record-actions .visit{padding-inline:6px;white-space:nowrap}
+ .project-table .visit span[aria-hidden]{display:none}
+}
+@media(min-width:801px) and (max-width:949px){
+ .project-table thead th[data-field="g0v_db_rows.length"]{width:40px}
+ .project-table thead th[data-field="github_repos.length"]{width:56px}
+ .project-table thead th[data-field="hackmds.length"]{width:64px}
+ .records-table.project-table thead th:first-child{width:17%}
+ .records-table.project-table thead th[data-field=tags]{width:13%}
+}

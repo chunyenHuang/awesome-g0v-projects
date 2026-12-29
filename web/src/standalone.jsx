@@ -1,3 +1,5 @@
+import {tr} from './i18n';
+import {bindStaticLabels} from './staticLabels';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -10,13 +12,13 @@ import directoryStyle from './directory.css?inline';
 
 function Profile({project}) {
   const { i18n } = useTranslation();
-  const en = i18n.language === 'en-US';
+  const lang = i18n.language;
   return <div className="home directory">
     <CssBaseline/><Header/>
     <main className="wrap">
       <article className="profile">
-        <a className="return" href="/projects/">← {en ? 'All projects' : '所有專案'}</a>
-        <ProjectDashboard project={project} section={location.hash.slice(1)} en={en}/>
+        <a className="return" href="/projects/">← {tr('所有專案','All projects')}</a>
+        <ProjectDashboard project={project} section={location.hash.slice(1)} lang={lang}/>
       </article>
       <Footer/>
     </main>
@@ -37,6 +39,7 @@ Promise.all([getProject(root.dataset.project),ready]).then(([project]) => {
   const graph = root.querySelector('.network');
   if (graph) container.querySelector('[data-project-network]').append(graph);
   root.replaceChildren(container);
+  bindStaticLabels(i18n);
   document.body.className = '';
 
 }).catch(() => {});

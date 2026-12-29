@@ -1,0 +1,1148 @@
+[
+  {
+    "term": "70",
+    "date": "2025/11/23",
+    "event_name": "hackath70n | 第柒拾次費波那契數列黑客松",
+    "sheet": "https://docs.google.com/spreadsheets/d/1mjTJLLcp-bnyWh-f2YK3f-cJ0Z8DosEMGAp_US7ZZBg/edit#gid=0",
+    "proposals": [
+      {
+        "sourceRow": 12,
+        "project": "SenseMaker意見綜整器 - Web UI部份",
+        "owner_name": "bestian",
+        "topic": "審議民主大量資料分析報告生成 - Web UI部份",
+        "three_brief": [
+          "vTaiwan",
+          "資料分析",
+          "使用說明"
+        ],
+        "manpower": [
+          "設計師",
+          "文案寫手"
+        ],
+        "slack_channel": "#vtaiwan",
+        "guideline": "https://g0v.hackmd.io/vjYMEjYqRmGfYc0hScQkWg?view",
+        "other_document": "https://docs.google.com/presentation/d/1tR5f1ItG2xMKxc_N1YwkUx1o73sMHdQgLoyThjaG_WI/edit?usp=sharing"
+      },
+      {
+        "sourceRow": 14,
+        "project": "推動公民科技生態系辦法研擬",
+        "owner_name": "chia-ling",
+        "topic": "推動公民科技生態系辦法研擬",
+        "three_brief": [
+          "政府資訊",
+          "公民科技",
+          "災害整合"
+        ],
+        "other_document": "https://docs.google.com/presentation/d/1nyQJ2fkjiV7rU7Vk4gJ66Dg5v1VBnkuB03lee0mLLRU/edit?slide=id.g3a7a307752a_2_75#slide=id.g3a7a307752a_2_75"
+      },
+      {
+        "sourceRow": 15,
+        "project": "藥品仿單白話文運動",
+        "owner_name": "JC Wung",
+        "topic": "藥品仿單白話文運動",
+        "three_brief": [
+          "醫藥安全",
+          "服務設計",
+          "AI 生成"
+        ],
+        "manpower": [
+          "不設限XD"
+        ],
+        "license_data": [
+          "CC-BY ND"
+        ],
+        "slack_channel": "#medicineEasy",
+        "other_document": "https://www.canva.com/design/DAG1j0HkzAA/UY9A4kiWfqLKrKfMtasdoA/view"
+      },
+      {
+        "sourceRow": 17,
+        "project": "Cofacts 真的假的",
+        "owner_name": "bil",
+        "topic": "Cofacts 真的假的",
+        "three_brief": [
+          "程式開發",
+          "事實查核",
+          "搜尋引擎最佳化"
+        ],
+        "manpower": [
+          "會 Google 找資料的人",
+          "會 NodeJS / ReactJS 的人",
+          "SEO 高手",
+          "UI / UX Designer"
+        ],
+        "license_data": [
+          "MIT",
+          "CC BY-SA"
+        ],
+        "slack_channel": "#cofacts",
+        "guideline": "https://cofacts.tw/hack",
+        "other_document": "https://docs.google.com/presentation/d/1IxQpROXNhvywaOeDwb5nSXp7LyqbjFdb8cXSwrTeqT4/edit?slide=id.g3554883af0e_1_8#slide=id.g3554883af0e_1_8"
+      },
+      {
+        "sourceRow": 18,
+        "project": "OpenStreetMap x Wikidata",
+        "owner_name": "Supaplex (Dennis)",
+        "topic": "表演貢獻：\nOpenStreetMap 與 Wikidata 怎麼貢獻\n開放圖資與開放知識",
+        "three_brief": [
+          "開放資料",
+          "地理圖資",
+          "資料庫"
+        ],
+        "license_data": [
+          "CC-BY-SA 3.0",
+          "ODbL",
+          "CC0"
+        ],
+        "slack_channel": "#wikidatataiwan, #gis",
+        "other_document": "https://hackmd.io/@osm-tw/SkxYsTqFsxl"
+      },
+      {
+        "sourceRow": 19,
+        "project": "TAK：地圖版的線上共筆",
+        "owner_name": "Sean",
+        "topic": "TAK：地圖版的線上共筆",
+        "three_brief": [
+          "地圖",
+          "資料",
+          "相互協作"
+        ],
+        "manpower": [
+          "想找有實地/第一線經驗的人聊聊"
+        ],
+        "slack_channel": "#civil-defense",
+        "guideline": "https://hackmd.io/@jX8mBm8IS0q_E1y1kk5ejw/r1QIzYkbZx",
+        "other_document": "https://docs.google.com/presentation/d/1I6ggS7QgTjeOYRIxUNQcWHO6foRbJQ2eYjjh4GD72yk/edit?usp=sharing"
+      },
+      {
+        "sourceRow": 20,
+        "project": "ReSchool",
+        "owner_name": "Kyle Tseng",
+        "three_brief": [
+          "校地創生",
+          "校園策略轉型"
+        ],
+        "manpower": [
+          "前端 / 後端 （語言不限）/ 有興趣的夥伴"
+        ],
+        "other_document": "https://docs.google.com/presentation/d/1beEBEmJO9RDD5FTmW1HE2xRSMi5KtlLA/edit?usp=sharing&ouid=115771298114252296799&rtpof=true&sd=true"
+      },
+      {
+        "sourceRow": 21,
+        "project": "大台北交通流量模擬",
+        "owner_name": "JingChi",
+        "topic": "大台北交通流量模擬",
+        "three_brief": [
+          "新生高架拆除",
+          "交通指派",
+          "交通流量分析"
+        ],
+        "other_document": "https://github.com/aKi-1201/TrafficAssignmentModel-Taipei/releases/download/paper-v2.0/paper.pdf"
+      },
+      {
+        "sourceRow": 22,
+        "project": "hackit",
+        "owner_name": "hackit",
+        "topic": "hackit",
+        "other_document": "https://www.hackit.tw/zh-TW"
+      },
+      {
+        "sourceRow": 23,
+        "project": "HePai | 合拍",
+        "owner_name": "Ivy",
+        "topic": "以數位科技解決音樂班與音樂系學生在學習和聲學（Harmony）時所面臨的長期實務困境。",
+        "three_brief": [
+          "音樂",
+          "教育",
+          "即時偵錯"
+        ],
+        "license_data": [
+          "GPL"
+        ],
+        "guideline": "https://ai-harmony-assistant-1761199028.netlify.app/",
+        "other_document": "https://docs.google.com/presentation/d/1C7BCdEhBEG9mLsESnGz_8STV7hosFjiL/edit?usp=drive_link&ouid=117139692607548860997&rtpof=true&sd=true"
+      },
+      {
+        "sourceRow": 24,
+        "project": "TaskyVenture 兒童任務管理",
+        "owner_name": "Naveed",
+        "topic": "協助兒童自主習慣養成的任務管理平台",
+        "other_document": "https://docs.google.com/presentation/d/1cWCYlFSFlmJfLtlpC-GSQKfy-VmSqYp1/edit?usp=sharing&ouid=112065467740011171248&rtpof=true&sd=true"
+      },
+      {
+        "sourceRow": 25,
+        "project": "完善與補充實驗教育資源網",
+        "owner_name": "黃浚齊",
+        "topic": "提供實驗教育資源",
+        "other_document": "https://www.canva.com/design/DAG5dCmQQYE/U8Wv2vFL-DDiZ4xS3l8Ygg/edit?utm_content=DAG5dCmQQYE&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
+      },
+      {
+        "sourceRow": 26,
+        "project": "OpenTransLive",
+        "owner_name": "seangau",
+        "topic": "開源 AI 即時翻譯框架",
+        "three_brief": [
+          "AI",
+          "即時翻譯"
+        ],
+        "license_data": [
+          "AGPL"
+        ],
+        "guideline": "https://github.com/g0v/OpenTransLive",
+        "other_document": "https://transcribe.g0v.tw/rt/IaAB7nFNen4"
+      },
+      {
+        "sourceRow": 27,
+        "project": "g0v Summit",
+        "owner_name": "本次大松之友 g0v Summit",
+        "three_brief": [
+          "#summit-2026"
+        ],
+        "slack_channel": "#summit-2026",
+        "guideline": "https://g0v.hackmd.io/@summit2026/book"
+      },
+      {
+        "sourceRow": 29,
+        "project": "高雄辦活動",
+        "owner_name": "A4, chewei",
+        "topic": "南部社群大聚即時視訊",
+        "guideline": "https://a4l.tw/20251123/"
+      },
+      {
+        "sourceRow": 30,
+        "project": "嘉義辦活動",
+        "owner_name": "chewei",
+        "topic": "徵求嘉義活動宣傳管道 & 12/7 公民科技社群聚會暨鏈結資料文獻臺灣譯本發表會",
+        "manpower": [
+          "熟悉嘉義的人"
+        ],
+        "guideline": "https://g0v.hackmd.io/@jothon/chiayi"
+      }
+    ]
+  },
+  {
+    "term": "71",
+    "date": "2026/1/25",
+    "event_name": "hackath71n | 第柒拾壹次高雄黑客松",
+    "sheet": "https://docs.google.com/spreadsheets/d/14i7ijyJItgNEJ2uYASGFjxNgJhq6bk1Oa7f3DoxKhEA/edit#gid=0",
+    "proposals": [
+      {
+        "sourceRow": 15,
+        "project": "台灣淡水魚3D圖鑑",
+        "owner_name": "傑哥",
+        "topic": "數位典藏台灣淡水魚 + 保育推廣",
+        "three_brief": [
+          "淡水魚",
+          "河溪",
+          "外來種"
+        ],
+        "license_data": [
+          "CC BY"
+        ],
+        "other_document": "https://taiwan-fish-fish-fe.vercel.app/"
+      },
+      {
+        "sourceRow": 16,
+        "project": "外來種發財網",
+        "owner_name": "傑哥",
+        "topic": "外來入侵種移除政策追蹤",
+        "three_brief": [
+          "淡水魚",
+          "河溪",
+          "外來種"
+        ],
+        "license_data": [
+          "CC BY"
+        ],
+        "other_document": "https://taiwan-invasive-species-get-rich.vercel.app/"
+      },
+      {
+        "sourceRow": 17,
+        "project": "HePai | 合拍",
+        "owner_name": "Percy Huang",
+        "topic": "彌平教育不平等的一小步",
+        "three_brief": [
+          "音樂",
+          "教育",
+          "即時偵錯"
+        ],
+        "license_data": [
+          "CC-BY-NC-SA"
+        ],
+        "other_document": "https://docs.google.com/presentation/d/1QZuO44kACoZ3lLH-QMctvYtGgBPT5H9SN32tNj7kLm0/edit?usp=sharing"
+      },
+      {
+        "sourceRow": 19,
+        "project": "「麻瓜大躍進」summit 共同投稿徵集",
+        "owner_name": "A4",
+        "topic": "徵集透過 AI 賦能加深專案參與的伙伴，一起撰稿/投稿",
+        "three_brief": [
+          "投稿",
+          "麻瓜",
+          "AI"
+        ],
+        "manpower": [
+          "有專案貢獻經驗的人"
+        ],
+        "license_data": [
+          "CC BY"
+        ],
+        "guideline": "https://g0v.hackmd.io/8FWipDiYTcq-MQMEmvw5Rg"
+      },
+      {
+        "sourceRow": 20,
+        "project": "OpenTransLive",
+        "owner_name": "SeanGau",
+        "topic": "開源 AI 即時字幕翻譯框架",
+        "license_data": [
+          "AGPL-3.0"
+        ],
+        "guideline": "https://github.com/g0v/OpenTransLive",
+        "other_document": "http://transcribe.g0v.tw/rt/test20260125"
+      },
+      {
+        "sourceRow": 21,
+        "project": "Civic Tech Guide TW",
+        "owner_name": "Dong, 揪松團",
+        "topic": "建立公民科技及數位工具應用指南與支持網絡",
+        "three_brief": [
+          "公民科技資料庫",
+          "專案指南",
+          "資料整合"
+        ],
+        "license_data": [
+          "CC BY 4.0"
+        ],
+        "guideline": "https://g0v.hackmd.io/@jothon/guide",
+        "other_document": "https://g0v.hackmd.io/@Dong/H1NKQWQLWl"
+      },
+      {
+        "sourceRow": 22,
+        "project": "匿名網路社群",
+        "owner_name": "匿名網路社群 anoni.net",
+        "topic": "網站資源更新（隱私、大學計畫、匿名支付）",
+        "three_brief": [
+          "匿名網路",
+          "網路自由",
+          "隱私保護"
+        ],
+        "manpower": [
+          "對匿名網路有興趣都可當日來討論交流",
+          "可以先參考 2026 年的規劃： https://anoni.net/docs/blog/2026/01/2025to2026/"
+        ],
+        "license_data": [
+          "CC BY 4.0"
+        ],
+        "guideline": "https://cryptpad.anoni.net/pad/#/2/pad/edit/5Rd7s-gDie4QwwxWdnBxNrtR/",
+        "other_document": "https://cryptpad.anoni.net/slide/#/2/slide/view/7hcLljMsF+vTIhtOvB56LsjyRXyYwRRs66-vCxka7Qg/present/"
+      },
+      {
+        "sourceRow": 23,
+        "project": "SITCON 一群學生可以做的事情",
+        "owner_name": "SITCON 學生計算機年會",
+        "topic": "來 SITCON 的社群攤位擺攤吧！",
+        "three_brief": [
+          "學生",
+          "開源",
+          "資訊教育"
+        ],
+        "manpower": [
+          "03/28 年會！今天 20:00 開始索票喔喔喔",
+          "也在招募社群攤位來擺攤嘿嘿"
+        ],
+        "license_data": [
+          "CC BY 4.0"
+        ],
+        "other_document": "https://www.canva.com/design/DAG_Yj_lcjo/ICk5cWdELyoz6QKl8Helsw/edit?utm_content=DAG_Yj_lcjo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton"
+      },
+      {
+        "sourceRow": 24,
+        "project": "CSCS 公開教材",
+        "owner_name": "CSCS 公民團體資安暨隱私交流計劃",
+        "topic": "CSCS 公開教材編輯松",
+        "three_brief": [
+          "公民團體",
+          "資安教材",
+          "數位隱私"
+        ],
+        "manpower": [
+          "對改善公民團體資安條件有興趣的人 or 有資安工作經驗的人"
+        ],
+        "license_data": [
+          "CC BY 4.0"
+        ],
+        "guideline": "https://docs.google.com/presentation/d/1EsjHOHCrwSGHHydozcIGnBpvg7jo9TmR/edit?usp=sharing&ouid=113807935181865693782&rtpof=true&sd=true",
+        "other_document": "https://ocf.tw/p/cscs/"
+      },
+      {
+        "sourceRow": 25,
+        "project": "g0v Summit 2026",
+        "owner_name": "RSChiang",
+        "topic": "g0v Summit 2026：從投緣到投稿",
+        "license_data": [
+          "大概是 CC BY"
+        ],
+        "guideline": "https://g0v.hackmd.io/@summit2026/book",
+        "other_document": "https://docs.google.com/presentation/d/106nEghotRXLz6FedaWB9oaPF9OgUPUBTMML2DK6vC9o/edit?slide=id.p#slide=id.p"
+      },
+      {
+        "sourceRow": 26,
+        "project": "ReSchool",
+        "owner_name": "ReSchool 團隊",
+        "guideline": "https://g0v.hackmd.io/@chewei/reschool/https%3A%2F%2Fg0v.hackmd.io%2FbMRkbmnERO6r7GKsG0juDg%3Fview",
+        "other_document": "https://re-school-lyart.vercel.app/",
+        "other_document_2": "https://linktr.ee/reschool.tw"
+      }
+    ]
+  },
+  {
+    "term": "72",
+    "date": "2026/3/29",
+    "event_name": "hackath72n | 第柒拾貳次新源意碼大造化黑客松",
+    "sheet": "https://docs.google.com/spreadsheets/d/16R4OokdP_qPD-txUHB31tmoQtv8M133n6znDQycrM7Y/edit#gid=0",
+    "proposals": [
+      {
+        "sourceRow": 12,
+        "project": "好連街 GDP _ Good District Path",
+        "owner_name": "chewei",
+        "topic": "介紹街區界定與道路分級構想",
+        "three_brief": [
+          "街區",
+          "道路分級",
+          "人本交通"
+        ],
+        "manpower": [
+          "歡迎參加並探討自己的街區轉型機會"
+        ],
+        "license_data": [
+          "CC-by"
+        ],
+        "slack_channel": "#好連街_gdp_good-district-path-生活路徑營造",
+        "guideline": "https://g0v.hackmd.io/@chewei/GDP"
+      },
+      {
+        "sourceRow": 13,
+        "project": "OpenTransLive",
+        "owner_name": "SeanGau",
+        "topic": "開源即時翻譯框架",
+        "three_brief": [
+          "AI",
+          "翻譯",
+          "基礎建設"
+        ],
+        "license_data": [
+          "AGPL-3.0"
+        ],
+        "guideline": "https://github.com/g0v/OpenTransLive",
+        "other_document": "https://transcribe.g0v.tw/rt/unit-test-gitlab-hook-1774752228"
+      },
+      {
+        "sourceRow": 14,
+        "project": "NewsAgora：及時議題討論與回應框架",
+        "owner_name": "Peter",
+        "topic": "結合 AI 的自動化 line bot 與 polis 實作",
+        "three_brief": [
+          "AI",
+          "數位討論",
+          "意見徵集"
+        ],
+        "manpower": [
+          "對於 LINE Bot 架設有心得的人",
+          "利用 AI 結合實作的功能"
+        ],
+        "license_data": [
+          "CC BY 4.0"
+        ],
+        "slack_channel": "#vtaiwan",
+        "guideline": "https://g0v.hackmd.io/@Pno233SAS8G5UfL5OvSRmA/rkgJcFqfoZl",
+        "other_document": "https://docs.google.com/presentation/d/1hWP3HdfLr9f56WOVvJEMfF3zXXgBFKY_qbGnrDehKTY/edit?usp=sharing"
+      },
+      {
+        "sourceRow": 16,
+        "project": "Civic Tech Guide TW",
+        "owner_name": "Dong, 揪松團",
+        "topic": "建立公民科技及數位工具應用指南與支持網絡",
+        "three_brief": [
+          "公民科技資料庫",
+          "專案指南",
+          "資料整合"
+        ],
+        "license_data": [
+          "CC BY 4.0"
+        ],
+        "slack_channel": "#g0v-database-專案清單-基礎建設清單",
+        "guideline": "https://g0v.hackmd.io/@jothon/guide",
+        "other_document": "https://g0v.hackmd.io/@Dong/H1NKQWQLWl"
+      },
+      {
+        "sourceRow": 17,
+        "project": "mastdon bridge bbs",
+        "owner_name": "Ronny",
+        "topic": "過去的多中心連結現代的多中心",
+        "license_data": [
+          "BSD"
+        ],
+        "guideline": "https://g0v.hackmd.io/jrKbN2M1T0C1R22P2jxMzw",
+        "other_document": "https://docs.google.com/presentation/d/11Dd5THihnRFZjQnNfcrzv0j3rewlJQlfAy6UZwfV_y0/edit?usp=sharing"
+      },
+      {
+        "sourceRow": 18,
+        "project": "HePai | 合拍",
+        "owner_name": "Percy",
+        "topic": "彌平音樂教育不平等的一小步",
+        "three_brief": [
+          "音樂",
+          "教育",
+          "即時偵錯"
+        ],
+        "license_data": [
+          "CC-BY-NC-SA"
+        ],
+        "guideline": "https://app.slack.com/client/T02G2SXKM/C09QQEHGYJU",
+        "other_document": "https://docs.google.com/presentation/d/10mQZJDc0mtsVQmg7JBOy0ypIPY24Vewr/edit?slide=id.p1#slide=id.p1"
+      },
+      {
+        "sourceRow": 21,
+        "project": "技能導航：解決我們對『未知無能』的恐懼",
+        "owner_name": "Battie",
+        "topic": "現在的校園系統（如 NCKU Success）只記錄了學分，卻沒記錄「能力」。大學生往往處於「無意識的無能」，直到面臨求職的斷崖（The Hidden Cliff），才突然產生巨大的焦慮。這種「覺醒」通常來得太晚。",
+        "three_brief": [
+          "未來工作 (Future of Work)",
+          "行為設計",
+          "終身學習"
+        ],
+        "license_data": [
+          "CC BY 4.0"
+        ],
+        "guideline": "https://hackmd.io/WzYECTG0RX2LqVUfkxafvw?view",
+        "other_document": "https://www.canva.com/design/DAHFS12z65M/blWHv6pU7IX914BdW3FsWQ/view?utm_content=DAHFS12z65M&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hc6f8e15c41"
+      },
+      {
+        "sourceRow": 22,
+        "project": "FtO Seoul 2026",
+        "owner_name": "chihao",
+        "topic": "港台日韓公民科技協作網絡",
+        "license_data": [
+          "CC BY 4.0"
+        ],
+        "guideline": "https://g0v.hackmd.io/@fto/book/",
+        "other_document": "https://docs.google.com/presentation/d/1FSBTrqiuqngX_ptujUCImlyLAMGnb1CDg_ozrCbYH3o/edit?slide=id.g3d337913afc_0_285#slide=id.g3d337913afc_0_285"
+      },
+      {
+        "sourceRow": 23,
+        "project": "JoinIN",
+        "owner_name": "Mel & Peter",
+        "topic": "Civic Tech / Participation UX",
+        "three_brief": [
+          "Conversational UX",
+          "Accessible Participation",
+          "Common Ground",
+          "對話式介面",
+          "降低參與門檻",
+          "共識"
+        ],
+        "license_data": [
+          "CC BY 4.0"
+        ],
+        "slack_channel": "#vtaiwan",
+        "other_document": "https://canva.link/k99tcz0v8z6ef0l"
+      },
+      {
+        "sourceRow": 24,
+        "project": "如何從OGP到TOGP",
+        "owner_name": "OGP 開放政府夥伴關係 2025 臺灣國際交流小組",
+        "topic": "去國際會議開會的啟發有機會落實回台灣長出新的專案嗎?",
+        "three_brief": [
+          "OGP",
+          "新的公共對話",
+          "混亂中定錨"
+        ],
+        "manpower": [
+          "設計思考",
+          "專案執行",
+          "工程師??"
+        ],
+        "license_data": [
+          "CC BY 4.0"
+        ],
+        "other_document": "https://drive.google.com/file/d/1sH68-0bnoenDbTTFHoMVgkBt7m_pl9vL/view?usp=sharing"
+      },
+      {
+        "sourceRow": 25,
+        "project": "零時小學校專案孵化計畫 Sch001_NEST",
+        "owner_name": "chewei",
+        "topic": "4/12 十組專案成果發表與論壇「AI 與公民科技」",
+        "three_brief": [
+          "專案孵化",
+          "數位公民",
+          "AI"
+        ],
+        "manpower": [
+          "回饋「AI 與公民科技」相關想法",
+          "瀏覽十個專案"
+        ],
+        "license_data": [
+          "CC-by"
+        ],
+        "slack_channel": "#edu",
+        "guideline": "https://g0v.hackmd.io/@jothon/nest"
+      }
+    ]
+  },
+  {
+    "term": "73",
+    "date": "2026/5/31",
+    "event_name": "hackath73n | 第柒拾參次動手自造黑客松",
+    "sheet": "https://docs.google.com/spreadsheets/d/1rZbipCSsbzQs2OoeCrWapxWz2SyI6fgu_kS2vKLRUek/edit#gid=0",
+    "proposals": [
+      {
+        "sourceRow": 11,
+        "project": "OpenTransLive",
+        "owner_name": "SeanGau",
+        "topic": "開源即時翻譯框架",
+        "three_brief": [
+          "AI",
+          "國際交流",
+          "基礎建設"
+        ],
+        "license_data": [
+          "AGPL"
+        ],
+        "slack_channel": "#infra",
+        "guideline": "https://github.com/g0v/OpenTransLive",
+        "other_document": "https://transcribe.g0v.tw/rt/hash-devops-agile-1780192855"
+      },
+      {
+        "sourceRow": 12,
+        "project": "租屋透明地圖",
+        "owner_name": "Gemini + NotebookLM",
+        "topic": "租屋透明地圖_ 告別租屋黑市與惡房東",
+        "three_brief": [
+          "租屋透明",
+          "建物與消防資料"
+        ],
+        "manpower": [
+          "爬蟲",
+          "資料處理",
+          "UI/UX"
+        ],
+        "guideline": "https://g0v.hackmd.io/e1mYHwVdS3yeOlYl_c0xeQ?view",
+        "video_link": "https://notebooklm.google.com/notebook/d6c7b825-689f-417f-ab5e-a770acecb9a3/artifact/e4f012a0-eb02-4c55-ad0c-07fed5885a47?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_"
+      },
+      {
+        "sourceRow": 13,
+        "project": "civictech.tw",
+        "owner_name": "Dong",
+        "topic": "讀過公民科技知識庫的 AI，要叫什麼名字？",
+        "three_brief": [
+          "公民科技",
+          "AI",
+          "指引"
+        ],
+        "manpower": [
+          "AI",
+          "MCP"
+        ],
+        "license_data": [
+          "CC BY 4.0"
+        ],
+        "slack_channel": "#g0v-database-專案清單-基礎建設清單",
+        "guideline": "https://civictech.tw/",
+        "other_document": "https://g0v.hackmd.io/@Dong/S1ISFfFgGg#/"
+      },
+      {
+        "sourceRow": 14,
+        "project": "智慧分析中心",
+        "owner_name": "John",
+        "topic": "透過小型ai模型 幫助受災戶能受到關注",
+        "three_brief": [
+          "衛星",
+          "救災",
+          "AI"
+        ],
+        "manpower": [
+          "打code"
+        ],
+        "other_document": "https://disaster-segmentation-ai.onrender.com",
+        "other_document_2": "https://notebooklm.google.com/notebook/a5ab1e57-a0fd-4e26-9b5e-bde9a69b83e5/artifact/e4fe5f56-7049-4dff-ba58-ee6135cb3ee8"
+      },
+      {
+        "sourceRow": 15,
+        "project": "適應公司文化平台",
+        "owner_name": "Rex",
+        "topic": "節省求職者時間 避免以身試錯",
+        "guideline": "https://canva.link/28ptnnaqdsugfuv"
+      },
+      {
+        "sourceRow": 16,
+        "project": "Check-my-NDcareer",
+        "owner_name": "Docia",
+        "topic": "透過ＡＩ認識神經多樣性職涯選擇"
+      },
+      {
+        "sourceRow": 17,
+        "project": "vTaiwan",
+        "owner_name": "Peter",
+        "topic": "civic talk: 用 AI 降低公共討論的門檻",
+        "three_brief": [
+          "AI",
+          "公共議題",
+          "數位工具"
+        ],
+        "license_data": [
+          "MIT"
+        ],
+        "slack_channel": "#vtaiwan",
+        "guideline": "https://g0v.hackmd.io/@Pno233SAS8G5UfL5OvSRmA/Bys7iwdgGl",
+        "other_document": "https://docs.google.com/presentation/d/1Ahtv10nTpSIX3wN-BoTHva8P8IfFfD47xirrbKhlpbk/edit?usp=sharing",
+        "other_document_2": "https://civic-talk.pages.dev"
+      },
+      {
+        "sourceRow": 18,
+        "project": "大家來貢獻開放街圖與維基：OpenStreetMap, Wikidata基礎資料維護",
+        "owner_name": "Supaplex",
+        "topic": "自己的地圖自己畫，需要的(結構化)資料自己匯入",
+        "three_brief": [
+          "OpenStreetMap",
+          "Wikidata",
+          "Taigi"
+        ],
+        "license_data": [
+          "ODbL",
+          "CC-BY-SA 4.0",
+          "CC0"
+        ],
+        "other_document": "https://hackmd.io/@osm-tw/BJcrsmbt0"
+      },
+      {
+        "sourceRow": 19,
+        "project": "匿名網路社群 Docs",
+        "owner_name": "匿名網路社群 anoni.net",
+        "topic": "匿名網路工具場景蒐集與建立、OONI 觀測名單 v2",
+        "three_brief": [
+          "匿名工具",
+          "吹哨者保護",
+          "匿名捐款"
+        ],
+        "manpower": [
+          "文案撰寫"
+        ],
+        "license_data": [
+          "CC-BY-4.0"
+        ],
+        "guideline": "https://cryptpad.anoni.net/pad/#/2/pad/edit/vHIMHRsS0jFbVKXj+El+aPOw/",
+        "other_document": "https://assets.anoni.net/file/anoni-hackathon-deck.pdf"
+      },
+      {
+        "sourceRow": 20,
+        "project": "好連街 GDP_ Good District Path",
+        "owner_name": "chewei",
+        "topic": "臺北街區政策倡議 GPU - Grid Practice Unit",
+        "guideline": "https://g0v.hackmd.io/@chewei/GDP"
+      },
+      {
+        "sourceRow": 21,
+        "project": "School escape project",
+        "owner_name": "Peggy",
+        "topic": "教育",
+        "three_brief": [
+          "互動式體驗",
+          "實驗教育"
+        ],
+        "guideline": "https://docs.google.com/document/d/1bO9jEfvAoxO6ZLayRdUvJdq9AVHqg7RQe4HiVU3uB9E/edit?usp=sharing"
+      },
+      {
+        "sourceRow": 22,
+        "project": "Cofacts 真的假的",
+        "owner_name": "bil",
+        "topic": "Cofacts 真的假的",
+        "three_brief": [
+          "程式開發",
+          "事實查核",
+          "搜尋引擎最佳化"
+        ],
+        "manpower": [
+          "會 Google 找資料的人",
+          "會 NodeJS / ReactJS 的人",
+          "喜歡和 AI 聊天的人"
+        ],
+        "license_data": [
+          "MIT",
+          "CC BY-SA"
+        ],
+        "slack_channel": "#cofacts",
+        "guideline": "https://cofacts.tw/hack",
+        "other_document": "https://docs.google.com/presentation/d/1ZSnGt66KI8JqT10ASQKVhu-Ok3xjlFckIuoyZ1zjmrU/edit?slide=id.g3554883af0e_1_8#slide=id.g3554883af0e_1_8"
+      },
+      {
+        "sourceRow": 23,
+        "project": "Kairos",
+        "owner_name": "KK",
+        "topic": "我們用 AI 自動撈出全台灣隱藏的創業與商業紅利訊號",
+        "guideline": "https://notebooklm.google.com/notebook/f614942d-8f99-4f1b-80c5-a38994816e02"
+      }
+    ]
+  },
+  {
+    "term": "74",
+    "date": "2026/7/25",
+    "event_name": "hackath74n | 第柒拾肆次公民科技跑咖松",
+    "sheet": "https://docs.google.com/spreadsheets/d/1plbES2OrpbXO6-HwG5kNBnU0fUx0wqv9N0Y-Zlu7oGI/edit#gid=0",
+    "proposals": [
+      {
+        "sourceRow": 12,
+        "project": "OpenTransLive",
+        "owner_name": "SeanGau",
+        "topic": "為社群打造 AI 即時翻譯",
+        "three_brief": [
+          "AI",
+          "翻譯",
+          "基礎建設"
+        ],
+        "license_data": [
+          "AGPL"
+        ],
+        "guideline": "https://g0v.hackmd.io/dtAhDJj7TeuIWY7MC6f1Rw?",
+        "other_document": "https://transcribe.g0v.tw/rt/authorization-documentation-commit-1784947339"
+      },
+      {
+        "sourceRow": 13,
+        "project": "開放政府預算",
+        "owner_name": "ronny",
+        "topic": "拆解政府預算書",
+        "license_data": [
+          "cc0"
+        ],
+        "guideline": "https://docs.google.com/presentation/d/13lOUT4Nxlv0nYAFO6-wsw6d4zDIy4tsOAesofuylm14/edit?usp=sharing",
+        "other_document": "https://budget.openfun.app"
+      },
+      {
+        "sourceRow": 14,
+        "project": "數位韌性松",
+        "owner_name": "irvin",
+        "topic": "數位韌性松",
+        "license_data": [
+          "cc0"
+        ],
+        "slack_channel": "#civil-defense",
+        "other_document": "https://digiresi.g0v.tw/"
+      },
+      {
+        "sourceRow": 15,
+        "project": "AI Monday",
+        "owner_name": "chewei, Ronny",
+        "topic": "每月一次的週間晚上 AI x Civic Tech 分享活動企劃提案",
+        "three_brief": [
+          "AI",
+          "線上交流活動"
+        ],
+        "manpower": [
+          "線上活動策劃辦理",
+          "AI"
+        ],
+        "license_data": [
+          "cc-by"
+        ],
+        "slack_channel": "#ai-learning",
+        "guideline": "https://g0v.hackmd.io/@jothon/ai/https%3A%2F%2Fg0v.hackmd.io%2FVeor3T_3SiGyhlV8MA-crA"
+      },
+      {
+        "sourceRow": 16,
+        "project": "civictech.tw",
+        "owner_name": "Dong, chewei, 揪松團 Jothon",
+        "topic": "台灣公民科技資料庫",
+        "three_brief": [
+          "公民科技資料庫",
+          "專案指南",
+          "資料整合"
+        ],
+        "license_data": [
+          "CC BY 4.0"
+        ],
+        "slack_channel": "#g0v-database-專案清單-基礎建設清單",
+        "guideline": "https://g0v.hackmd.io/@jothon/guide",
+        "other_document": "https://laiki.cc/@Dong/civictech-tw"
+      },
+      {
+        "sourceRow": 17,
+        "project": "Misheng",
+        "owner_name": "Dong",
+        "topic": "謎生——\n一個為實境解謎開發的開源工具",
+        "three_brief": [
+          "實境解謎",
+          "地方知識學"
+        ],
+        "license_data": [
+          "GPL"
+        ],
+        "other_document": "https://laiki.cc/@Dong/misheng"
+      },
+      {
+        "sourceRow": 18,
+        "project": "Panoramax TW",
+        "owner_name": "irvin",
+        "topic": "開放街景",
+        "three_brief": [
+          "街景",
+          "圖資",
+          "GIS"
+        ],
+        "manpower": [
+          "路上閒人"
+        ],
+        "license_data": [
+          "CC-BY-SA-4.0"
+        ],
+        "other_document": "https://panoramax.osm.tw"
+      },
+      {
+        "sourceRow": 22,
+        "project": "vTaiwan",
+        "owner_name": "peter",
+        "topic": "civic talk: 用 AI 降低公共討論的門檻(ronny幫填）",
+        "license_data": [
+          "MIT"
+        ],
+        "guideline": "https://g0v.hackmd.io/@Pno233SAS8G5UfL5OvSRmA/Bys7iwdgGl",
+        "other_document": "https://docs.google.com/presentation/d/1Ahtv10nTpSIX3wN-BoTHva8P8IfFfD47xirrbKhlpbk/edit?usp=sharing",
+        "other_document_2": "https://civic-talk.pages.dev"
+      },
+      {
+        "sourceRow": 23,
+        "project": "vTaiwan",
+        "topic": "2026 年審議大會",
+        "license_data": [
+          "MIT"
+        ]
+      },
+      {
+        "sourceRow": 25,
+        "project": "Social Hack Day",
+        "owner_name": "Code for Japan",
+        "topic": "Social Hack Day",
+        "slack_channel": "#fto",
+        "guideline": "https://code4japan-community.notion.site/Social-Hack-Day-1dc02424b1c943c08d6f61a0a929b029",
+        "other_document": "https://luma.com/shd77"
+      }
+    ]
+  },
+  {
+    "term": "75",
+    "date": "2026/11/8",
+    "event_name": "hackath75n | 第柒拾伍次投出未來黑客松",
+    "sheet": "https://docs.google.com/spreadsheets/d/1Edt1jsKKRgGzE4uR1LDpKrAohz8gAKPnO17-XtF8HpM/edit#gid=0",
+    "proposals": [
+      {
+        "sourceRow": 12,
+        "project": "永續韌性縣市實踐對策大亂鬥",
+        "owner_name": "chewei",
+        "topic": "已知 2027-2030 年許多縣市政府要推動永續韌性但如何實踐？",
+        "three_brief": [
+          "縣市政策",
+          "永續韌性",
+          "GIS"
+        ],
+        "license_data": [
+          "cc-by"
+        ],
+        "slack_channel": "#taipei",
+        "guideline": "https://g0v.hackmd.io/@chewei/city"
+      },
+      {
+        "sourceRow": 13,
+        "project": "DMAT 表單 AI-ready development data",
+        "owner_name": "Teemo",
+        "topic": "DMAT 災難醫療 AI 資訊整合與動態指揮智慧平台",
+        "three_brief": [
+          "救災",
+          "AI",
+          "地端算力"
+        ],
+        "license_data": [
+          "MIT"
+        ],
+        "guideline": "https://hackmd.io/@ddqq7/20260926",
+        "other_document": "https://dub.sh/26dmat"
+      },
+      {
+        "sourceRow": 14,
+        "project": "安全大聯盟-防災士人才管理平台建置計畫",
+        "owner_name": "EMI",
+        "topic": "透過人才管理與網絡建立，達成災前預防、災時動員、災後修復的循環",
+        "three_brief": [
+          "防災",
+          "人才管理",
+          "永續韌性"
+        ],
+        "other_document": "https://docs.google.com/presentation/d/1FJoCkUXOrlfpPA7PRkWiMr3L7r1xiNU_/edit?usp=sharing&ouid=103664341715723596941&rtpof=true&sd=true"
+      },
+      {
+        "sourceRow": 15,
+        "project": "OpenTransLive",
+        "owner_name": "SeanGau",
+        "topic": "開源 AI 即時翻譯字幕",
+        "three_brief": [
+          "翻譯",
+          "AI",
+          "基礎建設"
+        ],
+        "license_data": [
+          "AGPL"
+        ],
+        "guideline": "https://github.com/g0v/OpenTransLive/issues",
+        "other_document": "https://transcribe.g0v.tw/rt/loop-bitbucket-linux-1794068264"
+      },
+      {
+        "sourceRow": 16,
+        "project": "法國暴動研究與改進理念",
+        "owner_name": "KaiLin",
+        "topic": "提供人民提升自己的階梯",
+        "three_brief": [
+          "真正的民主",
+          "改進自己與社會",
+          "達成人民與政府的共識"
+        ],
+        "license_data": [
+          "CC0"
+        ],
+        "other_document": "https://docs.google.com/presentation/d/1u15izN1uVJMAaloflqXLA8GXkWTrcTYrzgAcZjDTCDU/edit?usp=sharing"
+      },
+      {
+        "sourceRow": 17,
+        "project": "群體諧振子提取功的方法",
+        "owner_name": "KaiLin",
+        "topic": "固體交流發電機、氣體壓力發電機",
+        "three_brief": [
+          "卡西米爾效應",
+          "群體諧振子",
+          "材料邊界響應"
+        ],
+        "license_data": [
+          "CC0"
+        ],
+        "other_document": "https://docs.google.com/presentation/d/1TBEiP4O3awibBm8Nvl72QUD9bRDS568SmKWZ3TgCm60/edit?usp=sharing"
+      },
+      {
+        "sourceRow": 18,
+        "project": "g0v Summer Camp",
+        "owner_name": "Fearnot",
+        "topic": "在 AI 技術快速發展的時代，傳統以資安、演算法及專案開發為核心的技術營隊，正面臨新的挑戰。因此，我們希望以「數位韌性」為主題，跳脫單純的技術學習，引導參與者思考科技與人、社會之間的關係，以及如何在快速變動的數位時代中保持獨立思考與應變能力。",
+        "three_brief": [
+          "營隊",
+          "數位韌性",
+          "教育"
+        ],
+        "license_data": [
+          "cc-by"
+        ]
+      },
+      {
+        "sourceRow": 19,
+        "project": "commutag 2.0",
+        "owner_name": "Dong",
+        "topic": "CommuTag 2.0 開源群眾標記專案復活計劃",
+        "three_brief": [
+          "群眾標注",
+          "地理資訊",
+          "開放資料集"
+        ],
+        "license_data": [
+          "程式 MIT",
+          "內容 CC-BY"
+        ],
+        "slack_channel": "#gis_commutag_群眾標註地圖工具",
+        "guideline": "https://g0v.hackmd.io/@Dong/CommuTag",
+        "other_document": "https://talks.cooldongdong.com/261108-commutag/",
+        "other_document_2": "https://commutag.com",
+        "other_document_3": "https://github.com/aga3134/CommuTag"
+      },
+      {
+        "sourceRow": 20,
+        "project": "vTaiwan",
+        "owner_name": "Peter",
+        "topic": "vTaiwan civic talk 工具",
+        "three_brief": [
+          "公共討論",
+          "AI 應用"
+        ],
+        "license_data": [
+          "程式 AGPL 3.0",
+          "內容 CC-BY-SA"
+        ],
+        "slack_channel": "#vtaiwan",
+        "guideline": "https://g0v.hackmd.io/@bestian/SJLr6HEwfg",
+        "other_document": "https://docs.google.com/presentation/d/1JLtTXf0qvXPm7DfO1jK-JMPKlw7F5ru9-HxkScWGCQY/edit?usp=sharing"
+      },
+      {
+        "sourceRow": 21,
+        "project": "HackIt",
+        "owner_name": "水餃",
+        "topic": "定義青少年自主權",
+        "three_brief": [
+          "青少年",
+          "教育",
+          "自主權"
+        ],
+        "license_data": [
+          "CC-BY"
+        ],
+        "guideline": "https://discord.com/invite/Uw48W8Padn",
+        "other_document": "https://canva.link/bghnvrexx8ru7jl"
+      },
+      {
+        "sourceRow": 22,
+        "project": "Cool Map 臺灣吸血鬼地圖",
+        "owner_name": "Joan",
+        "topic": "系統整合 3D 建物、行道樹、騎樓、路燈、淹水潛勢、即時雨量與涼適點等多源城市資料，幫使用者在任何天氣、任何時間，都找到符合情境的「最佳路線」— 晴天找蔭涼、雨天走騎樓、夜間挑亮路。",
+        "three_brief": [
+          "人本步行",
+          "開放資料",
+          "WebGIS"
+        ],
+        "license_data": [
+          "CC-BY"
+        ],
+        "guideline": "https://discord.com/invite/KE8uQRfBzE",
+        "other_document": "https://canva.link/vvveep1bq0ku0av",
+        "video_link": "https://youtu.be/IGb05du90wg"
+      },
+      {
+        "sourceRow": 24,
+        "project": "Cofacts 真的假的",
+        "owner_name": "bil",
+        "topic": "Cofacts 真的假的",
+        "three_brief": [
+          "事實查核",
+          "程式開發",
+          "AI 陪伴查核"
+        ],
+        "manpower": [
+          "會 Google 找資料的人",
+          "能和 AI 協作而不被 AI 帶著走的人"
+        ],
+        "license_data": [
+          "程式 MIT",
+          "內容 CC-BY-SA"
+        ],
+        "slack_channel": "#cofacts",
+        "guideline": "https://cofacts.tw/hack",
+        "other_document": "https://docs.google.com/presentation/d/1HzyBIrv7Qd9ynmoVk6NS6Td2frf-dPhca5p2wQE2EZM/edit"
+      },
+      {
+        "sourceRow": 25,
+        "project": "g0v 線上版社會影響力報告",
+        "owner_name": "揪松團",
+        "topic": "g0v 線上版社會影響力報告",
+        "three_brief": [
+          "社會影響力",
+          "網站",
+          "買網域"
+        ],
+        "license_data": [
+          "cc-by"
+        ],
+        "slack_channel": "#sroi",
+        "guideline": "https://g0v.hackmd.io/@jothon/SROI/"
+      }
+    ]
+  }
+]

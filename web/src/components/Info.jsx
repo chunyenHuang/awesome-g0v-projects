@@ -1,11 +1,10 @@
+import {tr} from '../i18n';
 import React, {useEffect,useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {getLogs} from '../data';
 
 export default function Info() {
-  const {i18n} = useTranslation();
-  const en = i18n.language==='en-US';
-  const tr = (zh,english)=>en?english:zh;
+  useTranslation();
   const [logs,setLogs] = useState([]);
   useEffect(()=>{getLogs().then(result=>setLogs(result.data)).catch(()=>setLogs(null));},[]);
   return <div className="about">

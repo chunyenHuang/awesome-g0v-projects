@@ -117,9 +117,6 @@ export const getProposals = async () => {
   if (!res.ok) throw new Error('Cannot load ' + url);
   const output = await res.json();
 
-  output.data = output.data
-    .sort(sortByKey('date', true));
-
   cache[key] = output;
 
   return output;

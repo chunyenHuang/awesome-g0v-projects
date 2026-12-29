@@ -81,7 +81,7 @@ async function main() {
     .map(({ content, ...overview }) => overview);
   const snapshot = JSON.stringify(github.repos);
   writeData(output, { projects, tags: readCsv('tags'), owners: readCsv('owners'),
-    db: proposals(csv), posts, ...github });
+    db: proposals(csv, require('../../data/hackathon-proposals.json')), posts, ...github });
   fs.mkdirSync(path.dirname(cache), { recursive: true });
   fs.writeFileSync(cache, snapshot);
 }

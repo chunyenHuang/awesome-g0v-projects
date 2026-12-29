@@ -1,3 +1,8 @@
+import {translate,languages} from './locale.mjs';
+import {tagAliases} from './tagLabels.mjs';
+const roles = {owner:['坑主','Project lead'],proposer:['提案人','Proposer'],github:['GitHub 貢獻者','GitHub contributor']};
+const roleNames = Object.fromEntries(Object.entries(roles).map(([key,args])=>
+  [key,Object.keys(languages).map(lang=>translate(...args,lang)).join(' ')]));
 export const readField = (row, field) => field.split('.').reduce((x,k) => x?.[k], row);
 export const values = value => (Array.isArray(value) ? value : [value])
   .map(v => String(v?.name ?? v ?? '').trim()).filter(Boolean);
@@ -11,7 +16,11 @@ export function selectRows(data, fields, query, filters, sort, descending) {
   data.forEach((row,i) => {
     if (!rules.every(([key,selected]) => values(readField(row,key)).some(x => selected.includes(x)))) return;
     if (terms.length) {
-      const text = normalize(fields.map(key => values(readField(row,key)).join(' ')).join(' '));
+      const text = normalize(fields.map(key => {
+        const parts = values(readField(row,key));
+        if (key==='roles') return parts.flatMap(r=>[r,roleNames[r]]).join(' ');
+        return (key==='tags' ? parts.concat(parts.flatMap(tagAliases)) : parts).join(' ');
+      }).join(' '));
       if (!terms.every(term => text.includes(term))) return;
     }
     indices.push(i);

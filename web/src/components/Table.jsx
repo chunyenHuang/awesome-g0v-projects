@@ -1,5 +1,7 @@
+import {tr} from '../i18n';
+import {tagLabel} from '../tagLabels.mjs';
 import { bylineNames } from '../participants.mjs';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { readField, values, selectRows, csvCell } from '../list.mjs';
 import RelatedLink from './RelatedLink';
@@ -19,7 +21,7 @@ function Filter({data, column, selected, change, tr}) {
     return [...counts].sort((a,b) => b[1]-a[1]);
   }, [data, column.name]);
   const format = column.options.filterLabel || (v => v);
-  const matches = choices.filter(([v]) => format(v).toLowerCase().includes(search.trim().toLowerCase()));
+  const matches = choices.filter(([v]) => (format(v)+' '+v).toLowerCase().includes(search.trim().toLowerCase()));
   if (!choices.length) return null;
   return <fieldset>
     <legend>{column.label}</legend>
@@ -44,7 +46,6 @@ function Filter({data, column, selected, change, tr}) {
 
 export default function Table({ title, data, columns, options = {}, primary, detailLabel }) {
   const { i18n } = useTranslation();
-  const tr = (zh,en) => i18n.language === 'en-US' ? en : zh;
   const {mobile,layout,choose} = useListLayout();
   const [query,setQuery] = useState(()=>new URLSearchParams(location.search).get('q') || '');
   const [sort,setSort] = useState('');
@@ -53,6 +54,7 @@ export default function Table({ title, data, columns, options = {}, primary, det
   const [shown,setShown] = useState({});
   const [size,setSize] = useState(10);
   const [page,setPage] = useState(0);
+  useEffect(() => setPage(0), [data]);
   const [panel,setPanel] = useState('');
   const [detail,setDetail] = useState(null);
   const root = useRef();
@@ -65,7 +67,8 @@ export default function Table({ title, data, columns, options = {}, primary, det
   const start = current * size;
   const fields = columns.filter(c => c.label?.trim() && c.name !== primary);
   const enabled = c => shown[c.name] ?? (c.options?.display !== false);
-  const filterable = fields.filter(c => c.options?.filter);
+  const filterable = fields.filter(c => c.options?.filter).map(c=>c.name==='tags' ?
+    {...c,options:{...c.options,filterLabel:v=>tagLabel(v,i18n.language)}} : c);
   const count = Object.values(filters).flat().length;
   const name = primary || columns[0].name;
   const heading = row => readField(row,name) || row.id || tr('未命名','Untitled');
@@ -95,8 +98,8 @@ export default function Table({ title, data, columns, options = {}, primary, det
 
   const main = columns.find(c => c.name === name);
   const visible = fields.filter(enabled);
-  const tableFields = visible.slice(0,mobile ? 0 : 7);
-  const extras = visible.slice(tableFields.length);
+  const tableFields = mobile ? visible.filter(c => c.options?.showOnMobile) : visible.slice(0,options.maxColumns ?? 7);
+  const extras = visible.filter(c => !tableFields.includes(c));
   const rows = results.slice(start,start+size).map(index => {
     const row = data[index];
     const rowData = columns.map(c => readField(row,c.name));
@@ -105,7 +108,7 @@ export default function Table({ title, data, columns, options = {}, primary, det
       if (['owners','tags','keywords','needs','three_brief','manpower','labels','languages'].includes(c.name)) {
         const type = c.name === 'owners' ? 'owner' : c.name === 'tags' && row.sourceTags ? 'tag' : 'q';
         const items = c.name === 'owners' ? [...new Set(values(v).flatMap(bylineNames))] : values(v);
-        const chips = items.map((word,i) => <RelatedLink key={i} type={row.topics?.includes(word)?'topic':row.formats?.includes(word)?'format':type} value={word}/>);
+        const chips = items.map((word,i) => <RelatedLink key={i} type={c.name !== 'tags' ? type : row.topics?.includes(word)?'topic':row.formats?.includes(word)?'format':type} value={word}>{c.name==='tags'?tagLabel(word,i18n.language):null}</RelatedLink>);
         const limit = layout === 'table' ? 2 : 8;
         return <div className="tokens">{chips.slice(0,limit)}
           {items.length > limit && <details><summary>+{items.length-limit}</summary>
@@ -187,14 +190,14 @@ export default function Table({ title, data, columns, options = {}, primary, det
     </div>}
     {!results.length && <p role="status">{tr('目前沒有符合的資料','No matching records')}</p>}
     {layout === 'grid' ? <div className="record-grid">{rows}</div> :
-      <table className="records-table" aria-label={title}>
+      <table className={`records-table ${options.tableClassName || ''}`} aria-label={title}>
         <thead><tr>{[main,...tableFields].map(c =>
           <th scope="col" data-field={c.name} key={c.name} aria-sort={sort === c.name ? desc ? 'descending' : 'ascending' : undefined}>
             {c.options?.sort === false ? c.label : <button onClick={() => {
               setDesc(sort === c.name ? !desc : false);setSort(c.name);setPage(0);
             }}>{c.label}{sort === c.name && (desc ? ' ↓' : ' ↑')}</button>}
           </th>)}
-          <th scope="col">{tr('操作','Actions')}</th></tr></thead>
+          <th scope="col">{options.actionLabel || tr('操作','Actions')}</th></tr></thead>
         <tbody>{rows}</tbody>
       </table>}
     <div className="pager">

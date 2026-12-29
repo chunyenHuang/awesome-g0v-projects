@@ -1,5 +1,6 @@
 const { classify } = require('./taxonomy');
 const aliases = require('../../data/hackmd-tags.json');
+const titledTags = require('../../data/hackmd-titled-tags.json');
 const normalize = value => (value || '').normalize('NFKC').trim().toLowerCase();
 
 const phrases = Object.entries(require('../../data/hackmd-titles.json'))
@@ -15,24 +16,50 @@ function indexNotes(notes) {
   }
   for (const note of notes) {
     for (const id of [note.id, note.shortId]) if (id) add('id:' + id, note);
-    if (note.title) {
-      const title = normalize(note.title);
+    const title = normalize(note.title);
+    const titled = title && title !== 'untitled';
+    if (titled) {
+      const account = note.teampath || note.userpath;
+      if (account && note.permalink) add('path:@' + account + '/' + note.permalink, note);
       add('title:' + title, note);
       const plain = title.replace(/https?:\/\/\S+/g, '');
       const match = phrases.find(([, pattern]) => pattern.test(plain));
       if (match) add('title:' + normalize(match[0]), note);
     }
-    for (const tag of note.tags || []) add('tag:' + normalize(tag), note);
+    for (const tag of note.tags || []) {
+      add('tag:' + normalize(tag), note);
+      if (titled) add('titled:' + normalize(tag), note);
+    }
   }
   return (name, urls) => {
     const keys = ['title:' + normalize(name)];
     for (const tag of aliases[name] || []) keys.push('tag:' + normalize(tag));
-    for (const { url } of urls) {
-      if (!URL.canParse(url)) continue;
+    for (const tag of titledTags[name] || []) keys.push('titled:' + normalize(tag));
+    function addLink(url, nested = false) {
+      if (!URL.canParse(url)) return;
       const { hostname, pathname } = new URL(url);
-      if (!['g0v.hackmd.io', 'hackmd.io'].includes(hostname)) continue;
+      if (!['g0v.hackmd.io', 'hackmd.io'].includes(hostname)) return;
+      if (pathname.startsWith('/@')) {
+        const [, account, slug, page] = pathname.split('/');
+        if (!slug) return;
+        if (page && !['edit', 'view', 'slide'].includes(page)) {
+          // Book links can point to a specific note inside a shared collection.
+          if (!nested) {
+            try {
+              addLink(new URL(decodeURIComponent(page), url).href, true);
+            } catch { /* Ignore malformed book links. */ }
+          }
+          keys.push('id:' + slug);
+          return;
+        }
+        const pathKey = 'path:' + account + '/' + slug;
+        // Older links can contain the global short ID even after a username change.
+        keys.push(byKey.has(pathKey) ? pathKey : 'id:' + slug);
+        return;
+      }
       for (const part of pathname.split('/')) keys.push('id:' + part);
     }
+    for (const { url } of urls) addLink(url);
     const matches = new Set();
     for (const key of keys) for (const note of byKey.get(key) || []) matches.add(note);
     return [...matches].sort((a, b) => Date.parse(b.lastchangeAt) - Date.parse(a.lastchangeAt));

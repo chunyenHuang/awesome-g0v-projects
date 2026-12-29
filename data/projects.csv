@@ -2,18 +2,18 @@ source,name,description,g0v_db_rows,owners,tags,github_repos,homepage
 manual,令人驚奇的零時政府,,,jhuang,g0v基礎建設,chunyenHuang/awesome-g0v-projects,
 manual,幸福存摺,,665,jhuang,"教育,工具",chunyenHuang/piggy-bank-of-happiness,
 manual,健保自付差額特材,,668,jhuang,"開放資料,醫療,工具",chunyenHuang/nhi-open-data-tool,
-manual,Cofacts 真的假的,讓大家一起查證通訊軟體上流傳的訊息，公開分享查核結果。,"377,382,364,415,438,455,469,482,501,524,562,574,593,611,633,645,652,676,694,711,726,739,752,762,777,797,817,830,843,860,883,909,919,929,948,960,974,988,1009,1016,1040,1053,1066,1083,1095,1107","MrOrz,bil",事實查核,"cofacts/rumors-api,cofacts/rumors-site,cofacts/rumors-line-bot,cofacts/rumors-fb-bot,cofacts/rumors-ai,cofacts/rumors-db,cofacts/rumors-deploy",https://cofacts.tw/hack
+manual,Cofacts 真的假的,讓大家一起查證通訊軟體上流傳的訊息，公開分享查核結果。,"377,382,364,415,438,455,469,482,501,524,562,574,593,611,633,645,652,676,694,711,726,739,752,762,777,797,817,830,843,860,883,909,919,929,948,960,974,988,1009,1016,1040,1053,1066,1083,1095,1107,70017,73022,75024","MrOrz,bil",事實查核,"cofacts/rumors-api,cofacts/rumors-site,cofacts/rumors-line-bot,cofacts/rumors-fb-bot,cofacts/rumors-ai,cofacts/rumors-db,cofacts/rumors-deploy",https://cofacts.tw/hack
 manual,美國國會台灣觀測站,,634,bruce,待確認,"ACTtaiwan/us-tw-watch-site,ACTtaiwan/ustw-site",
 manual,LikeCoin 讚賞公民共和國,,658,"kin ko,williamchong007","媒體,區塊鏈,抗審查","likecoin/likecoin,likecoin/dao,likecoin/LikeCoinButton-integration,likecoin/likecoin-button-sdk,likecoin/liker-land-browser-extension,likecoin/likecoin-wordpress,likecoin/likecoin-app,likecoin/likecoin-api-public",https://like.co
 manual,MyData Taiwan - mylog14,,,bafu,待確認,MyDataTaiwan/mylog14,https://www.mydata.org.tw
 manual,違章工廠舉報系統 Disfactory,在地圖上回報農地上的疑似違章工廠，追蹤後續處理進度。,"840,819,783,763,736,720,700,696,670,614,600,951",小海,"農業,工業,土地",Disfactory/Disfactory,https://drive.google.com/file/d/1MB3xjIwZd8NbgH39ax6ojsy76HjaN6Rh/view?usp=sharing
-manual,零時小學校 Sch001,,"878,858,741,721,675,941,954,989,1096","Tiff,Bess",待確認,"g0v/sch001-net,g0v/sch001-2025,g0v/sch001-archive",https://sch001.g0v.tw/
-awesome-g0v,The web site.,,,g0v,g0v基礎建設,"g0v/g0v.tw,g0v/landing-page",https://github.com/g0v/g0v.tw
+manual,零時小學校 Sch001,,"878,858,741,721,675,941,954,989,1096,72025","Tiff,Bess",待確認,"g0v/sch001-net,g0v/sch001-2025,g0v/sch001-archive",https://sch001.g0v.tw/
+awesome-g0v,The web site.,,,g0v,g0v基礎建設,"g0v/g0v.tw,g0v/landing-page,g0v/g0v.github.io",https://github.com/g0v/g0v.tw
 awesome-g0v,Logo & styles.,,,g0v,g0v基礎建設,"g0v/style-guide,g0v/graphics",https://github.com/g0v/style-guide
 awesome-g0v,glyphs,,,g0v,g0v基礎建設,g0v/glyph,https://github.com/g0v/glyph
 awesome-g0v,common bootstrap theme and design guide for websites.,,,g0v,g0v基礎建設,g0v/design-guide,https://github.com/g0v/design-guide
 awesome-g0v,The hackathon portal based on [hackfoldr](http://hackfoldr.org/).,,,g0v,g0v基礎建設,g0v/hack.g0v.tw,https://github.com/g0v/hack.g0v.tw
-awesome-g0v,g0v Summit 台灣零時政府高峰會,,"661,642,623,518,496,459,310,156,109,907,977,688,669,689,990,1000,959,945,926,1106","ipa,Bess,hychen,Mavis,LY,g0v","g0v基礎建設,g0v Summit","g0v/summit.g0v.tw,g0v/summit2018,g0v/summit2014,g0v/summit2016,g0v/summit-static,g0v/summit-assets,g0v/summit2018-ccip-config,g0v/summit2020,g0v/summit2020-proposal,g0v/summit2024,g0v/summit2024-ccip-config,g0v/summit2026,g0v/26summit-diw-issuer,g0v/summit26-registration",https://github.com/g0v/summit.g0v.tw
+awesome-g0v,g0v Summit 台灣零時政府高峰會,,"661,642,623,518,496,459,310,156,109,907,977,688,669,689,990,1000,959,945,926,1106,70027,71019,71025","ipa,Bess,hychen,Mavis,LY,g0v","g0v基礎建設,g0v Summit","g0v/summit.g0v.tw,g0v/summit2018,g0v/summit2014,g0v/summit2016,g0v/summit-static,g0v/summit-assets,g0v/summit2018-ccip-config,g0v/summit2020,g0v/summit2020-proposal,g0v/summit2024,g0v/summit2024-ccip-config,g0v/summit2026,g0v/26summit-diw-issuer,g0v/summit26-registration",https://github.com/g0v/summit.g0v.tw
 awesome-g0v,Hackfoldr Editor,,353,g0v,g0v基礎建設,g0v/hackeditr,https://github.com/g0v/hackeditr
 awesome-g0v,Hackfoldr 2.0,,,hackfoldr,g0v基礎建設,hackfoldr/hackfoldr-2.0,https://github.com/hackfoldr/hackfoldr-2.0
 awesome-g0v,Hacktabl 協作比較表格,,,g0v,g0v基礎建設,g0v/hacktabl,https://github.com/g0v/hacktabl
@@ -36,7 +36,7 @@ awesome-g0v,逐字稿工具,,,jessy1092,g0v基礎建設,jessy1092/coVerbatim,htt
 awesome-g0v,短講計時器,,,zbryikt,g0v基礎建設,zbryikt/quick-timer,https://github.com/zbryikt/quick-timer/
 awesome-g0v,零時黑板 (UI),,,g0v,g0v基礎建設,"g0v/goban,bestian/goban",https://github.com/g0v/goban
 awesome-g0v,台灣法院判決書可分享網址產生器,,,ronnywang,"開放資料,開放政府,法制與政府組織",ronnywang/judicial-easyer,https://github.com/ronnywang/judicial-easyer
-awesome-g0v,法規亦毒氣,,,g0v,"開放資料,開放政府,法制與政府組織","g0v/laweasyread-front,g0v/laweasyread",https://github.com/g0v/laweasyread-front
+awesome-g0v,法規亦毒氣,,,g0v,"開放資料,開放政府,法制與政府組織","g0v/laweasyread-front,g0v/laweasyread,g0v/laweasyread-data,g0v/angular-laweasyread",https://github.com/g0v/laweasyread-front
 awesome-g0v,貪污判決與查詢網站,,"241,230",superChing,"開放資料,開放政府,法制與政府組織",superChing/extract_declared_sentence,https://github.com/superChing/extract_declared_sentence
 awesome-g0v,政府通訊錄分析器,,,g0v,"開放資料,開放政府,法制與政府組織",g0v/addressbook.parser,https://github.com/g0v/addressbook.parser
 awesome-g0v,公務人員出國考察追蹤網,,104,g0v,"開放資料,開放政府,法制與政府組織",g0v/abroadplay,https://github.com/g0v/abroadplay
@@ -48,7 +48,7 @@ awesome-g0v,立委投票指南,,"900,621,234,160,138,121,81","bruce,Yo Yo,johnny
 awesome-g0v,2016大選區域立委圖,,,tommy87166,"開放資料,開放政府,課責",tommy87166/tommy87166.github.io,https://github.com/tommy87166/tommy87166.github.io
 awesome-g0v,台灣各種組織不推薦立委名單,,,soidid,"開放資料,開放政府,課責",soidid/soidid.github.io,https://github.com/soidid/soidid.github.io
 awesome-g0v,台灣選舉黃頁,,,kiang,"開放資料,開放政府,課責",kiang/elections,https://github.com/kiang/elections
-awesome-g0v,政黨票計算機,,,g0v,"開放資料,開放政府,課責",g0v/partyvote2016,https://github.com/g0v/partyvote2016
+awesome-g0v,政黨票計算機,,,g0v,"開放資料,開放政府,課責","g0v/partyvote2016,g0v/partyvote2020",https://github.com/g0v/partyvote2016
 awesome-g0v,國會大代誌,,"447,704",g0v,"開放資料,開放政府,課責",g0v/ly.g0v.tw,https://github.com/g0v/ly.g0v.tw
 awesome-g0v,立法卡到陰,,,frank00125,"開放資料,開放政府,課責",frank00125/wp2014s_final_project,https://github.com/frank00125/wp2014s_final_project
 awesome-g0v,立院影城,,,g0v,"開放資料,開放政府,課責",g0v/ivod.ly.g0v.tw,https://github.com/g0v/ivod.ly.g0v.tw
@@ -60,7 +60,7 @@ awesome-g0v,金錢報,,,g0v,"開放資料,開放政府,課責","g0v/sunshine.cy,
 awesome-g0v,議員投票指南,,"160,138,81",g0v,"開放資料,開放政府,課責",g0v/councilor-voter-guide,https://github.com/g0v/councilor-voter-guide
 awesome-g0v,2014台北市議員參選人,,,councilor2014,"開放資料,開放政府,課責",councilor2014/councilor2014.github.io,https://github.com/councilor2014/councilor2014.github.io
 awesome-g0v,台南市議會 議員觀測中心,,,kiang,"開放資料,開放政府,課責",kiang/tncc,https://github.com/kiang/tncc
-awesome-g0v,政治承諾追蹤網,,"253,223,211",g0v,"開放資料,開放政府,課責",g0v/ppt,https://github.com/g0v/ppt
+awesome-g0v,政治承諾追蹤網,,"253,223,211",g0v,"開放資料,開放政府,課責","g0v/ppt,g0v/ppt-commitment-parser",https://github.com/g0v/ppt
 awesome-g0v,台灣隨機統計,,,g0v,"開放資料,開放政府,政府運作",g0v/twstat,https://github.com/g0v/twstat/
 awesome-g0v,公有地大行動 Publicly Owned Property on Fire,,,g0v,"開放資料,開放政府,政府運作",g0v/POPonFire,https://github.com/g0v/POPonFire
 awesome-g0v,台北市公有地資料與地圖 Publicly Owned Property,,,dz1984,"開放資料,開放政府,政府運作",dz1984/taipei-pop,https://github.com/dz1984/taipei-pop
@@ -84,7 +84,7 @@ awesome-g0v,Cancer 台灣癌症資料專案,,,g0v,"開放資料,開放政府,公
 awesome-g0v,福利請聽,,35,g0v,"開放資料,開放政府,公營服務","g0v/listening,g0v/listening_api,g0v/listening_test,g0v/listening-data",https://github.com/g0v/listening
 awesome-g0v,台灣村里家戶用電量,,,ronnywang,"開放資料,開放政府,公營服務",ronnywang/ecolife.epa.gov.tw,https://github.com/ronnywang/ecolife.epa.gov.tw
 awesome-g0v,台灣鉛管分佈地圖,,,kiang,"開放資料,開放政府,公營服務",kiang/lead_pipes,https://github.com/kiang/lead_pipes
-awesome-g0v,全國醫院急診即時看板,,,g0v,"開放資料,開放政府,公營服務",g0v/er.mohw,https://github.com/g0v/er.mohw
+awesome-g0v,全國醫院急診即時看板,,,g0v,"開放資料,開放政府,公營服務","g0v/er.mohw,g0v/er-map",https://github.com/g0v/er.mohw
 awesome-g0v,高雄地下管線地圖,,,zbryikt,"開放資料,開放政府,公營服務",zbryikt/visualize,https://github.com/zbryikt/visualize
 awesome-g0v,飲水地圖,,,teia-tw,"開放資料,開放政府,公營服務",teia-tw/drinking_water,https://github.com/teia-tw/drinking_water
 awesome-g0v,都委會會議紀錄資料庫,,,g0v,"開放資料,開放政府,公營服務",g0v/urbancode-commission,https://github.com/g0v/urbancode-commission
@@ -97,7 +97,7 @@ awesome-g0v,臺灣客家語常用詞辭典 資料檔,,,g0v,"開放資料,開放�
 awesome-g0v,中華語文知識庫 資料檔,,,g0v,"開放資料,開放政府,公營服務",g0v/moedict-data-csld,https://github.com/g0v/moedict-data-csld
 awesome-g0v,萌典閃卡,,,g0v,"開放資料,開放政府,公營服務",g0v/moedict-dodo,https://github.com/g0v/moedict-dodo
 awesome-g0v,零時字引,,,g0v,"開放資料,開放政府,公營服務",g0v/z0y,https://github.com/g0v/z0y
-awesome-g0v,阿美語萌典,提供阿美語詞彙查詢，協助保存族語。,"872,722,705,686,679,659,643,568,556,525,485,468,451,418,407,383,313,285,260,169,435,208,896",g0v,"開放資料,開放政府,公營服務","g0v/moedict-app,g0v/amis-moedict,miaoski/amis-safolu,miaoski/amis-francais,g0v/amis-moedict-new,g0v/amis-moedict-static",https://github.com/g0v/moedict-app/tree/amis
+awesome-g0v,阿美語萌典,提供阿美語詞彙查詢，協助保存族語。,"872,722,705,686,679,659,643,568,556,525,485,468,451,418,407,383,313,285,260,169,435,208,896",g0v,"開放資料,開放政府,公營服務","g0v/moedict-app,g0v/amis-moedict,miaoski/amis-safolu,miaoski/amis-francais,g0v/amis-moedict-new,g0v/amis-moedict-static,g0v/amis-webdb",https://github.com/g0v/moedict-app/tree/amis
 awesome-g0v,萌典字宙反應爐,,,audreyt,"開放資料,開放政府,公營服務",audreyt/moe,https://github.com/audreyt/moe
 awesome-g0v,國科會計畫補助學校金額,,,g0v,"開放資料,開放政府,公營服務",g0v/nsc-projects,https://github.com/g0v/nsc-projects
 awesome-g0v,勞工薪資預算程式,,,kiang,"開放資料,開放政府,經濟活動",kiang/salary,https://github.com/kiang/salary
@@ -127,10 +127,10 @@ awesome-g0v,割闌尾計畫,,"172,191",g0v,社會參與,g0v/projectV,https://git
 awesome-g0v,i64885 公益律師呼叫平台,,,g0v,社會參與,g0v/i64885,https://github.com/g0v/i64885
 awesome-g0v,救救食蛇龜,,,g0v,社會參與,g0v/cuora,https://github.com/g0v/cuora
 awesome-g0v,G8V電視牆,,,a0000778,新媒體,a0000778/g8v,https://github.com/a0000778/g8v
-awesome-g0v,InLiveTW,,"166,137",inLiveTW,新媒體,inLiveTW/server,https://github.com/inLiveTW
+awesome-g0v,InLiveTW,,"166,137",inLiveTW,新媒體,"inLiveTW/server,g0v/tv4mobile,g0v/live,g0v/liveext",https://github.com/inLiveTW
 awesome-g0v,MOVEMENT 社會運動資訊平台,,,4movement,新媒體,4movement/MOVEMENT,https://github.com/4movement
 awesome-g0v,NewsDiff 官方新聞稿異動情況站,,,ronnywang,新媒體,ronnywang/newsdiff,https://github.com/ronnywang/newsdiff
-awesome-g0v,太陽花學運全記錄,,,g0v,新媒體,g0v/sunflower,https://github.com/g0v/sunflower
+awesome-g0v,太陽花學運全記錄,,,g0v,新媒體,"g0v/sunflower,g0v/SunflowerDocumentaryAPI",https://github.com/g0v/sunflower
 awesome-g0v,物資管理平台系統,,,bifrostio,新媒體,bifrostio/bifrost,https://github.com/bifrostio
 awesome-g0v,虎神快閃,,,ddio,新媒體,ddio/MuscidaeFlash,https://github.com/ddio/MuscidaeFlash
 awesome-g0v,政誌,,47,g0v,新媒體,g0v/twangry,https://github.com/g0v/twangry
@@ -226,7 +226,7 @@ g0v_db,g0v sense tw 介紹 + g0v 歷屆關心議題整理,,527,hychen,媒體,,ht
 g0v_db,g0v tools,,516,YuTin,g0v,,http://x.co/g0vtools
 g0v_db,g0v × gov--可以不去開曼設公司嗎？,,192,蔡玉玲 (jaclyn),"經濟,民主參與",,https://vtaiwan.tw
 g0v_db,g0v 全球推坑,,529,Lulu,g0v,,https://ocftw.kktix.cc/events/usavisits
-g0v_db,g0v 公報組,,126,Lee,g0v,,https://g0v.hackpad.com/JTSWsHutsb
+g0v_db,g0v 公報組,,126,Lee,g0v,g0v/CommuniqueAPI,https://g0v.hackpad.com/JTSWsHutsb
 g0v_db,g0v 基礎建設,,335,clkao,g0v,,https://g0v.hackpad.com/projecthub-redux-9U6DLtdZc48
 g0v_db,g0v 專案復活節計劃,,446,Ronny,g0v,,https://g0v.hackpad.tw/g0v--9MbKWNVW1Is
 g0v_db,g0v 揪松網,,450,Kirby,g0v,g0v/jothon-net,https://g0v.hackpad.tw/g0v--JAjfHwGD32I
@@ -235,7 +235,7 @@ g0v_db,g0v 獎助金開始徵件啦 12/10-1/13 來提案,,550,Bess,g0v基礎建�
 g0v_db,g0v 社群治理討論,,"599,1024",Ronny,g0v,,https://g0v.hackmd.io/vYdTfaYeR7SnIU3zT5evOw
 g0v_db,g0v 紀錄短片介紹,,385,Sarah Maquet (journalist) and Dominique Preusse (director/cameraman),g0v,,
 g0v_db,g0v 考古學家暨基礎建設特攻隊,,617,大助,g0v,,https://g0v.hackmd.io/eC2vgApVTu2AT7UmHeLDEg
-g0v_db,g0v-intl、沖繩黑客松,,566,pm5,g0v,,https://g0v.hackmd.io/3OIQMwCyT_iOl64y8otFMg#
+g0v_db,g0v-intl、沖繩黑客松,,566,pm5,g0v,g0v/g0v-intl-landing,https://g0v.hackmd.io/3OIQMwCyT_iOl64y8otFMg#
 g0v_db,g0v-shadow 影子政府網站,,472,ttcat,"政治,監督",,https://g0v.hackpad.tw/g0v-shadow--ta138sdLdND
 g0v_db,g0v.news,,"378,416,543,528,490","canadian_aaron,Ttcat,育軒,kting",g0v,,g0v.news
 g0v_db,g0v.social ActivityPub 轉檔,,551,poga,g0v基礎建設,,https://g0v.hackmd.io/OZkYrTx6RZy4bkvjNvJ9DQ
@@ -245,24 +245,24 @@ g0v_db,g0vdatabase 專案資料庫補完計畫,,565,Lora,g0v,,https://g0v.hackmd
 g0v_db,g0vhub - g0v 專案語音助理,,560,fly,g0v,,https://heysiri.dev
 g0v_db,g0vopen faceg0v,,133,ingy,g0v,,
 g0v_db,g0v基礎建設- 首頁2.0,,38,ETblue ipa,g0v,,http://hack.g0v.tw/meta/YC0Ig73WEMJ
-g0v_db,g0v天下部落格供稿庫+人力資源部,,66,ipa,g0v,,http://hack.g0v.tw/cwblog
-g0v_db,g0v宣言台語版、英語版、多國語言版,,620,isabel Hou,待確認,,g0v slack #jothon #intl
+g0v_db,g0v天下部落格供稿庫+人力資源部,,66,ipa,g0v,g0v/e04,http://hack.g0v.tw/cwblog
+g0v_db,g0v宣言台語版、英語版、多國語言版,,620,isabel Hou,待確認,g0v/manifesto,g0v slack #jothon #intl
 g0v_db,g0v新手讀書會,,329,Yoyo,g0v,,https://g0v.hackpad.com/g0v-T8j3gi1D2ee
 g0v_db,g0v紀錄片製作中,,625,ihshok,待確認,,https://g0v.hackmd.io/FsghOtEXR22aC9ycLsAQ-Q
 g0v_db,i64885,,72,cpyang,待確認,,https://github.com/g0v/i64885
 g0v_db,iOS App審核探討之政治干預?,,194,Novel,政治,,https://g0v.hackpad.com/iOS-App-l2r4qdju7cR
 g0v_db,iTaigi 愛台語,,"533,380,361,322,299,348","Liz,莊銘彥,johnny,Hank","語言,工具",g0v/itaigi-mia-senn,https://g0v.hackpad.com/moed7ct-taigi-neologism#iTaigi
 g0v_db,ivod下載器UI改寫,,215,Joyhsu,國會,,https://g0v.hackpad.com/IVOD-KdTs5gZb3yw
-g0v_db,liquid feedback,,39,clkao,民主參與,"g0v/liquid_feedback_core,g0v/liquid_feedback_frontend,g0v/lfapi,g0v/lfrest",http://lqfb-test.g0v.tw/pf
+g0v_db,liquid feedback,,39,clkao,民主參與,"g0v/liquid_feedback_core,g0v/liquid_feedback_frontend,g0v/lfapi,g0v/lfrest,g0v/kitchen,g0v/pirate_feedback_ui_redesign",http://lqfb-test.g0v.tw/pf
 g0v_db,lost,,426,gavin,待確認,,https://goo.gl/g3d56V
 g0v_db,n5c,,77,jimmy,待確認,,https://docs.google.com/presentation/d/1ID80bBKPJql0OjJ9FneLrYfz1YmKzUzCqb0qKLT7zyE/edit?usp=sharing
 g0v_db,padagraph.io + g0v.tw = ?,,328,ynnk&a-tsioh,g0v,g0v/g0vHackpads2PadagraphIO,https://g0v.hackpad.com/Padagraph.io-Dp1htXil6rO
 g0v_db,politwoops.tw,,139,yhsiang,監督,,https://g0v.hackpad.com/politwoops.tw-TMZxxNandPs
-g0v_db,search-g0v,,342,Allan,g0v,g0v/search-g0v,
+g0v_db,search-g0v,,342,Allan,g0v,"g0v/search-g0v,g0v/g0v-search-api,g0v/g00gle",
 g0v_db,sense.tw - 議題釐清工具,,507,hychen,媒體,,
 g0v_db,sense.tw 榕樹下・眾開講,,492,ael,工具,,https://docs.google.com/presentation/d/1JzmCysvXnzM7DhTlqwZolnW2Znk11A5icq-8WRnaJM0/edit?usp=sharing
 g0v_db,uWikipedia.org 油雞百科,,510,fly,待確認,,j.mp/y-tts-
-g0v_db,vTaiwan,透過線上與實體討論，讓公民參與公共政策並尋找共識。,"973,992,874,725,648,509,494,475,443,362,216,944,1019,1031,1051,1059,1081,1112","子魚,Peace,書漾,哲輔,au,tmonk,Peter","開放資料,開放政府,法制與政府組織,民主參與","g0v/vue.vtaiwan.tw,g0v/vtaiwan.tw,g0v/react.vtaiwan.tw,g0v/dc.vtaiwan.tw,g0v/info.vtaiwan.tw,g0v/vue.vTaiwan-neo,g0v/vtaiwan-jaas-jwt-worker,g0v/vtaiwan-transcription-worker,g0v/vTaiwan-meetings,g0v/vTaiwan-hono,g0v/crowdfunding-gitbook,g0v/closelyheld-gitbook,g0v/etax-gitbook,g0v/telework-gitbook,g0v/consumer-protection-gitbook,g0v/personal-data-protection-gitbook,g0v/data-levy-gitbook,g0v/closelyheld-ref1.vtaiwan.tw,g0v/distant-education-gitbook,g0v/telemedicine-gitbook,g0v/closelyheld-ref1-gitbook,g0v/closelyheld-spec-gitbook,g0v/crowdfunding-spec-gitbook,g0v/etax-spec-gitbook,g0v/crowdfunding-ref1-gitbook,g0v/data-levy-spec-gitbook,g0v/distant-education-spec-gitbook,g0v/closelyheld-act1-gitbook,g0v/infosecurity-gitbook,g0v/cyberbullying-gitbook,g0v/personal-data-protection-spec-gitbook,g0v/data-levy-ref1-gitbook,g0v/personal-data-protection-ref1-gitbook,g0v/data-levy-act1-gitbook",https://g0v.hackmd.io/@tmonk/rJHYWR9S4/https%3A%2F%2Fvtaiwan.tw%2F?type=book
+g0v_db,vTaiwan,透過線上與實體討論，讓公民參與公共政策並尋找共識。,"973,992,874,725,648,509,494,475,443,362,216,944,1019,1031,1051,1059,1081,1112,70012,72014,73017,74022,74023,75020","子魚,Peace,書漾,哲輔,au,tmonk,Peter","開放資料,開放政府,法制與政府組織,民主參與","g0v/vue.vtaiwan.tw,g0v/vtaiwan.tw,g0v/react.vtaiwan.tw,g0v/dc.vtaiwan.tw,g0v/info.vtaiwan.tw,g0v/vue.vTaiwan-neo,g0v/vtaiwan-jaas-jwt-worker,g0v/vtaiwan-transcription-worker,g0v/vTaiwan-meetings,g0v/vTaiwan-hono,g0v/crowdfunding-gitbook,g0v/closelyheld-gitbook,g0v/etax-gitbook,g0v/telework-gitbook,g0v/consumer-protection-gitbook,g0v/personal-data-protection-gitbook,g0v/data-levy-gitbook,g0v/closelyheld-ref1.vtaiwan.tw,g0v/distant-education-gitbook,g0v/telemedicine-gitbook,g0v/closelyheld-ref1-gitbook,g0v/closelyheld-spec-gitbook,g0v/crowdfunding-spec-gitbook,g0v/etax-spec-gitbook,g0v/crowdfunding-ref1-gitbook,g0v/data-levy-spec-gitbook,g0v/distant-education-spec-gitbook,g0v/closelyheld-act1-gitbook,g0v/infosecurity-gitbook,g0v/cyberbullying-gitbook,g0v/personal-data-protection-spec-gitbook,g0v/data-levy-ref1-gitbook,g0v/personal-data-protection-ref1-gitbook,g0v/data-levy-act1-gitbook,g0v/vtw.link,g0v/gitbook-plugin-discourse,g0v/consumer-protection-ref1-gitbook,g0v/telemedicine-ref1-gitbook,g0v/naming-gitbook,g0v/sandbox-gitbook,g0v/securitization-gitbook,g0v/securitization-ref1-gitbook,g0v/social-enterprise-gitbook,g0v/directors-election-gitbook",https://g0v.hackmd.io/@tmonk/rJHYWR9S4/https%3A%2F%2Fvtaiwan.tw%2F?type=book
 g0v_db,✨💌🕳zMAGIC CHAT PORTALS between the chat-homes of all communities!,,546,patcon,工具,,https://g0v.hackmd.io/s/Sy5y_pw1N
 g0v_db,「g0v 公民科技創新獎助金」& 詢問台,,369,ipa,g0v,,http://grants.g0v.tw
 g0v_db,「假的！」-- 護病比資料查詢,,347,peggy,醫療,g0v/npratio,https://g0v.hackpad.com/L4KNanSM67U
@@ -278,7 +278,7 @@ g0v_db,世大運反恐 3月29日兵棋推演,,398,YuTin,災害,,https://hackpad.
 g0v_db,世界銀行x主計處,,79,ronny,"地圖,統計",,https://docs.google.com/document/d/13tdMhFaa4AOxPhoxpfmIuCtkybDHaf69bGzuDkX6vBk/edit
 g0v_db,中央助聽器：千千傾聽，萬人協作科技政策白皮書,,457,ael,民主參與,,http://beta.hackfoldr.org/GGV
 g0v_db,互動問答式數位專輯,,174,tkirby,媒體,,http://github.com/zbryikt/qa
-g0v_db,亞洲模擬人權法院,,587,YuTin,法律,,https://www.facebook.com/AHRCS.org
+g0v_db,亞洲模擬人權法院,,587,YuTin,法律,g0v/ahrc,https://www.facebook.com/AHRCS.org
 g0v_db,人人有案提,,"152,128","ddio,peiyu kuo,littleta","民主參與,g0v,工具",,https://g0v.hackpad.com/9x2rxSwUc
 g0v_db,人口等資訊地圖化,,7,ronnywang,人口,,
 g0v_db,企業永續資訊平台（Corporate Social Responsibility）,,437,李振北,工具,,
@@ -470,7 +470,7 @@ g0v_db,沒有人的新手村,,534,大助,g0v,,https://g0v.hackmd.io/g0village
 g0v_db,沒有人知道 g0v 專案怎麼做的,,580,小班,g0v,,https://g0v.hackmd.io/whji1g-UROWEzCvylrb44Q
 g0v_db,沒有人知道- g0v數位典藏計畫,,454,Peace,g0v,,https://g0v.hackpad.tw/-g0v-Ep7lDkOWGZd
 g0v_db,沒有人關心主婦,,573,Peace,性別,,
-g0v_db,河圖-跨議題資訊整合介面,,"265,251,233",三,工具,,https://drive.google.com/open?id=0BxfjKRD3dE9nZnAyOVZ0aDJJbFU&authuser=0
+g0v_db,河圖-跨議題資訊整合介面,,"265,251,233",三,工具,g0v/AOD,https://drive.google.com/open?id=0BxfjKRD3dE9nZnAyOVZ0aDJJbFU&authuser=0
 g0v_db,法令函文易讀器,,"25,33",阿空,法律,,http://paste.plurk.com/show/998955
 g0v_db,注音遊戲,,63,Sam,語言,,https://g0v.hackpad.com/8agrA6IIN33
 g0v_db,海市蜃樓,,88,soidid,土地,,https://g0v.hackpad.com/OSA1quw8kC0
@@ -496,7 +496,7 @@ g0v_db,眾志成城：基進、人本、科學的開放協同議論平台,,257,c
 g0v_db,知識協力倡議模式,,425,Saul Peng,知識,,goo.gl/AQLqcN
 g0v_db,碩士論文研究,,240,timloo,知識,,https://g0v.hackpad.com/EMBA-qlnlC8oRFCw
 g0v_db,社會議題追蹤網,,31,chitsaou,媒體,,
-g0v_db,社會變遷全記錄 - 議題資料連結小幫手,,306,林宗弘,"統計,社會,紀錄",,https://g0v.hackpad.com/UssOWtAVda9
+g0v_db,社會變遷全記錄 - 議題資料連結小幫手,,306,林宗弘,"統計,社會,紀錄",g0v/automate.tscs,https://g0v.hackpad.com/UssOWtAVda9
 g0v_db,社民黨年金改革政見視覺化,,229,建寰,政治,,https://g0v.hackpad.com/xG0V--FoQcVuzFAOX
 g0v_db,福利搜尋,,24,blue,福利,,https://hackpad.com/Listening-%E8%81%BD%E9%9A%9C%E5%B0%88%E6%A1%88-86sC4t4wRxv
 g0v_db,空污檢測啦啦啦,,249,miaoski,環境,,https://g0v.hackpad.com/IoT-DIY-B1xkj9fUqqH
@@ -544,9 +544,9 @@ g0v_db,臺灣好植地 🌳 來討論網站架構吧 &「樹木」相關的開�
 g0v_db,臺灣媠聲2.0：母語語音合成再利用,,403,Sîng-hông,語言,,https://g0v.hackpad.com/2.0-iVckawDYITB
 g0v_db,臺灣百景消逝,,363,黃郁仁,待確認,,https://g0v.hackpad.com/MybKptjGvDL
 g0v_db,菜價,,105,muyueh,農業,,http://muyueh.com/30/veggieprice/ggplot2
-g0v_db,萌典,查詢國語、臺語與客語辭典，探索詞義與讀音。,"68,58",au,"語言,文典,資料庫","g0v/moedict-webkit,g0v/moedict-epub,g0v/cf-moedict-webkit",http://hack.g0v.tw/g0v-hackath5n/tDx3D5FZya5
+g0v_db,萌典,查詢國語、臺語與客語辭典，探索詞義與讀音。,"68,58",au,"語言,文典,資料庫","g0v/moedict-webkit,g0v/moedict-epub,g0v/cf-moedict-webkit,g0v/esmoe",http://hack.g0v.tw/g0v-hackath5n/tDx3D5FZya5
 g0v_db,薪資與租屋居住品質關聯調查,,484,Su-su,居住,,https://g0v.hackpad.tw/hZwt2iPr78w
-g0v_db,蚊子館地圖,,"201,103",吳長鋼,"土地,生活",,http://wuchangkang.blogspot.tw/2014/01/app.html
+g0v_db,蚊子館地圖,,"201,103",吳長鋼,"土地,生活",g0v/NoUseBuildingTool,http://wuchangkang.blogspot.tw/2014/01/app.html
 g0v_db,蜂警區地圖,,628,deeper,待確認,,https://hackmd.io/cAGcqbo6SIeyoDAZqgaKzQ
 g0v_db,行動議題包,,519,Eddie,公民參與,,https://github.com/agameofprivacy/Movables-iOS
 g0v_db,行政院發言還原,,92,james,政治,,
@@ -593,7 +593,7 @@ g0v_db,鄉民熱線．提供資料拼圖（暫名）,,70,Michael LI,待確認,,h
 g0v_db,鄉民看電視,,571,chihao（代）,媒體,,https://www.youtube.com/watch?v=McIkusSFtjI
 g0v_db,鄉民論政見 Political proposal & promise,,622,shawn,待確認,,g0v slack #tainan
 g0v_db,鄉民關心你 - 社會議題追蹤分析系統,,53,hychen,媒體,,hack.g0v.tw/kuansim
-g0v_db,鄉民關心你,,"69,34",hychen,"議題,媒體","g0v/kuansim,g0v/kuansim-mockdata,g0v/kuansim_chrome,g0v/kuansim-backend,g0v/kuansim-frontend,g0v/kuansim-devops,g0v/kuansim-rails",hack.g0v.tw/kuansim
+g0v_db,鄉民關心你,,"69,34",hychen,"議題,媒體","g0v/kuansim,g0v/kuansim-mockdata,g0v/kuansim_chrome,g0v/kuansim-backend,g0v/kuansim-frontend,g0v/kuansim-devops,g0v/kuansim-rails,g0v/timemap",hack.g0v.tw/kuansim
 g0v_db,鄉民風水師,,"388,367,400","吳政璋,小璋丸","建築,勞動",,https://g0v.hackpad.com/-0.1.0-for-Android-0zZtHOsh7DJ
 g0v_db,醫農,,248,a0kman,農業,g0v/AgriMed,馬克阿婆生產中
 g0v_db,金流百科-議員財產申報修法歷程與專案進度,,569,田,議會,,
@@ -620,7 +620,7 @@ g0v_db,開源藝術示範區,,94,ETBlue,藝術,,http://hack.g0v.tw/meta/1qDnOBao
 g0v_db,關廠工人地圖,,61,ipa,地圖,,
 g0v_db,阿嬤的雜細車,,129,吳易蓁,土地,,https://www.facebook.com/FlipFlopTheatre?fref=ts
 g0v_db,雨還沒停 - 字幕組與公視農場,,179,YuTin,媒體,,
-g0v_db,零傳媒,,96,tkirby,媒體,,https://g0v.hackpad.com/-0media-B3tCT7FmOVq
+g0v_db,零傳媒,,96,tkirby,媒體,g0v/0media,https://g0v.hackpad.com/-0media-B3tCT7FmOVq
 g0v_db,零時檔案局 0archive,,"657,641,632","chihao,pm5,wenyi",待確認,disinfoRG/0archive.tw,https://0archive.tw/
 g0v_db,零時通關,,57,ETBlue,g0v,,http://hack.g0v.tw/g0v-hackath4n/AidRZhn8kzP
 g0v_db,零食儲備計畫,,161,lololol,政治,,https://g0v.hackpad.com/U4G8f2H9ttF
@@ -636,15 +636,15 @@ g0v_db,黑農松,,445,Terix,農業,,https://drive.google.com/open?id=0B5u8cSzbVq
 g0v_db,🗳️ 連署《勞基法複決公投》🗳️,,522,tmonk,"法律,公投,勞工",,https://g0v.hackpad.tw/ljYZfeJwMex
 g0v_db,（如何不要）秒滅兩萬人？,,321,chewei,"災害,都市",,https://g0v.hackpad.com/lBqSV2OOpIi
 g0v_db,陳東甫老師教學系統開源計畫,,650,seangau,待確認,,https://g0v.hackmd.io/ajSfucZcQLO2_UpBaHMDRg
-g0v_db,數位農民曆,,653,chientai,待確認,,https://g0v.hackmd.io/mO0kN-H_Qtm-9xfDgYWotQ
-g0v_db,線上揪松 & 2D 揪松,,656,ronny,待確認,"g0v/2d-online-chat,g0v/jothon-online-net",https://g0v.hackmd.io/dr66MVRCT4eF8E0WRweQSg
+g0v_db,數位農民曆,,653,chientai,待確認,g0v/food-calender,https://g0v.hackmd.io/mO0kN-H_Qtm-9xfDgYWotQ
+g0v_db,線上揪松 & 2D 揪松,,656,ronny,待確認,"g0v/2d-online-chat,g0v/jothon-online-net,g0v/g0v-intro",https://g0v.hackmd.io/dr66MVRCT4eF8E0WRweQSg
 g0v_db,社群60秒,,662,Isabel,待確認,,
-g0v_db,揪松團影響力報告意見徵詢,,663,Isabel,待確認,,
+g0v_db,揪松團影響力報告意見徵詢,收集社群對 g0v 影響力報告的意見，並推動線上版社會影響力報告。,"663,75025",Isabel,待確認,,
 g0v_db,開放國會,,"664,690,1017,880,976","ronny,Isabel,Claire/ Weichen",待確認,,https://g0v.hackmd.io/@hackpad-importer/B1-gkfoYo87
 g0v_db,[藝術策展] eID 竊盜行動計畫,,666,"clkao,ipa",待確認,,
 g0v_db,地下市長大平台－交通違規檢舉系統,,667,強力蕉,待確認,,
 g0v_db,地方的知識都被藏在這裡了！Wikidata 方志結構化計畫,,673,Allen,待確認,,
-g0v_db,飛行傘計劃 台灣啟動- 一起協助在台港人翱翔,,678,Elley,待確認,,
+g0v_db,飛行傘計劃 台灣啟動- 一起協助在台港人翱翔,,678,Elley,待確認,g0v/hkpwparagliding,
 g0v_db,兼顧隱私的防疫新生活,,680,slc,待確認,,
 g0v_db,開放政大,,681,A-Han,待確認,,
 g0v_db,識字題庫,,682,tmonk,待確認,,
@@ -665,7 +665,7 @@ g0v_db,議見零時差,,708,Ofelia Chen,待確認,,https://drive.google.com/file
 g0v_db,生命、宇宙以及萬事萬物的終極答案？,,709,Fly,待確認,,https://docs.google.com/document/d/1jvRjR7hN9FbsSOr9rv5QMhA5aDOcFlAlXyoFx0FYzEo/edit?usp=sharing
 g0v_db,天空中棲架/數位式救災應用,,710,gavin,待確認,,https://www.facebook.com/groups/101397120502155
 g0v_db,分心衝動好動者聯盟,,713,Fly,待確認,,https://g0v.hackmd.io/@flyo/adhdbody/edit
-g0v_db,混合戰去中心 / 零時防衛部,,714,chihao,待確認,,https://g0v.hackmd.io/m5-ovFA-QEmz8Q6L_A0gXQ
+g0v_db,混合戰去中心 / 零時防衛部,,714,chihao,待確認,"g0v/mnd.g0v.tw,g0v/plaaf-intrusion",https://g0v.hackmd.io/m5-ovFA-QEmz8Q6L_A0gXQ
 g0v_db,掃了再買,,715,虹文,待確認,,https://g0v.hackmd.io/n8powvWjQKiz1mlKcpm-rA
 g0v_db,g0v 揪松團活動：坑主小聚（引導師工作坊）、桐花松,,716,ichieh,待確認,,https://g0v.hackmd.io/@jothon/BJM33QfMd
 g0v_db,政府機關面對政府資訊公開申請的態度與回應性調查,,"717,733",TJ,待確認,,https://g0v.hackmd.io/2iYwwJMATOSFhl22Fh633g?view
@@ -735,7 +735,7 @@ g0v_db,給我 RSS，許你一輩子：ISCN RSS Issuer,,825,宏信,待確認,,htt
 g0v_db,將需要的PHP extensions加入到composer.json裡的require block中,,827,Peter,待確認,bowphp/app,https://github.com/bowphp/app
 g0v_db,Migrating to GitHub Action for CI,,828,Peter,待確認,ar2labs/wiring,https://github.com/ar2labs/wiring
 g0v_db,Improve the Drogon C++ web app framework,,829,marty1885,待確認,drogonframework/drogon,https://docs.google.com/presentation/d/1kj_gP7iezPB1iuVxzbydLnYvjhj09zkGsmAkNMtiZXs/edit?usp=sharing
-g0v_db,OPass,,831,Denny,待確認,CCIP-App/CCIP-Android,https://opass.app/
+g0v_db,OPass,,831,Denny,待確認,"CCIP-App/CCIP-Android,g0v/opass-schedule-to-svg,g0v/sheet2ccip-announcement",https://opass.app/
 g0v_db,Laravel Framework 繁體中文文件翻譯,,832,recca711,待確認,laravel-taiwan/docs,https://github.com/laravel-taiwan/docs/
 g0v_db,moztw.org Firefox 版本資訊翻譯更新 CC0 國台語句庫 + Common Voice 語音庫,,833,Irvin,待確認,,https://hackmd.io/@moztw/firefox-release-notes-101
 g0v_db,COSCUP 志工平台,,834,toomore,待確認,,https://s3.toomore.net/coscup/volunteer/g0v.pdf
@@ -756,7 +756,7 @@ g0v_db,「職」凱瑞你,,851,"鄭渝臻,藍如妤",待確認,,https://hackmd.i
 g0v_db,CiviCue,,852,Zenic,待確認,,https://www.civicue.com
 g0v_db,開源辦公室工具箱編譯計畫,,853,RenWei,待確認,,https://docs.google.com/document/d/1zh9vaNaRlQWUU1Ll_7GiWzhDzuHlljkksUIUxO9y3lw/edit
 g0v_db,歷史影像平台,,"924,923,854,1035","宥伯,水保署與農科院",待確認,,https://drive.google.com/drive/folders/1UXm--eVF0TFAZBc4HbxszPkw5yc-vLWP?usp=sharing
-g0v_db,翻譯社群語彙庫,,855,RSChiang,待確認,,https://g0v.hackmd.io/kXJetmRdTHqEjx3iN7e-Ig
+g0v_db,翻譯社群語彙庫,,855,RSChiang,待確認,g0v/language-portal,https://g0v.hackmd.io/kXJetmRdTHqEjx3iN7e-Ig
 g0v_db,十週年生日趴,,856,mglee,待確認,,https://g0v.hackmd.io/@eaKkAb8HRjOKJ4erd2STnA/10Anni-Party/
 g0v_db,全民辦教育,,857,周樂生,待確認,,https://drive.google.com/drive/folders/1qZbsXtexTKRMC73035EbvF_yPJnDE9UN?usp=sharing
 g0v_db,g0v 成就系統,,"895,877,859",Ronny,待確認,,https://badge.g0v.tw/
@@ -780,7 +780,7 @@ g0v_db,da0 hack & show,,888,豆泥,待確認,,
 g0v_db,da0 learning,,889,雨蒼,待確認,,https://drive.google.com/file/d/1gk9NSuXk-E2cGdoLhyd39mybx06Poili/view
 g0v_db,da0 coordinate,,890,Jiahe,待確認,,
 g0v_db,數位外交行動計畫合作,,892,Peter,待確認,,https://g0v.hackmd.io/@chihao/HJGMzwgYi
-g0v_db,坑主小聚,,"893,908",chewei,待確認,,"1. https://g0v.hackmd.io/@jothon/keng/https%3A%2F%2Fg0v.hackmd.io%2FRBw75TiqReyPd4XBEsnlHw%3Fview%23%25E6%25B4%25BB%25E5%258B%2595%25E6%2588%2590%25E6%259E%259C%25E6%2595%25B4%25E7%2590%2586%25E5%25B7%25A5%25E4%25BD%259C%25E5%258D%2580,2. 雲端資料夾 https://drive.google.com/drive/folders/1WtfAwDeHsjFYjKtNgOaMNq4Hz5BJgKAP?usp=share_link"
+g0v_db,坑主小聚,,"893,908",chewei,待確認,g0v/blupa_digitalize,"1. https://g0v.hackmd.io/@jothon/keng/https%3A%2F%2Fg0v.hackmd.io%2FRBw75TiqReyPd4XBEsnlHw%3Fview%23%25E6%25B4%25BB%25E5%258B%2595%25E6%2588%2590%25E6%259E%259C%25E6%2595%25B4%25E7%2590%2586%25E5%25B7%25A5%25E4%25BD%259C%25E5%258D%2580,2. 雲端資料夾 https://drive.google.com/drive/folders/1WtfAwDeHsjFYjKtNgOaMNq4Hz5BJgKAP?usp=share_link"
 g0v_db,UniCourse,,894,Sky,待確認,,https://discord.gg/aDUjjDf3yZ
 g0v_db,DARTA,,897,HsinYao Wang,待確認,,https://docs.google.com/presentation/d/1_ay61GZaxBGmUavZFcfQpS_gcZHfK1si7JFPUSGzXd0/edit?usp=sharing
 g0v_db,DA0-DeSci,,898,Weiting,待確認,,https://docs.google.com/presentation/d/1htDN9zsRMO9iBXSAyfqKbSzA0bc1i_DCs8urOpIcHjQ/edit?usp=sharing
@@ -795,7 +795,7 @@ g0v_db,咖啡閒談,,911,原味 (其磊) Line：chileipu,待確認,,https://hack
 g0v_db,林茲電子藝術節黑客松,,912,Noah,待確認,,https://g0v.hackmd.io/@da0/Sk59_tiWh
 g0v_db,PTT,,915,Teemo,待確認,,
 g0v_db,OpenLab,,916,ael,待確認,,https://docs.google.com/document/d/1NNUDFu3RKBfCdwcB0Ue74Z2z3h7xjnhwJ1AbWHzhJT8/edit#heading=h.umnh812ileoc
-g0v_db,開放政治獻金2023,,917,Ronny,待確認,,https://g0v.hackmd.io/@SA7CD7VRSp6Fcqw9CaElcQ/ryrT2aQdn/
+g0v_db,開放政治獻金2023,,917,Ronny,待確認,g0v/tw_campaign_finance,https://g0v.hackmd.io/@SA7CD7VRSp6Fcqw9CaElcQ/ryrT2aQdn/
 g0v_db,PrideWatch,,"918,913,991,979",嗡嗡,待確認,,https://g0v.hackmd.io/s/ryxLkgDCbh
 g0v_db,救災民間動員量能地圖,,920,Kazan,待確認,,https://hackmd.io/@KazanV/Sy9Z7vhu3
 g0v_db,開放企業永續資料庫,,"921,958,935",ddio,待確認,,https://g0v.hackmd.io/K_N6QOg1QgC8lMneeJqdEg
@@ -831,7 +831,7 @@ g0v_db,鏈上大松,,970,Stamford,待確認,,
 g0v_db,醬活,,971,fly,待確認,,https://g0v.hackmd.io/@flyo/flyism
 g0v_db,台灣人權促進會,,972,施逸翔,待確認,,https://www.tahr.org.tw/news/3322
 g0v_db,防災習慣養成,,975,卓致遠,待確認,,https://www.notion.so/c534c381f1d24cbf89a2879b399f441f?pvs=4
-g0v_db,韌性松、數位韌性、戰時韌性,,"978,996,998,1038","Irvin,paul",待確認,g0v/digiresi.g0v.tw,https://g0v.hackmd.io/@paulpengtw/DigiResiTh0n-home
+g0v_db,韌性松、數位韌性、戰時韌性,,"978,996,998,1038,74014","Irvin,paul",待確認,g0v/digiresi.g0v.tw,https://g0v.hackmd.io/@paulpengtw/DigiResiTh0n-home
 g0v_db,美好食光,,980,May,待確認,,
 g0v_db,自己的大松自己捐,,981,YI,待確認,,龍年賀詞募集：https://g0v.hackmd.io/@jothon/ry5TjRBhD
 g0v_db,醬活 - 開放、即興、自然地活著,,982,fly,待確認,,https://g0v.hackmd.io/@flyo/flyism
@@ -878,9 +878,9 @@ g0v_db,全能住宅改造王,,1058,智遠,待確認,,https://g0v.hackmd.io/Xwd0l
 g0v_db,The Cone Club,,1060,Caleb,待確認,,https://hackmd.io/DQ8aX1rDT6K3XUOeGgJ-Dg
 g0v_db,網站韌性檢測 Website Resilience Testing,,"1061,1105,1131",Irvin,待確認,irvin/digital-service-resilience,https://g0v.hackmd.io/@irvin/digital-services-resilience/edit
 g0v_db,負責任 AI 使用與開發指南 Responsible AI Guide,,"1063,1086","Isabel,Tiff",待確認,,https://forms.gle/DjpoiYqCQ92FLY579
-g0v_db,"OpenStreetMap, Wikidata 開放內容貢獻",,"1064,1093,1123",Dennis,待確認,,https://wikidata.org
+g0v_db,"OpenStreetMap, Wikidata 開放內容貢獻",,"1064,1093,1123,70018,73018",Dennis,待確認,,https://wikidata.org
 g0v_db,BMPP慢慢學中文：給印尼移工的中文學習工具,,1065,kevin,待確認,,
-g0v_db,OONI 臺灣網路自由觀察,,"1067,1100",Toomore,待確認,,https://docs.google.com/presentation/d/1vonxH016BKVcEgSqZk4PvUVhwscXf1Jz75h24HWDOjc/edit?usp=sharing
+g0v_db,OONI 臺灣網路自由觀察,匿名網路社群 anoni.net 從 OONI 網路觀測延伸到隱私工具推廣與使用情境整理。,"1067,1100,71022,73019",Toomore,待確認,,https://anoni.net/
 g0v_db,台灣高碳排企業ESG魯洨洨,,1068,"Brian,Dawei",待確認,,https://docs.google.com/presentation/d/1wyEjfsCNnevvb0ps0RELY0xCkpan_NEqCoT1B14bf3A/edit?usp=sharing
 g0v_db,轉屋教育：Groundi 高中生的熱情專案平台,,1069,Joanne,待確認,,https://hackmd.io/7qKSM1pRSTGzjxJaZ9q3cA?view
 g0v_db,安全空間如何友善,,1070,"宣蓉,揪松團",待確認,,https://g0v.hackmd.io/KehdQl1sTwyl28AnpPmvvQ?view
@@ -888,10 +888,10 @@ g0v_db,Ukraine Public Interest Journalism Lab & Resistance Projects,,1071,Natali
 g0v_db,長照監控警示系統,,1072,"Peter,Fen",待確認,,https://docs.google.com/presentation/d/1majtto8HjAD50k39PVMDigejxMtGIcph/edit?usp=sharing&ouid=112543524398015585597&rtpof=true&sd=true
 g0v_db,如何避免兩岸戰事？,,1073,游良福,待確認,,https://docs.google.com/presentation/d/1fRoRC5mRMqUldpCE3hL9kKv4SIkjK6iIIE4msQhxGws/edit?usp=sharing
 g0v_db,請支援造冊,,1075,MT,待確認,,https://drive.google.com/file/d/1ff94ncpP_xl3i7YvMxIbLZ84Ad3C1ZQJ/view?usp=drivesdk
-g0v_db,預算資料公開群眾外包,,"1076,1079",Ronny,待確認,,https://g0v.hackmd.io/@jothon/budget/https%3A%2F%2Fg0v.hackmd.io%2F01j1yrIeQ_eEWQhvFI8Gyw%3Fview
+g0v_db,預算資料公開群眾外包,整理各機關預算書，透過 OpenBudget 政府預算查詢平台提供中央與地方預算查詢。,"1076,1079,74013",Ronny,待確認,,https://budget.openfun.app/
 g0v_db,零世代資金池 Generation Zero Vestment,,1077,揪松團,待確認,,https://g0v.hackmd.io/@jothon/20250329-bonus
 g0v_db,違反勞動法令事業單位（雇主）查詢系統大改造,,1078,kiang,待確認,,https://g0v.hackmd.io/@kiang/SJgRKcREa1l
-g0v_db,廢校預警 🚨,,1084,"明錡,chewei",待確認,,https://g0v.hackmd.io/TG6CtrxyRdudWawzTXfPiw?view
+g0v_db,廢校預警 🚨,,1084,"明錡,chewei",待確認,g0v/small_school_renaissance,https://g0v.hackmd.io/TG6CtrxyRdudWawzTXfPiw?view
 g0v_db,g0v 零宇宙護照 Passport to the g0v universe,,1085,RSChiang,待確認,,https://docs.google.com/presentation/d/1Bq5A4hB3ElXDn6GT9ILYvXkPORiTNzXd9JFn9ZV4bHQ/edit?usp=sharing
 g0v_db,零防禦社交工程：資訊落差定標防詐,,"1087,1102","Barry,Ashly",待確認,,https://docs.google.com/presentation/d/1RFmxjubfIaFT_6B6Lo9JqFBNJgZG8ow6davvAgLm82A/edit?slide=id.p1#slide=id.p1
 g0v_db,g0v Slack Archive 訊息迷因產生器,,1088,"SeanGau,Dong",待確認,g0v/g0v-slack-meme-gen,https://g0v.hackmd.io/@SeanGau/Bk8XVE4aJl#/
@@ -918,21 +918,57 @@ g0v_db,AI自動化永續資訊收集-透明足跡,,1119,阿乾,待確認,,https:
 g0v_db,開放政府行動方案公共程式,,1120,Albert,待確認,,https://docs.google.com/presentation/d/14qXxF2DZLUMBdhge58LlFEimPanZDc7r4GAj-3MfdSk/edit?usp=sharing
 g0v_db,g0v 大使計畫,,1121,Sam,待確認,,https://g0v.hackmd.io/@5jPm6t3mSECMQeN0oYLaMA/rJd9j16jlg/edit
 g0v_db,回到未來,,1122,Teemo,待確認,,https://g0v.hackmd.io/@Teemo/Nangang-UTC7
-g0v_db,Panoramax 開源的街景選擇,,1124,土撥鼠,待確認,,
-g0v_db,g0v 南向計畫,,1125,A4,待確認,,https://gdg-kaohsiung.kktix.cc/events/devfest2025scs2025
-g0v_db,即時多語翻譯框架,,1126,SeanGau,待確認,"g0v/realtime_transcribe,g0v/OpenTransLive",https://github.com/g0v/realtime_transcribe
+g0v_db,Panoramax 開源的街景選擇,,"1124,74018",土撥鼠,待確認,,
+g0v_db,g0v 南向計畫,,"1125,70029",A4,待確認,,https://gdg-kaohsiung.kktix.cc/events/devfest2025scs2025
+g0v_db,即時多語翻譯框架,,"1126,70026,71020,72013,73011,74012,75015",SeanGau,待確認,"g0v/realtime_transcribe,g0v/OpenTransLive",https://github.com/g0v/realtime_transcribe
 g0v_db,跨年松,,1127,Dong,待確認,,https://g0v.hackmd.io/iLOgozRcSBCoQ3A_2vf1RQ
 g0v_db,021up,,1128,Huanry 世和,待確認,,https://g0v.hackmd.io/M_OFCm10TvSzEitJdEx5yw
 g0v_db,平方投票平台,,1129,SeanGau,待確認,g0v/quadratic-voting-lite,
 g0v_db,求職守護神,,1130,老鷹,待確認,DeJungTseng/Job_Guardian,https://docs.google.com/presentation/d/1tJsuILEFW6sSOxaA0bejijkcQBimw_kFlXJuu3RMQU4/edit?usp=sharing
 g0v_db,代為介紹海波浪社群與空間,,1133,"海波浪,chewei",待確認,,
 g0v_db,Bond 有備而來,,1134,Tofus,待確認,,https://docs.google.com/presentation/d/1h1-WAiIr-qe3gYNv1O_EGYt7joDErOss/edit?usp=sharing&ouid=117117540953571876315&rtpof=true&sd=true
+g0v_db,推動公民科技生態系辦法研擬,討論如何透過政府資訊與災害資料整合，支持公民科技社群持續運作。,70014,unknown,"公民參與,開放政府,災害",,https://docs.google.com/presentation/d/1nyQJ2fkjiV7rU7Vk4gJ66Dg5v1VBnkuB03lee0mLLRU/edit?slide=id.g3a7a307752a_2_75#slide=id.g3a7a307752a_2_75
+g0v_db,藥品仿單白話文運動,探索如何用 AI 和服務設計把藥品仿單改寫成民眾容易理解的說明。,70015,甘蔗汁小隊,"健康與醫療,AI",,https://www.canva.com/design/DAG1j0HkzAA/UY9A4kiWfqLKrKfMtasdoA/view
+g0v_db,TAK：地圖版的線上共筆,以地圖為共筆介面，讓現場人員共享位置與資訊。,70019,Sean,"地圖,公共安全,工具",,https://hackmd.io/@jX8mBm8IS0q_E1y1kk5ejw/r1QIzYkbZx
+g0v_db,ReSchool,討論校園轉型與校地再利用，整理各地的校地創生案例。,"70020,71026",ReSchool 團隊,"教育,土地",,https://re-school-lyart.vercel.app/
+g0v_db,大台北交通流量模擬,模擬新生高架拆除後，大台北路網的交通流量變化。,70021,JingChi,"交通,工具",aKi-1201/TrafficAssignmentModel-Taipei,https://github.com/aKi-1201/TrafficAssignmentModel-Taipei
+g0v_db,HackIt,由青少年組成的程式社群，透過創作與討論探索青少年自主權。,"70022,75021",HackIt,"社群,教育,兒少",,https://www.hackit.tw/zh-TW
+g0v_db,HePai 合拍,為學習和聲學的學生提供即時偵錯工具，降低取得練習回饋的門檻。,"70023,71017,72018",unknown,"教育,藝術,工具",,https://ai-harmony-assistant-1761199028.netlify.app/
+g0v_db,TaskyVenture 兒童任務管理,讓兒童透過管理日常任務，練習自主安排生活並培養習慣。,70024,unknown,"兒少,教育,工具",,https://docs.google.com/presentation/d/1cWCYlFSFlmJfLtlpC-GSQKfy-VmSqYp1/edit?usp=sharing&ouid=112065467740011171248&rtpof=true&sd=true
+g0v_db,完善與補充實驗教育資源網,整理並補充實驗教育資源，方便學習者查找。,70025,黃浚齊,"教育,資料庫",,https://sch001.g0v.tw/dash/prj/Pn1mBym4QAdtcG3r5hCC9uFFE6nLXq/
+g0v_db,嘉義公民科技社群聚會,籌辦嘉義公民科技社群聚會與鏈結資料文獻臺灣譯本發表會。,70030,chewei,"社群活動,開放文化",,https://g0v.hackmd.io/@jothon/chiayi
+g0v_db,台灣淡水魚3D圖鑑,以 3D 方式典藏台灣淡水魚資料，推廣河溪生態保育。,71015,台灣阿魚,"生態,教育,視覺化",duidae/taiwan-fish-fish-fe,https://taiwan-fish-fish-fe.vercel.app/
+g0v_db,外來種發財網,追蹤外來入侵種移除政策，整理淡水魚與河溪生態資訊。,71016,duidae,"生態,政策,環境",duidae/taiwan-invasive-species-get-rich,https://taiwan-invasive-species-get-rich.vercel.app/
+g0v_db,SITCON 學生計算機年會,由學生籌辦資訊年會，邀請開源社群設攤交流。,71023,SITCON 學生計算機年會,"教育,社群活動",,https://sitcon.org/
+g0v_db,CSCS 公開教材,協作編寫給公民團體使用的資安與數位隱私教材。,71024,CSCS 公民團體資安暨隱私交流計劃,"教育,人權,科技與工具",,https://ocf.tw/p/cscs/
+g0v_db,好連街 GDP｜Good District Path,從街區範圍與道路分級出發，討論人本交通和日常步行路徑。,"72012,73020",chewei,"都市計劃,交通,地圖",,https://g0v.hackmd.io/@chewei/GDP
+g0v_db,Mastodon 與 BBS 轉信橋接,透過 NNTP 在 Mastodon 與 PTT BBS 之間轉送訊息。,72017,Ronny Wang,"社群媒體,科技與工具",,https://g0v.hackmd.io/jrKbN2M1T0C1R22P2jxMzw
+g0v_db,技能導航：解決我們對『未知無能』的恐懼,協助大學生在學分紀錄之外，辨識求職需要的能力和學習缺口。,72021,Fovy 團隊,"教育,勞動",,https://hackmd.io/WzYECTG0RX2LqVUfkxafvw?view
+g0v_db,FtO Seoul 2026,透過首爾面海松，串聯香港、台灣、日本與韓國的公民科技社群。,72022,chihao,"社群活動,公民參與",,https://g0v.hackmd.io/@fto/book/
+g0v_db,JoinIN,研究如何用對話式介面降低公共討論的參與門檻，找出共同意見。,72023,Peter,"公民參與,工具",,https://canva.link/k99tcz0v8z6ef0l
+g0v_db,如何從 OGP 到 TOGP,討論如何將開放政府夥伴關係國際交流的經驗轉化為台灣在地專案。,72024,OGP 開放政府夥伴關係 2025 臺灣國際交流小組,"開放政府,公民參與",,https://drive.google.com/file/d/1sH68-0bnoenDbTTFHoMVgkBt7m_pl9vL/view?usp=sharing
+g0v_db,租屋透明地圖,整理建物與消防資料，讓租屋者透過地圖查找居住安全資訊。,73012,liilee111,"居住,公共安全,地圖",liilee111/tw-rental-transparency-map,https://g0v.hackmd.io/e1mYHwVdS3yeOlYl_c0xeQ?view
+g0v_db,智慧分析中心,運用衛星資料與小型 AI 模型辨識受災區域，協助救災。,73014,unknown,"災害,AI",,https://disaster-segmentation-ai.onrender.com
+g0v_db,適應公司文化平台,協助求職者評估公司文化是否適合自己，減少求職試錯。,73015,unknown,"勞動,工具",,https://canva.link/28ptnnaqdsugfuv
+g0v_db,Check-my-NDcareer,透過 AI 探索神經多樣性與職涯選擇。,73016,unknown,"勞動,AI",,
+g0v_db,School escape project,以互動體驗探索實驗教育。,73021,unknown,教育,,https://docs.google.com/document/d/1bO9jEfvAoxO6ZLayRdUvJdq9AVHqg7RQe4HiVU3uB9E/edit?usp=sharing
+g0v_db,Kairos,透過 AI 蒐集與分析台灣各地的創業和商業機會。,73023,unknown,"經濟,AI",,https://notebooklm.google.com/notebook/f614942d-8f99-4f1b-80c5-a38994816e02
+g0v_db,Misheng 謎生,為實境解謎設計的開源開發工具，讓創作者把地方知識融入遊戲。,74017,Dong,"遊戲,科技與工具",,https://laiki.cc/@Dong/misheng
+g0v_db,Social Hack Day,由 Code for Japan 舉辦的公民科技協作活動。,74025,Code for Japan,"黑客松,公民參與",,https://code4japan-community.notion.site/Social-Hack-Day-1dc02424b1c943c08d6f61a0a929b029
+g0v_db,永續韌性縣市實踐對策大亂鬥,討論各縣市在 2027 至 2030 年間落實永續與韌性政策的做法。,75012,chewei,"政策,環境,地圖",,https://g0v.hackmd.io/@chewei/city
+g0v_db,DMAT 表單 AI-ready development data,整理災難醫療表單與資料，支援 AI 資訊整合和動態指揮。,75013,Teemo,"災害,醫療,AI",,https://hackmd.io/@ddqq7/20260926
+g0v_db,安全大聯盟－防災士人才管理平台,建立防災士人才網絡，支援災前預防、災時動員及災後修復。,75014,嵐澄創藝,"災害,公共安全",,https://docs.google.com/presentation/d/1FJoCkUXOrlfpPA7PRkWiMr3L7r1xiNU_/edit?usp=sharing&ouid=103664341715723596941&rtpof=true&sd=true
+g0v_db,法國暴動研究與改進理念,以法國暴動為題，討論民主參與和政府與人民如何建立共識。,75016,KaiLin,"社會議題,民主參與",,https://docs.google.com/presentation/d/1u15izN1uVJMAaloflqXLA8GXkWTrcTYrzgAcZjDTCDU/edit?usp=sharing
+g0v_db,群體諧振子提取功的方法,探討群體諧振子、材料邊界響應與發電機構想。,75017,KaiLin,能源,,https://docs.google.com/presentation/d/1TBEiP4O3awibBm8Nvl72QUD9bRDS568SmKWZ3TgCm60/edit?usp=sharing
+g0v_db,g0v Summer Camp,規劃以數位韌性為主題的營隊，讓學員討論科技與社會的關係。,75018,Fearnot,"教育,社群活動",,
+g0v_db,CommuTag 2.0,重啟開源群眾標記工具，讓社群共同標註地理資訊，建立開放資料集。,75019,Dong,"地圖,開放資料,工具",aga3134/CommuTag,https://commutag.com
+g0v_db,Cool Map 臺灣吸血鬼地圖,整合建物、樹蔭、騎樓、路燈和雨量等資料，依天氣與時段規劃步行路線。,75022,Cool Map 臺大資管系學生團隊,"地圖,交通,開放資料",,https://coolmap.tw/
 github,政府網站 RSS 彙整,,,g0v,開放資料,g0v/govfeeds,https://github.com/g0v/govfeeds
 github,政府網站資料擷取器 g0vre,,,g0v,"開放資料,工具",g0v/g0vre,https://github.com/g0v/g0vre
 github,立法院中英雙語詞彙對照表,,,g0v,"國會,語言",g0v/ly-glossary,https://github.com/g0v/ly-glossary
 github,臺灣歷史地理資料 twhgis,,,g0v,"歷史,地圖",g0v/twhgis,https://github.com/g0v/twhgis
 github,常用國字標準字體筆畫資料,,,g0v,"語言,教育","g0v/zh-stroke-data,g0v/react-zh-stroker",https://github.com/g0v/zh-stroke-data
-github,實價登錄房地價格視覺化,,,g0v,"居住,視覺化",g0v/realprice,https://github.com/g0v/realprice
+github,實價登錄房地價格視覺化,,,g0v,"居住,視覺化","g0v/realprice,g0v/lvr.land.moi",https://github.com/g0v/realprice
 github,政府資料定時備份 Magic Mirror,,,g0v,"開放資料,備份",g0v/magic-mirror,https://github.com/g0v/magic-mirror
 github,IRC 活動統計,,,g0v,"社群,統計",g0v/ircstat,https://github.com/g0v/ircstat
 github,PDF 切字工具,,,g0v,"文字,工具",g0v/pdf-text-cutter,https://github.com/g0v/pdf-text-cutter
@@ -950,7 +986,7 @@ github,農業開放資料與專案整理,,,g0v,"農業,開放資料",g0v/awesome
 github,國語注音符號手冊,,,g0v,"語言,教育",g0v/bopomofo-standard-gitbook,https://github.com/g0v/bopomofo-standard-gitbook
 github,重訂標點符號手冊,,,g0v,"語言,教育",g0v/punctuation-standard-gitbook,https://github.com/g0v/punctuation-standard-gitbook
 github,Awesome g0v,,,g0v,"g0v,開放資料",g0v/awesome-g0v,https://github.com/g0v/awesome-g0v
-github,OneButton,,,g0v,工具,"g0v/OneButton,g0v/OneButton-server-js",https://github.com/g0v/OneButton
+github,OneButton,,,g0v,工具,"g0v/OneButton,g0v/OneButton-server-js,g0v/fto-onebutton",https://github.com/g0v/OneButton
 github,g0v.json 專案規格與編輯器,,,g0v,"g0v基礎建設,工具","g0v/g0v.json,g0v/editor",https://github.com/g0v/g0v.json
 github,揪松團電子報投稿平台,,,g0v,"g0v,媒體",g0v/submit,https://github.com/g0v/submit
 github,BeSafe 災害警示公開資料,,,g0v,"災害,開放資料",g0v/beSafe,https://g0v.github.io/beSafe/
@@ -975,8 +1011,126 @@ github,放輕松 rand0mthon,,,g0v,"黑客松,社群活動",g0v/rand0mthon,https:
 github,概念定義小幫手,,,g0v,工具,g0v/idea-coshare,https://idea-coshare.netlify.app/
 github,揪松團 NPO Hub 門鈴,,,g0v,g0v基礎建設,g0v/jothon-doorbell,https://g0v.github.io/jothon-doorbell/
 github,g0v 大松知識庫,,,g0v,"黑客松,資料庫",g0v/g0v-hackathon-manual,https://github.com/g0v/g0v-hackathon-manual
-github,Civic Talk,,,g0v,公民參與,g0v/civic-talk-hono,https://civic.vtaiwan.tw
+github,Civic Talk,,"73017,74022,75020",g0v,公民參與,g0v/civic-talk-hono,https://civic.vtaiwan.tw
 github,事實查核 API,,,g0v,"事實查核,工具","g0v/fact-check-api,g0v/fact-check-core",https://check.vtaiwan.tw
-github,AI Monday,,,g0v,"AI,社群活動",g0v/AI-Monday,https://g0v.github.io/AI-Monday/
+github,AI Monday,,74015,g0v,"AI,社群活動",g0v/AI-Monday,https://g0v.github.io/AI-Monday/
 github,g0v 社群行事曆,,,g0v,"社群活動,g0v",g0v/community-calendar,https://g0v.github.io/community-calendar/
-github,台灣公民科技專案資料庫,,,g0v,"開放資料,資料庫",g0v/civictech-tw-data,https://data.civictech.tw
+github,台灣公民科技專案資料庫,,"71021,72016,73013,74016",g0v,"開放資料,資料庫",g0v/civictech-tw-data,https://data.civictech.tw
+github,立法院委員會成員名單,從立法院網站整理各委員會的委員名單。,,g0v,"國會,開放資料",g0v/ly-committee,https://github.com/g0v/ly-committee
+github,立委表決結果產生器 ly-vote,將立委在個別議案的表決結果繪成圖表。,,"clkao,tkirby","國會,投票,視覺化",g0v/ly-vote,https://github.com/g0v/ly-vote
+github,twlaw 台灣法規資料,將法條、修法歷程及法案進度整理成 JSON。,,victorhsieh,"法律,開放資料",g0v/twlaw,https://github.com/g0v/twlaw
+github,Encoding Mashup 字碼查詢,協助查找文字對應的 Unicode 編碼。,,"favonia,MnO2,miaout17","語言,工具",g0v/encoding-mashup-server,https://github.com/g0v/encoding-mashup-server
+github,Code for Welfare,以社會福利為主題的早期開發專案。,,g0v,"福利,科技與工具",g0v/codeforwelfare,https://github.com/g0v/codeforwelfare
+github,政府關鍵字,從立法院公報擷取指定人物的發言，分析用詞。,,g0v,"國會,文字",g0v/g0vkeyword,https://github.com/g0v/g0vkeyword
+github,立法院網站輔助擴充套件,改善立法院網站操作體驗的 Chrome 擴充套件。,,clkao,"國會,工具",g0v/ly-crx,https://github.com/g0v/ly-crx
+github,中華郵政郵遞區號資料,整理郵局公布的郵遞區號檔案與格式轉換流程。,,gugod,"開放資料,生活",g0v/p0st-data,https://github.com/g0v/p0st-data
+github,綠盟選區立委與核電立場,依所在地或選區查詢立委與核電議題的關係，提供聯絡立委的介面。,,"ETBlue,ttcat","國會,能源,公民參與","g0v/gcaa-legislator-vs-nuke-ui-design,g0v/callnow",https://github.com/g0v/gcaa-legislator-vs-nuke-ui-design
+github,拒絕網路審查 Stop Taiwan SOPA,以行動網站與 HTTP 451 抗議頁面表達對網路封鎖的反對。,,g0v,"人權,抗審查","g0v/TW-ERROR-451-PAGE,g0v/stop-taiwan-sopa",https://github.com/g0v/TW-ERROR-451-PAGE
+github,世界奇觀 WorldWonder,把社群共用資料整理成圖結構，並模擬圖形資料服務。,,"littleq0903,snowmantw,hychen","g0v基礎建設,資料庫","g0v/ww-simulation,g0v/worldwonder",https://github.com/g0v/ww-simulation
+github,Issue Aspect 議題觀點對照,以兩岸服務貿易協定為例，並列議題的正反觀點。,,g0v,"政策,公民參與",g0v/issue-aspect,https://github.com/g0v/issue-aspect
+github,台灣重要事件紀錄,依年份使用純文字檔記錄台灣的重要事件。,,g0v,"歷史,紀錄",g0v/TW-history,https://github.com/g0v/TW-history
+github,格納庫 Kakunoko,從文件中合併相鄰文字、辨識段落並分析表格位置。,,virus-warnning,"文字,工具",g0v/kakunoko,https://github.com/g0v/kakunoko
+github,README 文件轉網頁工具,將 Markdown、純文字與 JSON 檔案呈現為網頁。,,g0v,"文字,工具",g0v/readme,https://github.com/g0v/readme
+github,監察院資料擷取工具,將監察院網站上的資料轉為機器可讀格式。,,g0v,"政府運作,監督,開放資料",g0v/TWControlYuanData,https://github.com/g0v/TWControlYuanData
+github,Hanconvert 中文編碼轉換服務,透過代理服務轉換 Big5 與 UTF-8 編碼。,,gugod,"語言,工具",g0v/hanconvert,https://github.com/g0v/hanconvert
+github,原能會核電與輻射資料處理,解析核電機組狀態與各地輻射偵測值。,,gugod,"能源,環境,開放資料",g0v/aec-process,https://github.com/g0v/aec-process
+github,URLShot 網頁截圖服務,將網址指向的頁面轉成圖片。,,gugod,"工具,備份",g0v/urlshot,https://github.com/g0v/urlshot
+github,總統府公報與行程資料,整理總統府公報並將每日行程轉成行事曆格式。,,louisom,"政府運作,開放資料",g0v/president-process,https://github.com/g0v/president-process
+github,News Planet 新聞星球,彙整資本額五億元以下媒體的報導，方便讀者瀏覽。,,jimyhuang,"媒體,新聞",g0v/newsplanet,https://github.com/g0v/newsplanet
+github,GrabeJS 網頁擷取工具,使用 PhantomJS 載入網頁並擷取畫面與 HTML。,,jimyhuang,"工具,備份",g0v/grabejs,https://github.com/g0v/grabejs
+github,g0v 文化部,g0v 文化部的早期專案紀錄。,,g0v,"g0v,社群",g0v/moc,https://github.com/g0v/moc
+github,Semantic UI 實驗場,以 Jade 樣板測試 Semantic UI 網頁元件。,,ETBlue,科技與工具,g0v/semantic-ui-experiment,https://github.com/g0v/semantic-ui-experiment
+github,3du.tw 入口頁,3du.tw 網站的入口與網域設定。,,g0v,g0v基礎建設,g0v/3du.tw,https://github.com/g0v/3du.tw
+github,法案別名與關鍵字對照表,整理提案編號與社會通用名稱，讓使用者能用熟悉的詞搜尋法案。,,yhsiang,"國會,法律,開放資料",g0v/bill-nicknames,https://github.com/g0v/bill-nicknames
+github,環保署開放資料整理,整理環保署資料與地號，產生 GeoJSON。,,pm5,"環境,開放資料,地圖",g0v/epa-data,https://github.com/g0v/epa-data
+github,g0vis 社群視覺化,以圖表呈現 g0v 社群資料。,,zbryikt,"g0v,視覺化",g0v/g0vis,https://github.com/g0v/g0vis
+github,Posland 地址與地號座標查詢,從台灣地址或地號查詢經緯度。,,jimyhuang,"土地,地政,地圖",g0v/posland,https://github.com/g0v/posland
+github,URL Normalizer 網址正規化,整理網址中的追蹤參數與不同寫法。,,ronnywang,工具,g0v/url-normalizer.js,https://github.com/g0v/url-normalizer.js
+github,meta.g0v.tw 專案資料彙整,依專案清單蒐集各專案的描述資料。,,g0v,"g0v基礎建設,資料庫",g0v/meta.g0v.tw,https://github.com/g0v/meta.g0v.tw
+github,iPad Air 保護殼選擇指南,選購 iPad Air 保護殼的早期專案構想。,,g0v,"生活,工具",g0v/ipad-air-case-selector,https://github.com/g0v/ipad-air-case-selector
+github,AQX 空氣品質資料轉送工具,將空氣品質測站資料送入 Graphite 時間序列資料庫。,,gugod,"空汙,環境,工具",g0v/aqx-graphite,https://github.com/g0v/aqx-graphite
+github,g0v 網頁應用程式產生器,使用 Yeoman 建立 g0v 網頁專案骨架。,,g0v,"g0v基礎建設,工具",g0v/generator-g0v-webapp,https://github.com/g0v/generator-g0v-webapp
+github,沃草 We the People,沃草捐出的 wethepeople.tw 網站原始碼。,,沃草,"公民參與,民主參與",g0v/askkk,https://github.com/g0v/askkk
+github,g0v IRC 聊天機器人,利用 Hubot 提供 IRC 頻道機器人功能。,,youchenlee,"g0v基礎建設,社群",g0v/b0t-hubot,https://github.com/g0v/b0t-hubot
+github,g0villa 網站導覽元件,將 Tabzilla 導覽元件用於 g0v 網站。,,g0v,"g0v基礎建設,工具",g0v/g0villa,https://github.com/g0v/g0villa
+github,零時廣場 g0v.today,零時廣場網站的前端原始碼。,,ETBlue,"社群,公民參與",g0v/g0v.today,https://github.com/g0v/g0v.today
+github,網頁異動推播工具,比對網頁 HTML 內容，在頁面變更時發送推文。,,gugod,"媒體,監督,工具",g0v/tweet-html-diff,https://github.com/g0v/tweet-html-diff
+github,We are g0v 封面產生器,製作可用於 Facebook 的 g0v 封面圖片。,,yhsiang,"g0v,社群媒體,工具",g0v/we-are-g0v,https://github.com/g0v/we-are-g0v
+github,Hackpad 自動備份,使用 Sikuli 定時備份指定的 Hackpad 共筆。,,g0v,"備份,工具",g0v/restore,https://github.com/g0v/restore
+github,服貿公聽會資料 API,提供服貿公聽會的資料介面。,,jessy1092,"國會,公民參與,開放資料",g0v/LetsFuMouAPI,https://github.com/g0v/LetsFuMouAPI
+github,g0v.io 佔領現場網路入口,提供佔領區域內外使用者的網路登入入口。,,g0v,"社會參與,科技與工具",g0v/g0v.io,https://github.com/g0v/g0v.io
+github,貼紙的故事 Sticker Story,記錄筆電上每張貼紙背後的社群故事。,,g0v,"社群,紀錄",g0v/sticker-story,https://github.com/g0v/sticker-story
+github,iPad 直播教學,說明如何以 iPad、行動網路及 Ustream 搭建直播環境。,,g0v,"媒體,教育",g0v/live_teach,https://github.com/g0v/live_teach
+github,G0cr 文字辨識工具,g0vcaptcha 的文字辨識開發專案。,,gugod,"文字,工具",g0v/g0vcaptcha,https://github.com/g0v/g0vcaptcha
+github,前端網頁示範,提供簡易的 HTML 與樣式範例。,,g0v,"教育,科技與工具",g0v/front-end-demo,https://github.com/g0v/front-end-demo
+github,2010 村里長選舉資料,整理中選會公布的村里長候選人與得票數。,,zbryikt,"選舉,開放資料",g0v/election-village,https://github.com/g0v/election-village
+github,中選會投票地點資料,依行政區整理中選會的地點資料。,,g0v,"選舉,地圖",g0v/cec,https://github.com/g0v/cec
+github,2014 全台投開票所,彙整 2014 年各投開票所的名稱與地址。,,g0v,"選舉,地圖,開放資料",g0v/poll,https://github.com/g0v/poll
+github,Facebook 轉存 Parse,Facebook 與 Parse 資料轉存實驗。,,g0v,"社群媒體,工具",g0v/facebook2parse,https://github.com/g0v/facebook2parse
+github,Slap,此程式庫僅見授權檔，尚無公開功能說明。,,g0v,科技與工具,g0v/slap,https://github.com/g0v/slap
+github,中選會選舉公報 PDF 處理,處理選舉公報 PDF，整理文字辨識結果。,,gugod,"選舉,文字,工具",g0v/process-bulletin-cec-pdf,https://github.com/g0v/process-bulletin-cec-pdf
+github,意見排序工具,讓參與者對陳述句排序，整理意見的優先順序。,,g0v,"公民參與,工具",g0v/ask-sorting-statements,https://github.com/g0v/ask-sorting-statements
+github,康熙字典與萌典引用變遷,比較康熙字典與萌典中的引用資料。,,g0v,"語言,文典,歷史",g0v/citation_transition,https://github.com/g0v/citation_transition
+github,八仙塵爆傷者開放資料查詢,整理傷者資訊、血庫存量及家屬照護資源。,,g0v,"災害,醫療,開放資料",g0v/color,https://github.com/g0v/color
+github,血液庫存資料介面,從血液基金會取得血液庫存資訊。,,yurenju,"健康與醫療,開放資料",g0v/blood,https://github.com/g0v/blood
+github,漢字按需組字工具,依表達式產生中日韓表意文字。,,g0v,"語言,工具",g0v/ideograph-on-demand,https://github.com/g0v/ideograph-on-demand
+github,Nowin 核心函式庫,提供 Nowin 各子專案共用的資料模型與函式庫。,,fangpenlin,"科技與工具,資料庫",g0v/nowin_core,https://github.com/g0v/nowin_core
+github,治癒魔法 bMagic,顯示各地血庫存量，並在庫存偏低時提醒民眾捐血。,,g0v,"健康與醫療,公益",g0v/bMagic,https://github.com/g0v/bMagic
+github,台電圖號座標轉換,將台電電力座標轉換為經緯度的 Android 應用程式。,,fangpenlin,"地圖,工具",g0v/powergrid,https://github.com/g0v/powergrid
+github,狗問名客博資料集,將徐兆泉提供的客語文件整理成 CSV、TSV 與 JSON。,,audreyt,"語言,開放資料",g0v/moedict-data-gieumunmiang,https://github.com/g0v/moedict-data-gieumunmiang
+github,g0v 介面設計協作,提供設計師提出介面草圖與設計需求的協作空間。,,g0v,"g0v基礎建設,社群",g0v/ui,https://github.com/g0v/ui
+github,災民證,協助避難處所發放和辨識附有條碼的臨時證件。,,yutin1987,"災害,福利,工具",g0v/shelter,https://github.com/g0v/shelter
+github,Potluckmap 協作地圖,利用 OpenStreetMap 建立多人共同編輯的地圖。,,ckhung,"地圖,社群",g0v/potluckmap,https://github.com/g0v/potluckmap
+github,政府標案建置參考資料,收錄政府網站建置標案的建議書徵求文件。,,g0v,"政府採購,政府運作",g0v/g0v-tender-builder,https://github.com/g0v/g0v-tender-builder
+github,React Native 範例,React Native 專案開發範例。,,g0v,"教育,科技與工具",g0v/react-native-sample,https://github.com/g0v/react-native-sample
+github,g0v 程式庫清單 repo-info,整合 g0v 組織及社群成員維護的程式庫清單。,,JmeHsieh,"g0v基礎建設,開放資料",g0v/repo-info,https://github.com/g0v/repo-info
+github,g0v Slack 機器人,示範 Slack 機器人連線與使用者資訊查詢。,,yutin1987,"社群,工具",g0v/slack-bot,https://github.com/g0v/slack-bot
+github,Pads2foldrs,從 g0v Hackpad 共筆中擷取 Hackfoldr 連結。,,JmeHsieh,"g0v基礎建設,工具",g0v/pads2foldrs,https://github.com/g0v/pads2foldrs
+github,g0v 網域管理,維護 g0v 相關網域的設定。,,ronnywang,g0v基礎建設,g0v/domain,https://github.com/g0v/domain
+github,React Native Scanbot,在 React Native 應用程式中整合 Scanbot 掃描功能。,,g0v,"工具,科技與工具",g0v/react-native-scanbot,https://github.com/g0v/react-native-scanbot
+github,Hack Your Own Body,收錄運動訓練相關資料。,,g0v,"健康,工具",g0v/hyob,https://github.com/g0v/hyob
+github,機器大使 Ambassador,協助 g0v 大使與參與者追蹤各專案的進展。,,caasi,"社群,g0v基礎建設",g0v/ambassador,https://github.com/g0v/ambassador
+github,React Native Studio,React Native Studio 初始專案，尚無完整功能說明。,,g0v,科技與工具,g0v/react-native-studio,https://github.com/g0v/react-native-studio
+github,GGV,記錄 GGV 專案及其 GitHub 組織入口。,,g0v,社群,g0v/ggv,https://github.com/g0v/ggv
+github,大松問卷分析工具,整理大松問卷資料並產生統計結果。,,g0v,"黑客松,統計,工具",g0v/hackathon-questionnaire,https://github.com/g0v/hackathon-questionnaire
+github,Merityuan 勞基法修法紀錄,記錄 2018 年 1 月 10 日三讀通過的勞基法修正案。,,yutin1987,"勞工,法律,國會",g0v/merityuan,https://github.com/g0v/merityuan
+github,中選會選舉統計,彙整選舉資料並計算未獲代表的選票比例。,,gugod,"選舉,統計",g0v/cec-stats,https://github.com/g0v/cec-stats
+github,Democracy Common 政治人物資料,整理政治人物資料並透過機器人協作更新 Wikidata。,,thewayiam,"政治,開放資料",g0v/democracy_common,https://github.com/g0v/democracy_common
+github,講臺語當著時,公開整理台語節目內容與文字稿。,,g0v,"語言,媒體,開放資料",g0v/kong2_tai5gi2_tng1_tioh8si5,https://github.com/g0v/kong2_tai5gi2_tng1_tioh8si5
+github,DipSpace,程式庫保留初始設定及授權檔，未說明專案用途。,,g0v,科技與工具,g0v/DipSpace,https://github.com/g0v/DipSpace
+github,g0v 專案名錄,列出專案介紹、Slack 頻道、文件與程式庫連結。,,yutin1987,"社群,資料庫",g0v/projects,https://github.com/g0v/projects
+github,普悠瑪列車事故資料,整理 2018 年 10 月 21 日普悠瑪事故的衛福部公開資料。,,kevinjcliao,"交通,公共安全,開放資料",g0v/1021puyuma,https://github.com/g0v/1021puyuma
+github,婚姻平權志工排班,提供支持婚姻平權的街頭宣傳志工報名與排班功能。,,kevinjcliao,"性別平權,人權,社會參與",g0v/for-marriage-equality,https://github.com/g0v/for-marriage-equality
+github,2018 全國性公民投票,整理公投議題、民眾立場選擇與各地投票結果。,,yutin1987,"公投,投票,視覺化","g0v/referendum,g0v/referendum_report",https://github.com/g0v/referendum
+github,g0v 網站共用素材,存放 g0v 網站使用的圖示等靜態素材。,,g0v,g0v基礎建設,g0v/assets,https://github.com/g0v/assets
+github,選舉日倒數機器人,透過 Twitter 發布選舉倒數訊息。,,gugod,"選舉,社群媒體",g0v/election-day-bot,https://github.com/g0v/election-day-bot
+github,BattleDash 獎助金與黑客松儀表板,彙整獎助金及黑客松專案資訊。,,zbryikt,"黑客松,視覺化",g0v/battledash,https://github.com/g0v/battledash
+github,台灣女性運動時間軸,從國立臺灣歷史博物館的婦女史資料整理事件年表。,,g0v,"性別平權,歷史",g0v/feminist-timeline,https://github.com/g0v/feminist-timeline
+github,g0v 研究論文集,收錄以 g0v 社群為研究對象的學術論文。,,g0v,"g0v,知識,社群",g0v/papers,https://github.com/g0v/papers
+github,Tor 容器部署,提供 Tor 的 Docker 與 Kubernetes 部署設定。,,g0v,"抗審查,科技與工具",g0v/docker-tor,https://github.com/g0v/docker-tor
+github,Libot,包含 LINE 聊天室訊息分析工具。,,chenjiunhan,"社群媒體,工具",g0v/libot,https://github.com/g0v/libot
+github,g0v GitHub 協作規範 Nobody,提供 g0v GitHub 使用規範的共筆入口。,,g0v,"g0v基礎建設,社群",g0v/nobody,https://github.com/g0v/nobody
+github,Contribar 貢獻者列表,在網頁上展示主要貢獻者、工程師與協力社群。,,zbryikt,"社群,工具",g0v/contribar,https://github.com/g0v/contribar
+github,Logbot 聊天紀錄匯出,匯出 logbot.g0v.tw 的聊天紀錄。,,kiang,"備份,社群",g0v/logbot-logs,https://github.com/g0v/logbot-logs
+github,揪己家 Jo Jitsi Plus,將 Jitsi 會議畫面分流，供不同觀眾觀看。,,"ronnywang,SeanGau","社群活動,工具",g0v/jitsi-screen,https://github.com/g0v/jitsi-screen
+github,g0v 捐款提示器,顯示捐款資訊，並依金額提供提示音效。,,"SeanGau,ronnywang","公益,工具",g0v/donate-checker,https://github.com/g0v/donate-checker
+github,EtherCalc 快取服務,為 EtherCalc 試算表提供快取。,,ronnywang,"工具,g0v基礎建設",g0v/ethercalc-cache,https://github.com/g0v/ethercalc-cache
+github,Good First Task,以新手任務為名的專案，程式庫尚未提供任務清單。,,g0v,社群,g0v/good-first-task,https://github.com/g0v/good-first-task
+github,Slack 匯出資料整理工具,精簡 Slack 匯出檔案中的使用者資料欄位。,,ronnywang,"社群,工具",g0v/slack-export-cleaner,https://github.com/g0v/slack-export-cleaner
+github,g0v 大松提案字幕集,依屆次整理大松提案影片的字幕檔。,,ronnywang,"黑客松,文字,紀錄",g0v/g0v-proposal-text,https://github.com/g0v/g0v-proposal-text
+github,QueryMap 地圖查詢,依經緯度查詢地圖與土地資訊。,,ronnywang,"地圖,土地,工具",g0v/querymap,https://github.com/g0v/querymap
+github,民防共筆整理,收集與整理 HackMD 上的民防資料。,,ronnywang,"公共安全,工具",g0v/civil-defense-hackmd,https://github.com/g0v/civil-defense-hackmd
+github,DevSecOps300,整理軟體開發、安全與維運流程的實務指南。,,y12studio,"科技與工具,教育",g0v/devsecops300,https://github.com/g0v/devsecops300
+github,非營利組織聊天助手,整理非營利組織聊天助手使用的指令與 API 說明。,,paulpengtw,"公益,AI",g0v/nonprofit-helper-chat-instruction,https://github.com/g0v/nonprofit-helper-chat-instruction
+github,g0v 短網址服務,以 s.g0v.tw 提供短網址轉址服務。,,ronnywang,"g0v基礎建設,工具",g0v/s.g0v.tw,https://github.com/g0v/s.g0v.tw
+github,g0v API,提供 g0v 社群與 HackMD 標籤等資料介面。,,ronnywang,"g0v基礎建設,開放資料",g0v/api.g0v.tw,https://github.com/g0v/api.g0v.tw
+github,台灣防災地圖,按縣市、鄉鎮與村里瀏覽防災地圖。,,ronnywang,"災害,公共安全,地圖",g0v/evacuation-map-viewer,https://github.com/g0v/evacuation-map-viewer
+github,開放政府夥伴關係承諾事項卡片,整理 OGP 承諾事項、分類與翻譯，產生可列印的卡片。,,SeanGau,"開放政府,開放資料",g0v/ogp-commitments,https://github.com/g0v/ogp-commitments
+github,Hackfoldr 轉 HackMD 書本模式,將 Hackfoldr 清單轉成 HackMD 書本模式語法。,,ronnywang,"工具,社群",g0v/hf2hm,https://github.com/g0v/hf2hm
+github,外宣標記器,在 Chrome 和 Firefox 的搜尋結果中標記可能的外宣內容。,,bestian,"媒體,資訊戰,工具",g0v/alarm,https://github.com/g0v/alarm
+github,普發現金網站辨識提醒,提醒誤入 10000.g0v.tw 的使用者辨識政府普發現金網站。,,ronnywang,"公共安全,政府運作",g0v/10000.g0v.tw,https://github.com/g0v/10000.g0v.tw
+github,OpenCC 繁簡轉換服務,將輸入文字轉成繁體中文，提供與 OpenAI 相容的 API。,,g0v,"文字,語言,工具",g0v/opencc-transformation,https://github.com/g0v/opencc-transformation
+github,憲法判決影響視覺化,呈現憲法判決對受判決人監禁年數的影響。,,clkao,"法律,人權,視覺化",g0v/consviz,https://github.com/g0v/consviz
+github,Markdown 文件合併工具,將同一目錄下的多份 Markdown 文件合併成一份。,,bestian,"文字,工具",g0v/md-concat,https://github.com/g0v/md-concat
+github,民主富二代補課小站,整理台灣民主發展與轉型正義相關的書籍和影音。,,ipa,"轉型正義,歷史,媒體",g0v/booko,https://github.com/g0v/booko
+github,g0v 大松資料庫,依提案人、屆次或關鍵字查詢歷屆大松提案、短講與成果報告。,,ronnywang,"黑客松,資料庫",g0v/g0v-database,https://github.com/g0v/g0v-database

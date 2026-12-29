@@ -1,46 +1,56 @@
+import {languages} from '../locale.mjs';
+import {tr} from '../i18n';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import GitHub from '@material-ui/icons/GitHub';
+import Language from '@material-ui/icons/Language';
+import ExpandMore from '@material-ui/icons/ExpandMore';
 import Search from '@material-ui/icons/Search';
 import Publication from './Publication';
 
 export const paths = ['projects','resources/proposals','resources/notes','resources/repositories','people'];
-export const categories = en => en ? ['Projects','Proposals','Notes','GitHub','People'] :
-  ['專案','提案','共筆','程式庫','參與者'];
+export const categories = () => [tr('專案','Projects'),tr('提案','Proposals'),tr('共筆','Notes'),tr('程式庫','GitHub'),tr('參與者','People')];
 
 export function Footer() {
   const {i18n} = useTranslation();
-  const en = i18n.language==='en-US';
+  const lang = i18n.language;
   return <footer>
-    <a href="/about/">{en?'About & open data':'關於與開放資料'}</a>
-    <a href="/resources/notes/?archive=unassigned">{en?'Help organize':'協助整理'}</a>
-    <a href="https://g0v.tw/">{en?'About g0v':'關於 g0v'}</a>
-    <Publication en={en}/>
+    <a href="/about/">{tr('關於與開放資料','About & open data')}</a>
+    <a href="/resources/notes/?archive=unassigned">{tr('協助整理','Help organize')}</a>
+    <a href="https://g0v.tw/">{tr('關於 g0v','About g0v')}</a>
+    <Publication lang={lang}/>
   </footer>;
 }
 
 export default function Header() {
   const {i18n} = useTranslation();
-  const en = i18n.language==='en-US';
-  function switchLanguage() {
-    const lang = en ? 'zh-TW' : 'en-US';
+  const section = location.pathname.startsWith('/proposals/') ? 'resources' : location.pathname.split('/')[1];
+  function switchLanguage(event) {
+    const lang = event.target.value;
     localStorage.setItem('language',lang);
     i18n.changeLanguage(lang);
   }
   const links = <>
     {['projects','people','resources/proposals'].map((path,i)=>
-      <a key={path} href={'/'+path+'/'} aria-current={location.pathname.startsWith('/'+path.split('/')[0]+'/')?'page':undefined}>
-        {(en?['Projects','People','Resources']:['專案','參與者','社群資源'])[i]}</a>)}
-    <button onClick={switchLanguage}>{en?'中文':'English'}</button>
+      <a key={path} href={'/'+path+'/'} aria-current={section===path.split('/')[0]?'page':undefined}>
+        {[tr('專案','Projects'),tr('參與者','People'),tr('社群資源','Resources')][i]}</a>)}
+    <span className="language-picker" title={languages[i18n.language]}>
+      <Language fontSize="small"/>
+      <span aria-hidden="true">{i18n.language.split('-')[0].toUpperCase()}</span>
+      <ExpandMore fontSize="small"/>
+      <select aria-label={tr('語言','Language')} value={i18n.language} onChange={switchLanguage}>
+        {Object.entries(languages).map(([code,label])=><option key={code} value={code} lang={code}>{label}</option>)}
+      </select>
+    </span>
     <a aria-label="GitHub" href="https://github.com/chunyenHuang/awesome-g0v-projects"><GitHub/></a>
   </>;
   return <header><div className="wrap">
     <a className="brand" href="/"><img src="/g0v.svg" alt="g0v" width="74" height="31"/> Awesome Projects</a>
     <nav className="site-nav">
-      <a href="/#search" aria-label={en?'Search':'全站搜尋'}><Search/></a>
+      <a href="/#search" aria-label={tr('全站搜尋','Search')}><Search/></a>
       <div className="wide-nav">{links}</div>
-      <details className="compact-nav"><summary aria-label={en?'Menu':'選單'}>☰</summary>
-        <div>{links}<a href="/about/">{en?'About':'關於與開放資料'}</a></div>
+      <details className="compact-nav"><summary aria-label={tr('選單','Menu')}>☰</summary>
+        <div>{links}<a href="/about/">{tr('關於與開放資料','About')}</a></div>
       </details>
     </nav>
   </div></header>;

@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {activity} = require('../web/src/activity.mjs');
-const {makeIndex,search} = require('../web/src/search.mjs');
+const {makeIndex,search,searchWithFilters} = require('../web/src/search.mjs');
 const {personUrl} = require('../web/src/identities.mjs');
 
 test('activity uses all three sources, ignores invalid and future dates and respects day boundaries',()=>{
@@ -36,4 +36,27 @@ test('participant queries explain the matching project and preserve its profile 
   assert.equal(hits.length,1);
   assert.equal(hits[0].url,personUrl('小林'));
   assert.deepEqual(hits[0].matchedProjects,['AI 查核']);
+});
+
+test('search chips count projects within the query, keeping same-group alternatives and other result types',()=>{
+  const selected = {topic:[],format:[],sdg:[],tag:[],status:[]};
+  const all = searchWithFilters(index,'',{browse:'all'},selected);
+  assert.equal(all.hits.length,3);
+  assert.equal(all.counts.topic.get('教育學習'),2);
+  const smart = searchWithFilters(index,'查證謠言',{},selected);
+  assert.equal(smart.counts.topic.get('教育學習'),1);
+  assert.equal(smart.counts.status.has('low'),false);
+  const active = searchWithFilters(index,'',{browse:'all'},{...selected,status:['hot']});
+  assert.deepEqual(active.hits.map(r=>r.title),['AI 查核']);
+  assert.equal(active.counts.status.get('low'),1);
+  assert.equal(active.counts.sdg.get('4'),1);
+  const both = searchWithFilters(index,'',{browse:'all'},{...selected,status:['hot','low'],sdg:['4.1']});
+  assert.equal(both.hits.length,2);
+});
+
+test('participant search applies chips before resolving the matching projects for each person',()=>{
+  const selected = {topic:[],format:[],sdg:[],tag:[],status:['low']};
+  const {hits,counts} = searchWithFilters(index,'誰在教育',{},selected);
+  assert.deepEqual(hits.map(r=>r.matchedProjects),[['Taiwan']]);
+  assert.equal(counts.status.get('hot'),1);
 });

@@ -1,0 +1,20 @@
+.project-filters{display:grid;gap:12px;border-bottom:1px solid #cad8df;padding-bottom:20px}
+.project-filters button{cursor:pointer;color:inherit;font:inherit}
+.chip-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.chip-tools small{margin-right:auto}
+.chip-tools button,.project-filters .filters .chip-more,.chip-group a{border:none;background:none;padding:4px;color:#00674f;font-weight:650}
+.chip-tools button:hover,.chip-group a:hover{text-decoration:underline}
+.chip-group{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:baseline}
+.project-filters .chip-group h3{font-size:15px}
+.home .project-filters .filters{gap:8px;align-items:center;margin:0;min-width:0}
+.project-filters .filters button{display:inline-flex;align-items:center;gap:6px;min-height:36px;max-width:100%;padding:5px 11px;overflow-wrap:anywhere;text-align:left}
+.project-filters .filters button[aria-pressed=false]:hover,.project-filters .chip-more:hover{background:#dcf7ec;border-color:var(--green)}
+.project-filters .filters small{font-size:12px}
+.project-filters .filters button[aria-pressed=true] small{color:#c4f3df}
+.chip-group b{border-left:5px solid;padding-left:6px}
+@media(max-width:800px){
+ .chip-group{grid-template-columns:minmax(0,1fr);gap:5px}
+ .project-filters .filters button,.chip-tools button{min-height:40px}
+ .chip-tools small{flex-basis:100%}
+}
+.results .project-filters{margin-bottom:20px}

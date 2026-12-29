@@ -13,6 +13,7 @@ coverage/*
 /web/public/data/
 /.cache/
 /web/public/projects/
+/web/public/proposals/
 /web/public/people/
 /web/public/sitemap.xml
 /web/public/llms.txt
