@@ -1,3 +1,4 @@
+import {tagKind} from '../chipKind.mjs';
 import {projectSummary} from '../projectSummary.mjs';
 import {localLink} from '../localeRoutes.mjs';
 import {tr} from '../i18n';
@@ -93,7 +94,7 @@ export default function ProjectDashboard({project:p, section, lang}) {
           <small>{x.date}　{editionLabel(x.term,x.event_name)}</small>
           <h3><a href={localLink(proposalPath(x.row))} aria-label={[x.project,x.date,x.topic].filter(Boolean).join(' · ')}>{x.project} →</a></h3>
           {x.topic && <p>{tr('主題','Topic')}　{x.topic}</p>}
-          {bylineNames(x.owner_name).length > 0 && <p>{tr('提案人','Proposed by')}　{relatedLinks(bylineNames(x.owner_name),'owner',{showGithub:true})}</p>}
+          {bylineNames(x.owner_name).length > 0 && <p>{tr('提案人','Proposed by')}　{relatedLinks(bylineNames(x.owner_name),'proposer',{showGithub:true})}</p>}
         </>}/>
         <Rows id="cowritings" title={tr('相關共筆','Notes')} rows={p.hackmds} render={x =>
           <a href={'https://g0v.hackmd.io/' + encodeURIComponent(x.id)}><small>{date(x.lastchangeAt)}</small>{x.title || x.id} ↗</a>}/>
@@ -106,7 +107,8 @@ export default function ProjectDashboard({project:p, section, lang}) {
         <Rows id="developers" title={tr('專案參與者','Participants')} rows={people} render={u =>
           <><a href={localLink(u.url)} target="_blank" rel="noreferrer">{u.name}</a>
             {u.github && <> · <a href={'https://github.com/' + u.github} target="_blank" rel="noreferrer">@{u.github} ↗</a></>}
-            <small>{u.roles.map(r => ({owner:tr('坑主','Lead'),proposer:tr('提案人','Proposer'),github:tr('GitHub 貢獻者','GitHub contributor')})[r]).join(' · ')}</small></>}/>
+            <small className="participant-roles">{u.roles.map(r =>
+              <span key={r} data-kind={r}>{({owner:tr('坑主','Lead'),proposer:tr('提案人','Proposer'),github:tr('GitHub 貢獻者','GitHub contributor')})[r]}</span>)}</small></>}/>
       </div>
       <aside>
         <section><h2>{tr('專案標籤','Project tags')}</h2>
@@ -114,7 +116,7 @@ export default function ProjectDashboard({project:p, section, lang}) {
             [tr('原始標籤','Original tags'),'tag',p.sourceTags.filter(t => !p.topics.includes(t) && !p.formats.includes(t))],
             [tr('關鍵字','Keywords'),'q',p.keywords]].map(([label,key,tags]) => tags.length > 0 && <div key={label}>
               <small>{label}</small><div className="tags">{tags.slice(0,10).map(tag =>
-                <RelatedLink key={tag} value={tag} type={key}/>)}</div>
+                <RelatedLink key={tag} value={tag} type={key} kind={key==='q'?tagKind(tag):undefined}/>)}</div>
             </div>)}
           {p.tags[0] === '待確認' && !p.keywords.length && <small>{tr('待分類','Unclassified')}</small>}
         </section>

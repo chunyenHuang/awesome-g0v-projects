@@ -1,3 +1,4 @@
+import {filterKind} from '../chipKind.mjs';
 import {tr} from '../i18n';
 import {tagLabel} from '../tagLabels.mjs';
 import { bylineNames } from '../participants.mjs';
@@ -31,7 +32,7 @@ function Filter({data, column, selected, change, tr}) {
     <div className="choices">
       {matches.slice(0,limit).map(([v,n]) => {
         const active = selected.includes(v);
-        return <button key={v} aria-pressed={active}
+        return <button key={v} data-kind={filterKind(column.name,v)} aria-pressed={active}
           onClick={() => change(active ? selected.filter(x => x !== v) : [...selected,v])}>
           {active && '✓ '}{format(v)} <span>{n.toLocaleString()}</span>
         </button>;
@@ -108,7 +109,7 @@ export default function Table({ title, data, columns, options = {}, primary, det
       if (['owners','tags','keywords','needs','three_brief','manpower','labels','languages'].includes(c.name)) {
         const type = c.name === 'owners' ? 'owner' : c.name === 'tags' && row.sourceTags ? 'tag' : 'q';
         const items = c.name === 'owners' ? [...new Set(values(v).flatMap(bylineNames))] : values(v);
-        const chips = items.map((word,i) => <RelatedLink key={i} type={c.name !== 'tags' ? type : row.topics?.includes(word)?'topic':row.formats?.includes(word)?'format':type} value={word}>{c.name==='tags'?tagLabel(word,i18n.language):null}</RelatedLink>);
+        const chips = items.map((word,i) => <RelatedLink key={i} kind={filterKind(c.name,word)} type={c.name !== 'tags' ? type : row.topics?.includes(word)?'topic':row.formats?.includes(word)?'format':type} value={word}>{c.name==='tags'?tagLabel(word,i18n.language):null}</RelatedLink>);
         const limit = layout === 'table' ? 2 : 8;
         return <div className="tokens">{chips.slice(0,limit)}
           {items.length > limit && <details><summary>+{items.length-limit}</summary>
@@ -116,7 +117,7 @@ export default function Table({ title, data, columns, options = {}, primary, det
         </div>;
       }
       if (c.name === 'owner_name') return <div className="tokens">{bylineNames(v).map(n =>
-        <RelatedLink key={n} value={n} type="owner"/>)}</div>;
+        <RelatedLink key={n} value={n} type="proposer"/>)}</div>;
       if (c.name === 'details.login') return <RelatedLink value={v} type="github"/>;
       if (['tag','user.login','userpath','language','slack_channel'].includes(c.name))
         return <RelatedLink value={v}/>;
@@ -176,7 +177,7 @@ export default function Table({ title, data, columns, options = {}, primary, det
     </div>}
     {count > 0 && <div className="applied">
       {filterable.flatMap(c => (filters[c.name] || []).map(v =>
-        <button key={c.name + v} onClick={() => {
+        <button key={c.name + v} data-kind={filterKind(c.name,v)} onClick={() => {
           setFilters({...filters,[c.name]:filters[c.name].filter(x => x !== v)});setPage(0);
         }}>{c.options.filterLabel?.(v) || v} ×</button>))}
       <button onClick={() => {setFilters({});setPage(0);}}>{tr('全部清除','Clear all')}</button>

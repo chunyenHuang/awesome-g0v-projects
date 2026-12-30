@@ -52,8 +52,8 @@ function profileBody(person,byName,byRepo,{esc,related,categoryPath,projectPath}
     if (p.repos.some(r => repos.includes(r.full_name))) badges.push('github');
     for (const role of badges) count(roles,role);
     for (const t of new Set(p.topics)) count(topics,t);
-    return `<li><div>${related(projectPath(title),title + ' ↗')}<small>${p.topics.map(t=>related(categoryPath('topic',t),t)).join(' · ')}</small></div>
-      <div class="badges">${badges.map(r => '<span>'+labels[r]+'</span>').join('')}</div></li>`;
+    return `<li><div>${related(projectPath(title),title + ' ↗')}<small>${p.topics.map(t=>related(categoryPath('topic',t),t,'topic')).join(' · ')}</small></div>
+      <div class="badges">${badges.map(r => '<span data-kind="'+r+'">'+labels[r]+'</span>').join('')}</div></li>`;
   });
   const ranked = [...topics].sort(descending);
   const contributions = repos.map(repo => [repo,byRepo.get(repo).contributors.find(u =>
@@ -84,7 +84,7 @@ function profileBody(person,byName,byRepo,{esc,related,categoryPath,projectPath}
   }
   const body = `<article class="identity">
     <div class="bio"><div class="portrait"><img src="${esc(person.avatar.src)}" alt="" width="90" height="90" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${esc(person.avatar.fallback)}'"></div><div><h1>${esc(name)}</h1>
-    <div class="badges">${person.roles.map(r => '<span>'+labels[r]+'</span>').join('')}
+    <div class="badges">${person.roles.map(r => '<span data-kind="'+r+'">'+labels[r]+'</span>').join('')}
     ${github ? related('https://github.com/'+github,'@'+github+' ↗') : ''}</div>
     ${inferred ? '<small>依同名署名與 '+related('https://github.com/'+identity.evidence,identity.evidence)+' 貢獻紀錄推定帳號</small>' : ''}
     ${aliases.length ? '<small>其他署名　'+esc(aliases.join('、'))+'</small>' : ''}</div></div>
@@ -92,7 +92,7 @@ function profileBody(person,byName,byRepo,{esc,related,categoryPath,projectPath}
     ${network}
     <div class="panels"><div>
     ${chart('參與角色',[...roles].sort(descending),'依專案數統計，同一專案可有多種角色。',r=>labels[r])}
-    ${chart('專案主題',ranked,'依專案數統計，一個專案可涵蓋多個主題。',t=>related(categoryPath('topic',t),t))}
+    ${chart('專案主題',ranked,'依專案數統計，一個專案可涵蓋多個主題。',t=>related(categoryPath('topic',t),t,'topic'))}
     ${chart('歷年提案',[...years].sort((a,b)=>b[0]-a[0]),'只計入有日期且具名的提案。',esc)}
     ${timeline.size ? '<section><h2>參與時間軸</h2><small>依具名提案年份整理，不推測其他參與日期。</small>'+
       [...timeline].sort(([a],[b])=>b-a).map(([year,names])=>'<details><summary>'+year+' 年 · '+names.size+' 個專案</summary><ul>'+

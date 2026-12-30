@@ -90,3 +90,19 @@ test('every proposal from hackathons 70–75 links to a project across editions'
   assert.equal(names.get(73019), 'OONI 臺灣網路自由觀察');
   assert.equal(names.get(72014), 'vTaiwan');
 });
+
+test('merged project names resolve directly to a single active project',()=>{
+  const projects = new Map(readCsv('projects').map(p=>[p.name,p]));
+  const formerNames = require('../data/project-aliases.json');
+  for (const [old,current] of Object.entries(formerNames)) {
+    assert.ok(!projects.has(old),old);
+    assert.ok(projects.has(current),current);
+  }
+  assert.equal(formerNames['萌典網站及應用程式'],'萌典');
+  const moedict = projects.get('萌典');
+  const repos = new Set(moedict.github_repos.split(','));
+  for (const repo of ['moedict-app','moedict.tw','moedict-design','moedict-webkit','moedict-epub','cf-moedict-webkit','esmoe']) {
+    assert.ok(repos.has('g0v/'+repo),repo);
+  }
+  for (const id of ['68','58']) assert.ok(moedict.g0v_db_rows.split(',').includes(id));
+});

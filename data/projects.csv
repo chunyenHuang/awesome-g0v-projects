@@ -90,7 +90,6 @@ awesome-g0v,飲水地圖,,,teia-tw,"開放資料,開放政府,公營服務",teia
 awesome-g0v,都委會會議紀錄資料庫,,,g0v,"開放資料,開放政府,公營服務",g0v/urbancode-commission,https://github.com/g0v/urbancode-commission
 awesome-g0v,國臺對照活用辭典,,,g0v,"開放資料,開放政府,公營服務",g0v/koktai,https://github.com/g0v/koktai
 awesome-g0v,新台語·運動,,"533,380,361,322,299,348",g0v,"開放資料,開放政府,公營服務",g0v/itaigi,https://github.com/g0v/itaigi
-awesome-g0v,萌典網站及應用程式,,,g0v,"開放資料,開放政府,公營服務","g0v/moedict-app,g0v/moedict.tw,g0v/moedict-design",https://github.com/g0v/moedict-app
 awesome-g0v,教育部重編國語辭典 資料檔,,,g0v,"開放資料,開放政府,公營服務","g0v/moedict-data,g0v/moedict-process",https://github.com/g0v/moedict-data
 awesome-g0v,臺灣閩南語常用詞辭典 資料檔,,,g0v,"開放資料,開放政府,公營服務",g0v/moedict-data-twblg,https://github.com/g0v/moedict-data-twblg
 awesome-g0v,臺灣客家語常用詞辭典 資料檔,,,g0v,"開放資料,開放政府,公營服務",g0v/moedict-data-hakka,https://github.com/g0v/moedict-data-hakka
@@ -544,7 +543,7 @@ g0v_db,臺灣好植地 🌳 來討論網站架構吧 &「樹木」相關的開�
 g0v_db,臺灣媠聲2.0：母語語音合成再利用,,403,Sîng-hông,語言,,https://g0v.hackpad.com/2.0-iVckawDYITB
 g0v_db,臺灣百景消逝,,363,黃郁仁,待確認,,https://g0v.hackpad.com/MybKptjGvDL
 g0v_db,菜價,,105,muyueh,農業,,http://muyueh.com/30/veggieprice/ggplot2
-g0v_db,萌典,查詢國語、臺語與客語辭典，探索詞義與讀音。,"68,58",au,"語言,文典,資料庫","g0v/moedict-webkit,g0v/moedict-epub,g0v/cf-moedict-webkit,g0v/esmoe",http://hack.g0v.tw/g0v-hackath5n/tDx3D5FZya5
+g0v_db,萌典,查詢國語、臺語與客語辭典，探索詞義與讀音。,"68,58",au,"語言,文典,資料庫,開放資料,開放政府,公營服務","g0v/moedict-app,g0v/moedict.tw,g0v/moedict-design,g0v/moedict-webkit,g0v/moedict-epub,g0v/cf-moedict-webkit,g0v/esmoe",https://www.moedict.tw/
 g0v_db,薪資與租屋居住品質關聯調查,,484,Su-su,居住,,https://g0v.hackpad.tw/hZwt2iPr78w
 g0v_db,蚊子館地圖,,"201,103",吳長鋼,"土地,生活",g0v/NoUseBuildingTool,http://wuchangkang.blogspot.tw/2014/01/app.html
 g0v_db,蜂警區地圖,,628,deeper,待確認,,https://hackmd.io/cAGcqbo6SIeyoDAZqgaKzQ

@@ -37,7 +37,7 @@ export default function DeveloperTable() {
       </a>;
     }}},
     {name:'roles',label:tr('參與角色','Roles'),options:{filter:true,filterLabel:role=>labels[role],sort:false,customBodyRender:roles =>
-      <div className="tokens">{roles.map(role => <span key={role} className="role-chip">{labels[role]}</span>)}</div>}},
+      <div className="tokens">{roles.map(role => <span key={role} className="role-chip" data-kind={role}>{labels[role]}</span>)}</div>}},
     {name:'projects.length',label:tr('專案數','Projects')},
     {name:'projects',label:tr('參與專案','Related projects'),options:{sort:false,customBodyRender:projects =>
       <div className="tokens">{projects.slice(0,2).map(name =>

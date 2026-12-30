@@ -44,7 +44,7 @@
 .home .picks{grid-template-columns:repeat(3,1fr);gap:22px}
 .home .picks article{padding:21px 23px}
 .home .picks article div{gap:12px;margin-bottom:12px}
-.home .picks .related-link{position:relative;z-index:1;font-size:13px;background:#e1f5ee;color:#09654f;padding:2px 9px;border-radius:5px}
+.home .picks .related-link{position:relative;z-index:1;font-size:13px;padding:2px 9px;border-radius:5px}
 .home .picks svg:last-child{margin-left:auto;transform:rotate(-45deg)}
 .home h3{font-size:19px;font-weight:750}
 .home .picks p,.home .hit p{font-size:15px;color:#496072;margin-top:7px}
@@ -86,7 +86,7 @@
 .home .explore span{color:#536e79;font-size:12px}
 .home .explore .filters{gap:8px}
 .home .explore .filters .related-link{padding:5px 11px}
-.home .explore .filters .related-link:hover,.home .goals .related-link:hover{background:#dcf7ec;border-color:var(--green)}
+.home .goals .related-link:hover{background:#dcf7ec;border-color:var(--green)}
 .home .goals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .home .goals .related-link{font-size:14px;text-align:left;background:white;border:1px solid #c2d2dc;border-radius:8px;padding:8px 10px}
 .home .goals b{border-left:6px solid;padding-left:8px;min-width:36px}
@@ -126,10 +126,9 @@
 }
 
 .home .explore .related-link{display:flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-weight:500}
-.home .explore .filters .related-link{background:white;border:1px solid #9dbac4;border-radius:30px}
-.home .explore .filters .related-link:hover{background:#dcf7ec}
+.home .explore .filters .related-link{border:1px solid var(--chip-edge);border-radius:30px}
 .home .result-links{display:flex;flex-wrap:wrap;gap:8px;padding:0 8px 15px 68px}
-.home .result-links a{font-size:14px;overflow-wrap:anywhere;background:#def3eb;color:#075444;border-radius:6px;padding:4px 9px}
+.home .result-links a{font-size:14px;overflow-wrap:anywhere;border-radius:6px;padding:4px 9px}
 .home .result-links a:hover{text-decoration:underline}
 .home .profile .byline .related-link{color:#075444;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.home .result-links{padding-left:8px}}
@@ -189,18 +188,41 @@
  .home .site-nav a:nth-child(n){display:flex}
 }
 
-.home :is(.tokens,.result-links,.profile) a.related-link[data-kind="owner"]{
-  display:inline-block;background:#f0e9ff;color:#58328c;border-radius:6px;padding:3px 7px;overflow-wrap:anywhere
+/* Shared by React and the static project, proposal and participant pages. */
+.home [data-kind=topic]{
+  --chip-bg:#e1f5ee;--chip-fg:#09654f;--chip-edge:#8dcdb9;--chip-hover:#c4eedd
 }
-.home :is(.tokens,.result-links,.profile) a.related-link[data-kind="owner"]:is(:hover,:focus-visible){
-  background:#dfd0ff;color:#41216f;text-decoration:underline
+.home [data-kind=format]{
+  --chip-bg:#fff0dc;--chip-fg:#803a08;--chip-edge:#e4b47b;--chip-hover:#ffdfb5
 }
+.home [data-kind=owner]{
+  --chip-bg:#f0e9ff;--chip-fg:#58328c;--chip-edge:#bba4df;--chip-hover:#dfd0ff
+}
+.home :is([data-kind=tag],[data-kind=proposer],span[data-kind=github]){
+  --chip-bg:#eef2f5;--chip-fg:#405567;--chip-edge:#b7cbd0;--chip-hover:#dfe8ed
+}
+.home main [data-kind]:is([data-kind=topic],[data-kind=format],[data-kind=owner],[data-kind=tag],[data-kind=proposer],span[data-kind=github]){
+  background:var(--chip-bg);color:var(--chip-fg);border-color:var(--chip-edge);
+  overflow-wrap:anywhere;max-width:100%;
+  &:is(a,button):is(:hover,:focus-visible){
+    background:var(--chip-hover);border-color:var(--chip-fg);text-decoration:underline
+  }
+  &:is(button[aria-pressed=true]){
+    background:var(--chip-fg);border-color:var(--chip-fg);color:white;font-weight:650
+  }
+  & :is(small,span){color:inherit}
+}
+.home :is(.profile,.person .panels,.participant-roles,.reading) :is(a,span)[data-kind]:not([data-kind=sdg],[data-kind=q],[data-kind=github]){
+  display:inline-block;padding:3px 7px;border-radius:6px;vertical-align:baseline
+}
+.home .profile .entry .participant-roles{display:flex;flex-wrap:wrap;gap:5px}
+.home .participant-roles span{border-radius:6px;padding:3px 7px}
+.home :is(a,button)[data-kind]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 .home .featured .line button{gap:6px;min-height:40px}
 .home .featured .line small{font-variant-numeric:tabular-nums;color:#496072;margin-right:5px}
 .home .featured .picks article{min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
 .home .featured .pick-reason{font-size:14px;color:#385465}
 .home .featured .pick-tags{margin-top:auto;padding-top:16px;flex-wrap:wrap;gap:6px}
-.home .featured .pick-tags [data-kind=format]{background:#fff0dc;color:#803a08}
 .home .featured .activity{align-self:flex-start;font-size:12px}
 .home .featured .pick-need{color:#075d47;font-size:14px}

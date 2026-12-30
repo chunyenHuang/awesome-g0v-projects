@@ -1,3 +1,4 @@
+const {tagKind} = require('../web/src/chipKind.mjs');
 const {bylineNames} = require('../web/src/participants.mjs');
 const {personUrl} = require('../web/src/identities.mjs');
 const {editionLabel, proposalPath} = require('../web/src/proposals.mjs');
@@ -10,12 +11,12 @@ function proposalBody(x, projects, people, {esc, link, related, projectPath, htt
   const list = '/resources/proposals/';
   const authors = bylineNames(x.owner_name).map(name => {
     const url = personUrl(name);
-    return people.has(url) ? link(url,name) : esc(name);
+    return people.has(url) ? link(url,name,'proposer') : esc(name);
   });
   const keywords = values(x.three_brief);
   const tags = values(x.tags);
   const needs = values(x.manpower);
-  const chips = items => items.map(s => link('/?q='+encodeURIComponent(s),s)).join('');
+  const chips = items => items.map(s => link('/?q='+encodeURIComponent(s),s,tagKind(s))).join('');
   const field = (name,content) => content ? '<div><dt>'+name+'</dt><dd>'+content+'</dd></div>' : '';
   const info = [
     field('關鍵字',chips(keywords)),

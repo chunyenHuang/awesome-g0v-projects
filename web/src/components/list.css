@@ -103,10 +103,10 @@
 .records-table dt{font-size:13px;color:#506575;margin-top:6px}
 .records-table dd{margin:0}
 .tokens{display:flex;flex-wrap:wrap;gap:5px;max-width:100%}
-.home .tokens .related-link{display:inline-block;max-width:100%;border-radius:6px;background:#e6f5ef;color:#085444;padding:3px 7px;font-weight:550;font-size:14px}
+.home .tokens .related-link{display:inline-block;max-width:100%;border-radius:6px;background:#eef2f5;color:#405567;padding:3px 7px;font-weight:550;font-size:14px}
 .home .related-link{color:#075c50;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .home .tokens .related-link{text-decoration:none}
-.home .tokens .related-link:hover{background:#c4eedd;text-decoration:underline}
+.home .tokens .related-link:hover{background:#dfe8ed;text-decoration:underline}
 @media(max-width:800px){
  .records-table thead th:first-child{width:60%}
  .records-table thead th:last-child:not([data-field]){width:40%}
@@ -129,7 +129,7 @@
  .records-table thead th[data-field=lastUpdatedAt]{width:108px}
 }
 .participant-note{color:#425f6c;font-size:15px}
-.role-chip{font-size:13px;background:#e5f5ef;color:#075546;padding:4px 8px;border-radius:6px}
+.role-chip{font-size:13px;background:#eef2f5;color:#405567;padding:4px 8px;border-radius:6px}
 .records-table thead th[data-field="projects.length"]:not(:last-child){width:92px}
 .records-table thead th[data-field=projects]{width:28%}
 .home .records .activity-icon{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;cursor:help;vertical-align:middle}

@@ -80,3 +80,19 @@ test('language changes always render static labels from the original text',async
   change('zh-TW');
   assert.equal(node.data,'跨專案合作網絡');
 });
+
+test('chip colors use stable taxonomy keys and keep project leads distinct from proposers',()=>{
+  const {tagKind,filterKind} = require('../web/src/chipKind.mjs');
+  for (const [kind,group] of [['topic',taxonomy.topics],['format',taxonomy.formats]]) {
+    for (const value of Object.keys(group)) {
+      assert.equal(tagKind(value),kind);
+      assert.equal(filterKind('tags',value),kind);
+    }
+  }
+  assert.equal(tagKind('未分類的自訂標籤'),'tag');
+  assert.equal(filterKind('roles','owner'),'owner');
+  assert.equal(filterKind('owners','au'),'owner');
+  assert.notEqual(filterKind('owner_name','au'),'owner');
+  assert.notEqual(filterKind('roles','proposer'),'owner');
+  assert.equal(filterKind('sdgs','4'),undefined);
+});

@@ -1,3 +1,4 @@
+import {tagKind} from '../chipKind.mjs';
 import {tr} from '../i18n';
 import {tagLabel} from '../tagLabels.mjs';
 import './ProjectFilters.css';
@@ -34,7 +35,7 @@ export default function ProjectFilters({stats, selected, counts, lang, onChange}
       <h3>{title}</h3>
       <div className="filters">
         {(open ? available : preview).map(({id,name,en:english,color,count,label}) =>
-          <button key={id} aria-pressed={active(id)} onClick={()=>toggle(key,id)}>
+          <button key={id} data-kind={key} aria-pressed={active(id)} onClick={()=>toggle(key,id)}>
             {color && <b style={{borderColor:color}}>{id}</b>}
             {label || (color ? tr(name,english) : name ? id+' '+tagLabel(name,lang) : tagLabel(id,lang))}
             <small style={count ? {width:String(count).length+'ch'} : undefined}>{counts[key].get(id) || 0}</small>
@@ -57,7 +58,7 @@ export default function ProjectFilters({stats, selected, counts, lang, onChange}
       </button>
     </div>
     {selected.tag.length > 0 && <div className="filters">
-      {selected.tag.map(tag=><button key={tag} aria-pressed="true" onClick={()=>toggle('tag',tag)}>#{tagLabel(tag,lang)} ×</button>)}
+      {selected.tag.map(tag=><button key={tag} data-kind={tagKind(tag)} aria-pressed="true" onClick={()=>toggle('tag',tag)}>#{tagLabel(tag,lang)} ×</button>)}
     </div>}
     {group('topic',tr('議題領域','Topics'),stats.topic)}
     {group('format',tr('專案形式','Formats'),stats.format)}
