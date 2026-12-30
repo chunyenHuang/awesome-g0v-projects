@@ -1,3 +1,4 @@
+const {tagKind} = require('../web/src/chipKind.mjs');
 const {proposalBody} = require('./proposal');
 const {proposalPath} = require('../web/src/proposals.mjs');
 const {featuredProjects} = require('./featured');
@@ -11,6 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { goals, targets } = require('../data/sdgs.json');
+const projectAliases = require('../data/project-aliases.json');
 const identities = require('../data/people.json');
 const taxonomy = require('../data/taxonomy.json');
 const legacyCategoryPath = (key, id) => '/projects/' + key + '-' +
@@ -21,10 +23,11 @@ const esc = value => String(value).replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const clean = value => String(value || '').replace(/\s+/g, ' ').trim();
 const http = url => typeof url === 'string' && /^https?:\/\//i.test(url) && URL.canParse(url);
-const related = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
-const find = (key,value) => related('/?' + key + '=' + encodeURIComponent(value), value);
+const kindAttr = kind => kind ? ` data-kind="${esc(kind)}"` : '';
+const related = (url, label, kind) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"${kindAttr(kind)}>${esc(label)}</a>`;
+const find = (key,value,kind) => related('/?' + key + '=' + encodeURIComponent(value), value,kind);
 const projectPath = name => '/projects/' + createHash('sha256').update(name).digest('hex').slice(0, 16) + '.html';
-const link = (url, title) => `<a href="${esc(url)}">${esc(title)}</a>`;
+const link = (url, title, kind) => `<a href="${esc(url)}"${kindAttr(kind)}>${esc(title)}</a>`;
 
 function decodePath(url) {
   const pathname = new URL(url).pathname;
@@ -66,6 +69,12 @@ function generate(root, profiles = {}) {
   const projectData = JSON.parse(fs.readFileSync(path.join(root,'data/projects.json')));
   const projects = projectData.data;
   const now = Date.now();
+  const byProject = new Map(projects.map(p=>[p.name,p]));
+  for (const p of projects) delete p.aliases;
+  for (const [alias,name] of Object.entries(projectAliases)) {
+    const project = byProject.get(name);
+    if (project) (project.aliases ??= []).push(alias);
+  }
   for (const p of projects) {
     p.activity = activity(p,now);
     p.lastUpdatedAt = p.activity.date;
@@ -105,7 +114,7 @@ function generate(root, profiles = {}) {
       '<a class="return" href="/projects/">← 所有專案</a><div class="intro">',
       '<div data-count="'+p.proposals.length+'" class="byline">專案介紹</div><h1>' + esc(p.name) + '</h1>',
       intro && intro !== p.name ? '<p>' + esc(intro) + '</p>' : '',
-      '<div class="byline">' + (owners.length ? '<span>坑主　' + owners.map(v => related(personUrl(v),v)).join('、') + '</span>' : ''),
+      '<div class="byline">' + (owners.length ? '<span>坑主　' + owners.map(v => related(personUrl(v),v,'owner')).join('、') + '</span>' : ''),
       latest ? '<span>最近提案　' + esc(latest.date) + '</span>' : '', '</div>',
       '<p class="activity '+p.status+'" data-activity="'+esc(JSON.stringify(p.activity))+'">'+activityText(p.activity)+'</p>',
       '<div class="actions">' + sources.slice(0,3).map(url => related(url,new URL(url).hostname + ' ↗')).join('') + '</div></div>',
@@ -119,18 +128,18 @@ function generate(root, profiles = {}) {
       section('相關共筆', p.hackmds.slice(0,10).map(note =>
         link('https://g0v.hackmd.io/' + encodeURIComponent(note.id), note.title || note.id))),
       '</div><aside>',
-      section('專案標籤', [...p.topics.map(t => related(categoryPath('topic', t), t)),
-        ...p.formats.map(t => related(categoryPath('format', t), t))]),
+      section('專案標籤', [...p.topics.map(t => related(categoryPath('topic', t), t,'topic')),
+        ...p.formats.map(t => related(categoryPath('format', t), t,'format'))]),
       section('聯合國 SDGs · 編輯對照', sdgs.map((label,i) =>
         related(categoryPath('sdg', p.sdgs[i]), label) + ' · ' + esc(p.sdgReasons[p.sdgs[i]]))),
-      section('原始標籤', p.sourceTags.filter(t => !p.topics.includes(t) && !p.formats.includes(t)).map(t => find('tag',t))),
-      section('關鍵字',p.keywords.map(t => find('q',t))),
+      section('原始標籤', p.sourceTags.filter(t => !p.topics.includes(t) && !p.formats.includes(t)).map(t => find('tag',t,tagKind(t)))),
+      section('關鍵字',p.keywords.map(t => find('q',t,tagKind(t)))),
       '</aside></div>',
     ].join('');
     write(route, page(p.name, description, route, 'WebPage', body, [...tags, ...sdgs]));
     routes.push(route);
     list.push('<li>' + link(route, p.name) + '</li>');
-    add(0, p.name, route, sdgs, tags, p.owners, p.needs, p.github_repos, p.description, p.homepage);
+    add(0, p.name, route, sdgs, tags, p.owners, p.needs, p.github_repos, p.description, p.homepage, p.aliases);
     const linked = contributors.flatMap(id => githubOwners.get(id) || []);
     records.at(-1).push({ activity:p.activity, needs:p.needs, proposers, contributors, linked, owners, tags:p.tags, topics: p.topics, formats: p.formats, sdgs: p.sdgs,
       goals: [...new Set(p.sdgs.map(id => id.split('.')[0]))].map(id => {
@@ -153,7 +162,7 @@ function generate(root, profiles = {}) {
     const canonical = shared ? categoryPath(key,parent) : route;
     write(legacyCategoryPath(key,id), page(title, label + '收錄 ' + rows.length + ' 個相關公民科技專案。' + intro, canonical, 'CollectionPage', body).replace('<body ', '<body data-list="'+route+'" '));
     if (!shared) routes.push(route);
-    categories.push('<li>' + related(route, label) + '</li>');
+    categories.push('<li>' + related(route, label,key) + '</li>');
     return rows.length;
   }
   const stats = { counts, featured:featuredProjects(projects,now,require('../data/featured.json')) };

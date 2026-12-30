@@ -77,6 +77,9 @@ function ProjectTable({ data: inData, maxHeight }) {
       customBodyRender: (value) => <TextLink title={value} url={projectUrl(value)} />,
     },
   }, {
+    name: 'aliases', // Include former names in list search without another visible column.
+    label: '',
+  }, {
     name: 'description',
     label: t('table.project.description'),
     options: {

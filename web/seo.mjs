@@ -1,3 +1,4 @@
+import {redirect} from './listPages.mjs';
 import {projectSummary} from './src/projectSummary.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -225,7 +226,7 @@ function indexText(lang) {
 }
 
 // Only real HTML pages get language variants. Shared JS, avatars and JSON stay at the root.
-export function writeLocalizedPages(out) {
+export function writeLocalizedPages(out,redirects=new Map()) {
   const routes = ['/',...Object.keys(lists).map(slug=>'/'+slug+'/')];
   for (const folder of ['projects','people','proposals']) {
     const dir = path.join(out,folder);
@@ -239,6 +240,7 @@ export function writeLocalizedPages(out) {
   const urls = [];
   const footers = publication(out);
   for (const route of routes) {
+    if (redirects.has(route)) continue; // Ignore stale detail pages in local builds.
     const source = fs.readFileSync(path.join(out,decodeURIComponent(route),route.endsWith('/')?'index.html':''),'utf8');
     for (const lang of codes) {
       const {document:doc} = parseHTML(source);
@@ -249,7 +251,12 @@ export function writeLocalizedPages(out) {
       write(out,target,doc.toString());
     }
   }
-  for (const lang of codes) write(out,localized('/llms.txt',lang),indexText(lang));
+  for (const lang of codes) {
+    for (const [from,to] of redirects) {
+      if (fs.existsSync(path.join(out,to))) write(out,localized(from,lang),redirect(localized(to,lang)));
+    }
+    write(out,localized('/llms.txt',lang),indexText(lang));
+  }
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
     urls.map(url=>'<url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n';
   write(out,'/sitemap.xml',xml);

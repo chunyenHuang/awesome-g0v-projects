@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {locales,routeLanguage} from './src/localeRoutes.mjs';
 import {lists,aliases} from './src/cleanRoutes.mjs';
 
 const site = 'https://awesome.g0v.tw';
@@ -21,11 +22,14 @@ function write(file,html) {
   fs.mkdirSync(path.dirname(file),{recursive:true});
   fs.writeFileSync(file,html);
 }
-function redirect(target) {
-  return '<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><title>前往新網址</title>'+
+export function redirect(target) {
+  const lang = routeLanguage(target);
+  const label = {'zh-TW':'前往新網址','en-US':'Go to the new page','ja-JP':'移転先を開く','ko-KR':'새 페이지로 이동'}[lang];
+  return '<!doctype html><html lang="'+locales[lang].html+'"><meta charset="utf-8"><title>'+label+'</title>'+
     '<link rel="canonical" href="'+site+target.split('?')[0]+'">'+
     '<script>const url=new URL('+JSON.stringify(target)+',location.origin);new URLSearchParams(location.search).forEach((v,k)=>url.searchParams.set(k,v));url.hash=location.hash;location.replace(url.href)</script>'+
-    '<a href="'+target+'">前往新網址</a></html>';
+    '<noscript><meta http-equiv="refresh" content="0;url='+escapeHtml(target)+'"></noscript>'+
+    '<a href="'+escapeHtml(target)+'">'+label+'</a></html>';
 }
 
 // Every public route is a real file, so refresh and deep links work on GitHub Pages.

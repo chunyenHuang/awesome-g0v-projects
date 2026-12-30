@@ -36,13 +36,19 @@ test('Pages serves localized text, safely escaped titles and reciprocal metadata
     <div class="intro"><div class="byline" data-count="2">專案介紹</div><h1>${name}</h1></div>
     <aside><a href="/projects/topics/社群協作/">社群協作</a></aside></div></body></html>`);
   writeListPages(out);
-  writeLocalizedPages(out);
+  const old = '/projects/1123456789abcdef.html';
+  fs.copyFileSync(path.join(out,route),path.join(out,old));
+  writeLocalizedPages(out,new Map([[old,route]]));
   const read = file=>fs.readFileSync(path.join(out,file),'utf8');
   const sitemap = read('sitemap.xml');
   const labels = ['社群協作','Community collaboration','コミュニティ協働','커뮤니티 협업'];
   for (const [i,lang] of Object.keys(locales).entries()) {
     const {html,prefix} = locales[lang];
     const url = site+prefix+route;
+    const redirect = read(prefix+old);
+    assert.ok(redirect.includes('rel="canonical" href="'+url+'"'));
+    assert.ok(redirect.includes('location.replace'));
+    assert.ok(!sitemap.includes(old));
     const {document:doc} = parseHTML(read(prefix+route));
     assert.equal(doc.documentElement.lang,html);
     assert.equal(doc.querySelector('link[rel=canonical]').href,url);

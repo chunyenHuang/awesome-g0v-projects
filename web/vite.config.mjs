@@ -1,11 +1,13 @@
 import {writeLocalizedPages} from './seo.mjs';
-import {unprefixed} from './src/localeRoutes.mjs';
+import {routeLanguage,localized,unprefixed} from './src/localeRoutes.mjs';
 import {writeListPages} from './listPages.mjs';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { readCsv } = require('../functions/process');
 const { projectPath } = require('../functions/pages');
+const aliases = require('../data/project-aliases.json');
+const redirects = new Map(Object.entries(aliases).map(([from,to])=>[projectPath(from),projectPath(to)]));
 
 const { publication } = require('../functions/publication');
 export default {
@@ -14,12 +16,18 @@ export default {
     name: 'list-pages',
     configureServer(server) {
       server.middlewares.use((req,res,next)=>{
+        const pathname = req.url.split('?')[0];
+        const target = redirects.get(unprefixed(pathname));
+        if (target) {
+          res.writeHead(302,{Location:localized(target,routeLanguage(pathname))+req.url.slice(pathname.length)});
+          return res.end();
+        }
         req.url = unprefixed(req.url);
         if (/^\/(?:projects|people)\/(?:index\.html|(?:topics|formats|sdgs)\/[^/?]+\/?)?(?:\?|$)/.test(req.url)) req.url = '/index.html';
         next();
       });
     },
-    writeBundle(options) { writeListPages(options.dir); writeLocalizedPages(options.dir); },
+    writeBundle(options) { writeListPages(options.dir); writeLocalizedPages(options.dir,redirects); },
   }, {
     // Static project pages load project.js directly, without Vite's injected HTML globals.
     name: 'publication',
@@ -39,6 +47,7 @@ export default {
     load(id) {
       if (id !== '\0project-paths') return;
       const paths = Object.fromEntries(readCsv('projects').map(({name}) => [name, projectPath(name)]));
+      for (const [alias,name] of Object.entries(aliases)) paths[alias] = paths[name];
       return 'export default ' + JSON.stringify(paths);
     },
   }],
